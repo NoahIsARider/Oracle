@@ -119,7 +119,8 @@ button:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 3p
 .minor-archive-heading small { color: #dab96f; font: 800 12px 'Cinzel Decorative', Georgia, serif; letter-spacing: .13em; }
 .minor-archive-heading span { font: italic 700 15px 'Alegreya', Georgia, serif; }
 .minor-archive-card { cursor: default; }
-.minor-archive-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); margin-bottom: 20px; }
+/* Two classes so the six column row still wins over the seven column archive grid below. */
+.archive-grid.minor-archive-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); margin-bottom: 20px; }
 /* The Ancient Echoes: the DLC deck of minor arcana that answer from before Olympus. */
 .minor-archive-heading small i { padding-inline: 5px; color: #f4d991; font-style: normal; }
 .echo-archive-heading { margin-top: 30px; padding-top: 16px; border-top: 1px solid rgba(223,189,115,.3); }

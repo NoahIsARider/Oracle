@@ -120,7 +120,7 @@ A reading with one echo in it: two character cards and Cancer, an echo of the si
 
 Seventy nine cards in the archive: forty nine character cards drawn from epic and tragedy rather than from a generic fantasy cast, six minor arcana signs, and the twenty four Ancient Echoes of the DLC. Gods who govern things, mortals who were governed by them, the small cards that speak for the everyday, and the echoes that answer from before Olympus.
 
-<img src="docs/screens/deck.png" alt="The complete card archive: both casts and the minor arcana" width="100%">
+<img src="docs/screens/deck.png" alt="The archive above the DLC: both casts and the minor arcana" width="100%">
 
 The archive above the DLC, every card in frame: the first cast of twenty five, the second cast of twenty four, and the six minor arcana.
 
