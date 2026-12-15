@@ -83,6 +83,54 @@ export const minorArcana: MinorArcana[] = [
   { id: 'seven-wands', name: 'Seven of Wands', suit: 'Wands', image: './minor/seven-wands.png', upright: 'Stand by the choice you have made; your ground can hold.', reversed: 'You need not defend every battle to keep your conviction.' },
 ];
 
+// The Ancient Echoes DLC. A power older than the gods: minor arcana cards that
+// join the oracle reading and the archive, never the run's draft.
+export type EchoHouseId = 'lights' | 'signs';
+
+export interface EchoCard {
+  id: string;
+  name: string;
+  house: EchoHouseId;
+  image: string;
+  upright: string;
+  reversed: string;
+}
+
+export const echoHouses: { id: EchoHouseId; title: string; blurb: string }[] = [
+  { id: 'lights', title: 'The Twelve Lights', blurb: 'I to XII. The sky the gods were born beneath.' },
+  { id: 'signs', title: 'The Twelve Signs', blurb: 'The circle the sky turns through, older than any calendar.' },
+];
+
+export const ancientEchoes: EchoCard[] = [
+  { id: 'the-sun', name: 'The Sun', house: 'lights', image: './echoes/the-sun.png', upright: 'What you kept in the dark has nowhere left to stand.', reversed: 'A light this fierce can become a glare no one is allowed to look into.' },
+  { id: 'the-moon', name: 'The Moon', house: 'lights', image: './echoes/the-moon.png', upright: 'Not every shape that walks at night is what it looks like. Walk slowly.', reversed: 'The tide under your fear is older than the fear, and it is turning.' },
+  { id: 'mercury', name: 'Mercury', house: 'lights', image: './echoes/mercury.png', upright: 'A message is a door, and it opens on both sides.', reversed: 'A word travels faster than its meaning. Let the meaning catch up.' },
+  { id: 'venus', name: 'Venus', house: 'lights', image: './echoes/venus.png', upright: 'What you love tells you what you are willing to lose.', reversed: 'Beauty kept behind glass feeds nobody, least of all its keeper.' },
+  { id: 'mars', name: 'Mars', house: 'lights', image: './echoes/mars.png', upright: 'The edge is honest. Only the hand that raises it can lie.', reversed: 'A war kept warm indoors becomes the only fire you know how to tend.' },
+  { id: 'jupiter', name: 'Jupiter', house: 'lights', image: './echoes/jupiter.png', upright: 'A throne is only a chair until someone swears by it.', reversed: 'Abundance that never rests is only another kind of hunger.' },
+  { id: 'saturn', name: 'Saturn', house: 'lights', image: './echoes/saturn.png', upright: 'Time takes its share before you feel the loss. Measure before you promise.', reversed: 'The wall you built against the pain is now the thing you are leaning on.' },
+  { id: 'uranus', name: 'Uranus', house: 'lights', image: './echoes/uranus.png', upright: 'The sky breaks open, and nobody who watched it stays the same.', reversed: 'A change that arrives too fast still arrives. Let it land before you name it.' },
+  { id: 'neptune', name: 'Neptune', house: 'lights', image: './echoes/neptune.png', upright: 'The sea keeps no memory of what it promised yesterday.', reversed: 'The mist will lift without your permission. Stand on a stone you have touched.' },
+  { id: 'pluto', name: 'Pluto', house: 'lights', image: './echoes/pluto.png', upright: 'What was buried still owns the ground above it.', reversed: 'You can come back from below carrying the dark, or being carried by it.' },
+  { id: 'the-star', name: 'The Star', house: 'lights', image: './echoes/the-star.png', upright: 'The light you steer by was there before you learned its name.', reversed: 'A wish is a direction before it is a fate. Keep the road, and let the wish change.' },
+  { id: 'the-comet', name: 'The Comet', house: 'lights', image: './echoes/the-comet.png', upright: 'A sign that comes once should be read while it is still moving.', reversed: 'Some signs are sent to open the sky, not to stay in it.' },
+
+  { id: 'aries', name: 'Aries', house: 'signs', image: './echoes/aries.png', upright: 'The first step goes to whoever takes it before the road is sure.', reversed: 'Do not charge a second time until you know what you are charging into.' },
+  { id: 'taurus', name: 'Taurus', house: 'signs', image: './echoes/taurus.png', upright: 'What is made slowly keeps its shape in the hand.', reversed: 'Hold what you have loosely enough to set it down.' },
+  { id: 'gemini', name: 'Gemini', house: 'signs', image: './echoes/gemini.png', upright: 'Two answers wait in the same breath. For now you may keep both.', reversed: 'Say it out loud long enough and the road will pick one for you.' },
+  { id: 'cancer', name: 'Cancer', house: 'signs', image: './echoes/cancer.png', upright: 'Home is a shore the tide keeps coming back to.', reversed: 'A shelter held too long becomes a shell.' },
+  { id: 'leo', name: 'Leo', house: 'signs', image: './echoes/leo.png', upright: 'The fire you are was meant to be seen, not least by you.', reversed: 'A crown worn only for the crowd hides the face beneath it.' },
+  { id: 'virgo', name: 'Virgo', house: 'signs', image: './echoes/virgo.png', upright: 'Small things kept faithfully turn into a harvest.', reversed: 'Not every flaw is worth your hands. Spend the skill on what matters.' },
+  { id: 'libra', name: 'Libra', house: 'signs', image: './echoes/libra.png', upright: 'Weigh both pans, then choose. The scales will not choose for you.', reversed: 'Balance is a way of walking, not a place you arrive at.' },
+  { id: 'scorpio', name: 'Scorpio', house: 'signs', image: './echoes/scorpio.png', upright: 'What has ended is still asking to be buried properly.', reversed: 'The sting you keep in the dark is waiting only for leave to heal.' },
+  { id: 'sagittarius', name: 'Sagittarius', house: 'signs', image: './echoes/sagittarius.png', upright: 'Aim past the target you can see, and walk toward the one you cannot.', reversed: 'The road will tell you who you are, if you keep walking without asking it to.' },
+  { id: 'capricorn', name: 'Capricorn', house: 'signs', image: './echoes/capricorn.png', upright: 'The mountain does not care how long it takes. Only the climb makes a summit.', reversed: 'A promise to climb is worth nothing if you never meant to start.' },
+  { id: 'aquarius', name: 'Aquarius', house: 'signs', image: './echoes/aquarius.png', upright: 'What you pour out returns to the world in a shape you did not plan.', reversed: 'Keep back some of the water. A cup that empties itself cracks.' },
+  { id: 'pisces', name: 'Pisces', house: 'signs', image: './echoes/pisces.png', upright: 'Two currents pull from opposite sides. Let both of them carry you a while.', reversed: 'Not every feeling is a tide. Some of them are only weather.' },
+];
+
+export const echoHouse = (id: EchoHouseId) => echoHouses.find((house) => house.id === id)!;
+
 export const chapters = [
   {
     title: 'The Unburied',

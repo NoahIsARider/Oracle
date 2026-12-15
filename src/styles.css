@@ -59,6 +59,19 @@ button:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 3p
 .fortune-question input:focus { border-color: #f2d58c; box-shadow: 0 0 16px rgba(217,176,95,.2); }
 .fortune-question input::placeholder { color: #bcb092; }
 .fortune-question .primary-action { flex: 0 0 auto; min-width: 185px; }
+/* The Ancient Echoes DLC switch, shown under the question until the deck is cast. */
+.echo-dlc { position: relative; display: inline-flex; align-items: center; gap: 12px; margin: 0 auto 24px; padding: 7px 17px 7px 11px; border: 1px solid rgba(222,190,122,.36); background: rgba(9,14,11,.46); cursor: pointer; text-align: left; }
+.echo-dlc input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.echo-dlc-switch { position: relative; flex: 0 0 auto; width: 36px; height: 19px; border: 1px solid rgba(223,189,115,.62); border-radius: 999px; background: rgba(16,22,18,.9); transition: background .18s, border-color .18s; }
+.echo-dlc-switch::after { content: ''; position: absolute; top: 3px; left: 3px; width: 11px; height: 11px; border-radius: 50%; background: #8e7a53; transition: transform .18s, background .18s; }
+.echo-dlc.is-on .echo-dlc-switch { border-color: #f0d488; background: rgba(146,110,52,.55); }
+.echo-dlc.is-on .echo-dlc-switch::after { transform: translateX(17px); background: #f6e3b4; }
+.echo-dlc-copy { display: grid; gap: 1px; }
+.echo-dlc-copy b { color: #f0dfb5; font: 700 14px 'Cinzel Decorative', Georgia, serif; letter-spacing: .05em; }
+.echo-dlc-copy b em { margin-left: 6px; padding: 1px 5px; color: #2a2117; background: #dfbd73; font: 700 10px 'Cinzel Decorative', Georgia, serif; font-style: normal; letter-spacing: .08em; vertical-align: 2px; }
+.echo-dlc-copy small { color: #cdbf9f; font: 700 13px 'Alegreya', Georgia, serif; }
+.echo-dlc:hover { border-color: rgba(242,216,150,.7); }
+.echo-dlc:has(input:focus-visible) { outline: 2px solid var(--gold-bright); outline-offset: 3px; }
 .fortune-spread { display: grid; grid-template-columns: repeat(3, minmax(150px, 220px)); justify-content: center; gap: clamp(18px, 4vw, 56px); margin: 2vh auto 20px; }
 .fortune-position { display: flex; flex-direction: column; align-items: center; min-width: 0; }
 .fortune-position > small { margin-bottom: 9px; color: #e3c77f; font: 800 12px 'Cinzel Decorative', Georgia, serif; letter-spacing: .12em; }
@@ -107,6 +120,19 @@ button:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 3p
 .minor-archive-heading span { font: italic 700 15px 'Alegreya', Georgia, serif; }
 .minor-archive-card { cursor: default; }
 .minor-archive-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); margin-bottom: 20px; }
+/* The Ancient Echoes: the DLC deck of minor arcana that answer from before Olympus. */
+.minor-archive-heading small i { padding-inline: 5px; color: #f4d991; font-style: normal; }
+.echo-archive-heading { margin-top: 30px; padding-top: 16px; border-top: 1px solid rgba(223,189,115,.3); }
+.echo-house-heading { display: flex; align-items: baseline; gap: 15px; width: min(1180px, 100%); margin: 4px auto 8px; color: #e8d8b4; }
+.echo-house-heading b { color: #e7cb82; font: 800 12px 'Cinzel Decorative', Georgia, serif; letter-spacing: .13em; text-transform: uppercase; }
+.echo-house-heading span { color: #ddcfb0; font: italic 700 15px 'Alegreya', Georgia, serif; }
+.echo-archive-grid { margin-bottom: 14px; }
+.echo-archive-card { cursor: pointer; }
+.echo-detail-modal .echo-voice { margin-top: 14px; }
+.echo-detail-modal .echo-voice small { display: block; margin-bottom: 4px; color: #e7cb82; font: 700 12px 'Cinzel Decorative', Georgia, serif; letter-spacing: .06em; }
+.echo-detail-modal .echo-voice p { margin: 0; color: #e9ddc5; font: italic 700 19px/1.2 'Alegreya', Georgia, serif; }
+.echo-detail-modal .echo-voice.is-reversed p { color: #cdbfa4; }
+.echo-detail-modal .quiet-action { margin-top: 20px; padding-left: 0; }
 @media (max-width: 760px) {
   .fortune-screen { padding-inline: 4vw; }
   .fortune-return { top: 10px; left: 10px; }

@@ -8,9 +8,24 @@ Oracle is a small complete game. You draw a Fate card, pick two companions, and 
 
 ## Download
 
-[**Oracle 2.1.0 for Windows**](https://github.com/NoahIsARider/Oracle/releases/latest) is one portable executable. Download it, run it, keep it anywhere. No installer and no account.
+[**Oracle 2.2.0 for Windows**](https://github.com/NoahIsARider/Oracle/releases/latest) is one portable executable. Download it, run it, keep it anywhere. No installer and no account.
 
 The same game runs in a browser through the Vite dev server. See [Running it](#running-it).
+
+## What 2.2 adds
+
+- **The Ancient Echoes, a DLC for the oracle deck.** Twenty four minor arcana cards of a power older than the gods: the twelve lights the gods were born beneath, and the twelve signs the sky turns through.
+- **They answer in the same reading.** With the DLC switched on under the question, the draw grows from fifty five cards to seventy nine. Every echo can arrive upright or reversed, and each voice has its own answer.
+- **Their own room in the archive.** The archive gains a section for the echoes, and each card opens to show what it says upright and what it says when it turns.
+- **A fair shuffle.** The deck used to be ordered by a comparison sort with a random comparator, which over-drew the head of the list and under-drew its tail, exactly where the new echoes sit. The draw now uses a Fisher-Yates shuffle, so every card has the same chance of arriving.
+
+<img src="docs/screens/deck-echoes.png" alt="The Ancient Echoes, twenty four cards in the archive" width="100%">
+
+The Ancient Echoes at the end of the archive: the twelve lights, I to XII, and the twelve signs.
+
+<img src="docs/screens/echo-detail.png" alt="An echo card opened in the archive, upright and reversed" width="100%">
+
+One echo card opened. Both voices are printed beside the card.
 
 ## What 2.1 adds
 
@@ -20,7 +35,7 @@ The same game runs in a browser through the Vite dev server. See [Running it](#r
 
 <img src="docs/screens/deck-new-cast.png" alt="The archive at the join between the first cast and the second" width="100%">
 
-The archive at the join between the two casts. The new names sit on the same frame, the same arch and the same cartouche as the first twenty five.
+The archive at the join between the two casts, all twenty four of the new names in frame. They sit on the same frame, the same arch and the same cartouche as the first twenty five.
 
 ## What 2.0 adds
 
@@ -91,15 +106,23 @@ The epilogue keeps a ledger of what you rewrote, what you accepted, how much Fav
 
 ## Ask the Oracle
 
-<img src="docs/screens/fortune-reading.png" alt="A three card reading at the oracle" width="100%">
+<img src="docs/screens/oracle-dlc-switch.png" alt="Ask the Oracle with the Ancient Echoes DLC switched on" width="100%">
 
 A reading that never touches your run. Hold one question in mind, draw three cards from the whole deck, major and minor, and get the past, the present and the possible. A card can arrive reversed, and a reversed card answers with its other voice.
 
+The **Ancient Echoes** switch sits under the question. On, the echo deck joins the draw; off, the reading draws from the original fifty five cards alone. The switch is a preference, so it never touches a run or its save.
+
+<img src="docs/screens/fortune-reading.png" alt="A three card reading with an Ancient Echo answering" width="100%">
+
+A reading with one echo in it: two character cards and Cancer, an echo of the signs.
+
 ## The deck
 
-Forty nine character cards, drawn from epic and tragedy rather than from a generic fantasy cast, plus six minor arcana signs. Gods who govern things, mortals who were governed by them, and the small cards that speak for the everyday.
+Seventy nine cards in the archive: forty nine character cards drawn from epic and tragedy rather than from a generic fantasy cast, six minor arcana signs, and the twenty four Ancient Echoes of the DLC. Gods who govern things, mortals who were governed by them, the small cards that speak for the everyday, and the echoes that answer from before Olympus.
 
-<img src="docs/screens/deck.png" alt="The complete card archive" width="100%">
+<img src="docs/screens/deck.png" alt="The complete card archive: both casts and the minor arcana" width="100%">
+
+The archive above the DLC, every card in frame: the first cast of twenty five, the second cast of twenty four, and the six minor arcana.
 
 <img src="docs/screens/card-detail.png" alt="Card detail view" width="100%">
 
@@ -134,13 +157,14 @@ The game keeps its own save in `localStorage`, so a run survives a reload and th
 
 ```
 src/
-  data.ts       49 character cards, 6 minor arcana, four act scripts
+  data.ts       49 character cards, 6 minor arcana, 24 Ancient Echoes, four act scripts
   game.ts       the whole rules engine as pure state transitions
   App.tsx       every screen: title, oracle reading, draft, board, archive, epilogue
   styles.css    the manuscript look, all of it
 public/
   cards/        the illustrated deck and the card back
   minor/        the six minor arcana cards
+  echoes/       the twenty four Ancient Echoes, the DLC deck
   skins/        rare character skins
   enemies/      act enemies, including the Knossos set
   backgrounds/  four painted boards, the title poster and the rare rooms
@@ -154,6 +178,8 @@ docs/screens/   screenshots used in this README
 ## Art pipeline
 
 The illustrations were generated as Mucha style cast sheets, then cut into single cards by `scripts/build_oracle_cards.py`. The script crops the grid, keeps the parchment edge, sets the card size to 512 by 1152 and writes `assets/cards/card-manifest.json`, which the app and the archive both read. `scripts/import_generated_assets.py` does the same work for the newer sets, the minor arcana, the rare skins and the Knossos enemies. The second cast is cut by `scripts/import_expansion_cards.py`, which reads the card list from `assets/cards/expansion-cast.json`, finds the card edges in each new sheet and prints the names in Georgia. Regenerated crops land in `assets/cards/variants/` and are not tracked.
+
+The Ancient Echoes are cut by `scripts/import_ancient_echoes.py`, which reads `assets/cards/ancient-echoes.json` and the two sheets `assets/cards/sheets/ancient-echoes-01.png` and `ancient-echoes-02.png`. Those sheets already carry their own lettering, the numeral or glyph and the name painted into the artwork, so the script finds the gutters between cards, keeps the whole painted border and writes `public/echoes/` without drawing a name plate.
 
 ## License
 

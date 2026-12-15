@@ -62,7 +62,17 @@ export interface GameState {
   rareSkins: Record<string, string>;
 }
 
-const shuffled = <T,>(items: T[]) => [...items].sort(() => Math.random() - 0.5);
+// A Fisher-Yates shuffle. Sorting with a random comparator is not a shuffle:
+// it leaves the head of the list over-drawn and the tail under-drawn, which
+// matters as soon as the deck has a DLC block at the end of it.
+export const shuffled = <T,>(items: T[]): T[] => {
+  const next = [...items];
+  for (let i = next.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [next[i], next[j]] = [next[j], next[i]];
+  }
+  return next;
+};
 
 export function cellDistance(a: number, b: number): number {
   return Math.abs(Math.floor(a / 5) - Math.floor(b / 5)) + Math.abs((a % 5) - (b % 5));
