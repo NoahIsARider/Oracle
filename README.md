@@ -18,9 +18,17 @@ The same game runs in a browser through the Vite dev server. See [Running it](#r
 - **A fuller minor arcana.** Twenty three more signs join the six that were already there. The suit runs to twenty nine cards, and every one of them answers upright and reversed in the oracle reading.
 - **A louder archive.** One hundred and twenty four cards in all: the two character casts, the twenty two classic arcana, the twenty nine minor arcana, and the twenty four Ancient Echoes of the DLC.
 
+<img src="docs/screens/classic-arcana-sheet.png" alt="The twenty two classic arcana, I The Magician to XXII The Fool" width="100%">
+
+The classic arcana, I to XXII, every card in frame: the old deck the world never stopped copying.
+
 <img src="docs/screens/deck-classic-arcana.png" alt="The classic arcana in the archive, The Magician to The Fool" width="100%">
 
-The classic arcana at the end of the archive: I to XXII, on the same frame and the same cartouche as the rest of the deck.
+The classic arcana in the archive, on the same frame and the same cartouche as the rest of the deck.
+
+<img src="docs/screens/minor-arcana-sheet.png" alt="The twenty nine minor arcana" width="100%">
+
+The minor arcana, twenty nine signs of the everyday: will, bond, truth and keeping.
 
 ## What 2.2 adds
 
