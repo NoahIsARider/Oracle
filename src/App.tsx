@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useMemo, useState, type FormEvent } from 'react';
-import { ancientEchoes, cards, chapters, cardById, echoHouse, echoHouses, minorArcana, type EchoCard, type RoleCard } from './data';
+import { ancientEchoes, cards, chapters, cardById, classicArcana, echoHouse, echoHouses, minorArcana, type ClassicArcana, type EchoCard, type RoleCard } from './data';
 import {
   beginReadingCircle, cardImage, characterImage, cardNeedsTarget, cardRange, cellDistance, chooseReadingCard, createNewGame, endPlayerTurn, enterBoard, oracleEffect,
   playSelectedCard, recruitCard, resolveStoryChoice, returnToTitle, selectBoardCell,
@@ -50,6 +50,7 @@ function App() {
   const [archiveReturn, setArchiveReturn] = useState<'title' | 'pause' | 'battle'>('title');
   const [archiveCard, setArchiveCard] = useState<RoleCard | null>(null);
   const [archiveEcho, setArchiveEcho] = useState<EchoCard | null>(null);
+  const [archiveClassic, setArchiveClassic] = useState<ClassicArcana | null>(null);
   const [showRules, setShowRules] = useState(false);
   const [fortuneQuestion, setFortuneQuestion] = useState('');
   const [fortuneDraw, setFortuneDraw] = useState<FortuneCard[] | null>(null);
@@ -65,7 +66,7 @@ function App() {
   }, [game]);
 
   const chapter = chapters[Math.min(game.chapter, chapters.length - 1)];
-  const archiveCardCount = cards.length + minorArcana.length + ancientEchoes.length;
+  const archiveCardCount = cards.length + minorArcana.length + classicArcana.length + ancientEchoes.length;
   const standardBackdrop = `backgrounds/${['thebes-gate-board.png', 'corinth-board.png', 'knossos-labyrinth.png', 'delphi-inner-board.png'][Math.min(game.chapter, 3)]}`;
   const backdropPath = game.screen === 'title' || game.screen === 'fortune'
     ? 'backgrounds/oracle-title-poster-mucha.png'
@@ -115,7 +116,9 @@ function App() {
     const minors: FortuneCard[] = minorArcana.map((card) => ({ id: card.id, name: card.name, label: card.suit.toUpperCase(), image: card.image, upright: card.upright, reversed: card.reversed, reversedDraw: false }));
     // The DLC deck joins the draw only while its switch is on.
     const echoes: FortuneCard[] = echoDeck ? ancientEchoes.map((card) => ({ id: card.id, name: card.name, label: `ANCIENT ECHO · ${card.house.toUpperCase()}`, image: card.image, upright: card.upright, reversed: card.reversed, reversedDraw: false })) : [];
-    const deck = shuffled([...major, ...minors, ...echoes]).slice(0, 3).map((card) => ({ ...card, reversedDraw: Math.random() < 0.32 }));
+    // The classic arcana are a plain part of the deck, always drawn.
+    const classics: FortuneCard[] = classicArcana.map((card) => ({ id: card.id, name: card.name, label: `CLASSIC ARCANA · ${card.numeral}`, image: card.image, upright: card.upright, reversed: card.reversed, reversedDraw: false }));
+    const deck = shuffled([...major, ...minors, ...classics, ...echoes]).slice(0, 3).map((card) => ({ ...card, reversedDraw: Math.random() < 0.32 }));
     setFortuneDraw(deck);
   };
   const askAnother = () => { setFortuneQuestion(''); setFortuneDraw(null); };
@@ -125,6 +128,7 @@ function App() {
     if (from === 'pause') setPaused(false);
     setArchiveCard(null);
     setArchiveEcho(null);
+    setArchiveClassic(null);
     setGame((state) => ({ ...state, screen: 'archive' }));
   };
   const closeArchive = () => {
@@ -340,10 +344,12 @@ function App() {
 
       {game.screen === 'archive' && (
         <section className="archive-screen">
-          <div className="archive-heading"><div><div className="screen-kicker">THE ILLUSTRATED DECK <i>✦</i> {archiveCardCount} CARDS</div><h1>The Card Archive</h1><p>Gods and tragic lives, the small cards of the everyday, and the echoes that answer from before Olympus.</p></div><button className="back-button" onClick={closeArchive}>← <span>RETURN</span></button></div>
+          <div className="archive-heading"><div><div className="screen-kicker">THE ILLUSTRATED DECK <i>✦</i> {archiveCardCount} CARDS</div><h1>The Card Archive</h1><p>Gods and tragic lives, the classic arcana of the old deck, the small cards of the everyday, and the echoes that answer from before Olympus.</p></div><button className="back-button" onClick={closeArchive}>← <span>RETURN</span></button></div>
           <div className="archive-grid">{cards.map((card) => <button key={card.id} className="archive-card" onClick={() => setArchiveCard(card)}><img src={characterImage(card.id, game.rareSkins)} alt={card.name} /><span>{card.name}</span></button>)}</div>
-          <div className="minor-archive-heading"><small>THE MINOR ARCANA</small><span>Six illustrated signs of the everyday: will, bond, truth and keeping.</span></div>
+          <div className="minor-archive-heading"><small>THE MINOR ARCANA</small><span>Twenty nine illustrated signs of the everyday: will, bond, truth and keeping.</span></div>
           <div className="archive-grid minor-archive-grid">{minorArcana.map((card) => <article key={card.id} className="archive-card minor-archive-card"><img src={card.image} alt={card.name} /><span>{card.name}</span></article>)}</div>
+          <div className="minor-archive-heading"><small>THE CLASSIC ARCANA</small><span>Twenty two old cards, I to XXII. The deck the world never stopped copying.</span></div>
+          <div className="archive-grid minor-archive-grid">{classicArcana.map((card) => <button key={card.id} className="archive-card echo-archive-card" onClick={() => setArchiveClassic(card)}><img src={card.image} alt={card.name} /><span>{card.name}</span></button>)}</div>
           <div className="minor-archive-heading echo-archive-heading"><small>THE ANCIENT ECHOES <i>·</i> DLC</small><span>A power older than the gods. Twenty four cards that answer from before Olympus.</span></div>
           {echoHouses.map((house) => (
             <Fragment key={house.id}>
@@ -357,6 +363,8 @@ function App() {
       {archiveCard && game.screen === 'archive' && <div className="modal-backdrop" onClick={() => setArchiveCard(null)}><div className="card-detail-modal" onClick={(event) => event.stopPropagation()}><img src={characterImage(archiveCard.id, game.rareSkins)} alt={archiveCard.name} /><div className="card-detail-copy"><div className="screen-kicker">CHARACTER ARCANA</div><h2>{archiveCard.name}</h2><span>{archiveCard.epithet}</span><blockquote>“{archiveCard.fate}”</blockquote><div className="detail-ability"><small>{archiveCard.ability.toUpperCase()}</small><p>{archiveCard.description}</p></div><button className="quiet-action" onClick={() => setArchiveCard(null)}>Return to the deck <span>→</span></button></div><button className="close-modal" onClick={() => setArchiveCard(null)}>×</button></div></div>}
 
       {archiveEcho && game.screen === 'archive' && <div className="modal-backdrop" onClick={() => setArchiveEcho(null)}><div className="card-detail-modal echo-detail-modal" onClick={(event) => event.stopPropagation()}><img src={archiveEcho.image} alt={archiveEcho.name} /><div className="card-detail-copy"><div className="screen-kicker">ANCIENT ECHO <i>✦</i> {echoHouse(archiveEcho.house).title.toUpperCase()}</div><h2>{archiveEcho.name}</h2><span>{echoHouse(archiveEcho.house).blurb}</span><div className="echo-voice"><small>UPRIGHT</small><p>{archiveEcho.upright}</p></div><div className="echo-voice is-reversed"><small>REVERSED</small><p>{archiveEcho.reversed}</p></div><button className="quiet-action" onClick={() => setArchiveEcho(null)}>Return to the deck <span>→</span></button></div><button className="close-modal" onClick={() => setArchiveEcho(null)}>×</button></div></div>}
+
+      {archiveClassic && game.screen === 'archive' && <div className="modal-backdrop" onClick={() => setArchiveClassic(null)}><div className="card-detail-modal echo-detail-modal" onClick={(event) => event.stopPropagation()}><img src={archiveClassic.image} alt={archiveClassic.name} /><div className="card-detail-copy"><div className="screen-kicker">CLASSIC ARCANA <i>✦</i> {archiveClassic.numeral}</div><h2>{archiveClassic.name}</h2><span>The old deck, kept whole.</span><div className="echo-voice"><small>UPRIGHT</small><p>{archiveClassic.upright}</p></div><div className="echo-voice is-reversed"><small>REVERSED</small><p>{archiveClassic.reversed}</p></div><button className="quiet-action" onClick={() => setArchiveClassic(null)}>Return to the deck <span>→</span></button></div><button className="close-modal" onClick={() => setArchiveClassic(null)}>×</button></div></div>}
 
       {paused && game.screen !== 'archive' && (
         <div className="modal-backdrop pause-backdrop"><div className="pause-modal"><p>The moment holds. Your progress is saved between turns.</p><button className="primary-action" onClick={() => setPaused(false)}><span>Return to the Board</span><b>→</b></button><button className="quiet-action" onClick={() => setShowRules(true)}>Read the rules <span>?</span></button><button className="quiet-action" onClick={() => openArchive('pause')}>Open the card archive <span>⌘</span></button><button className="quiet-action return-title" onClick={() => { setGame(returnToTitle()); setPaused(false); }}>Return to title <span>↗</span></button></div></div>

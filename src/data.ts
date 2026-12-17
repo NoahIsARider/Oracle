@@ -76,11 +76,34 @@ export interface MinorArcana {
 
 export const minorArcana: MinorArcana[] = [
   { id: 'ace-wands', name: 'Ace of Wands', suit: 'Wands', image: './minor/ace-wands.png', upright: 'A first spark asks for courage and a beginning.', reversed: 'The flame is real, but its direction is not yet clear.' },
-  { id: 'two-cups', name: 'Two of Cups', suit: 'Cups', image: './minor/two-cups.png', upright: 'Trust grows through a mutual and honest exchange.', reversed: 'A bond needs balance before it can be relied upon.' },
-  { id: 'three-swords', name: 'Three of Swords', suit: 'Swords', image: './minor/three-swords.png', upright: 'A difficult truth can open the way to healing.', reversed: 'Grief is loosening; do not mistake tenderness for weakness.' },
-  { id: 'four-pentacles', name: 'Four of Pentacles', suit: 'Pentacles', image: './minor/four-pentacles.png', upright: 'Protect what matters, but leave room for it to grow.', reversed: 'A guarded hand may be holding too tightly.' },
-  { id: 'six-cups', name: 'Six of Cups', suit: 'Cups', image: './minor/six-cups.png', upright: 'Memory offers comfort when it is welcomed, not obeyed.', reversed: 'The past is ready to be seen from a new distance.' },
+  { id: 'three-wands', name: 'Three of Wands', suit: 'Wands', image: './minor/three-wands.png', upright: 'The ship you sent out is coming back. Watch the horizon.', reversed: 'The view from the cliff is lovely, but the map needs a next line.' },
+  { id: 'four-wands', name: 'Four of Wands', suit: 'Wands', image: './minor/four-wands.png', upright: 'A threshold crossed deserves a garland. Let the house remember the day.', reversed: 'The celebration is not the arrival. Do not stop at the door.' },
+  { id: 'five-wands', name: 'Five of Wands', suit: 'Wands', image: './minor/five-wands.png', upright: 'Five hands reach for the same space. Fight fair, and for something that matters.', reversed: 'Not every quarrel is yours. Step out of the ring.' },
   { id: 'seven-wands', name: 'Seven of Wands', suit: 'Wands', image: './minor/seven-wands.png', upright: 'Stand by the choice you have made; your ground can hold.', reversed: 'You need not defend every battle to keep your conviction.' },
+  { id: 'nine-wands', name: 'Nine of Wands', suit: 'Wands', image: './minor/nine-wands.png', upright: 'You have been hurt before. That is why you can stand this time.', reversed: 'Lower the staff long enough to rest. No wall must be guarded all night.' },
+  { id: 'page-wands', name: 'Page of Wands', suit: 'Wands', image: './minor/page-wands.png', upright: 'A bright idea knocks. Answer the door while it is still morning.', reversed: 'An idea without a next step is only smoke. Light a small fire.' },
+  { id: 'queen-wands', name: 'Queen of Wands', suit: 'Wands', image: './minor/queen-wands.png', upright: 'She has been burned and still lights the fire. That is courage.', reversed: 'A flame kept for warmth can become a wall. Keep the hearth open.' },
+  { id: 'two-cups', name: 'Two of Cups', suit: 'Cups', image: './minor/two-cups.png', upright: 'Trust grows through a mutual and honest exchange.', reversed: 'A bond needs balance before it can be relied upon.' },
+  { id: 'three-cups', name: 'Three of Cups', suit: 'Cups', image: './minor/three-cups.png', upright: 'Raise a cup with friends. What is shared is doubled.', reversed: 'A crowd is not always company. Choose the table that tells you the truth.' },
+  { id: 'six-cups', name: 'Six of Cups', suit: 'Cups', image: './minor/six-cups.png', upright: 'Memory offers comfort when it is welcomed, not obeyed.', reversed: 'The past is ready to be seen from a new distance.' },
+  { id: 'seven-cups', name: 'Seven of Cups', suit: 'Cups', image: './minor/seven-cups.png', upright: 'Many cups, many promises. Not all of them are for drinking.', reversed: 'Choose one cup and taste it. The rest will keep.' },
+  { id: 'eight-cups', name: 'Eight of Cups', suit: 'Cups', image: './minor/eight-cups.png', upright: 'Leave the full cup on the table. Some journeys require leaving.', reversed: 'Before you go, look once more. You may only need a walk.' },
+  { id: 'ten-cups', name: 'Ten of Cups', suit: 'Cups', image: './minor/ten-cups.png', upright: 'Home, at last, with everyone you love beneath one roof.', reversed: 'A perfect picture can hide the unsaid. Speak before you raise the glass.' },
+  { id: 'page-cups', name: 'Page of Cups', suit: 'Cups', image: './minor/page-cups.png', upright: 'A message arrives, soft and strange. Read it twice.', reversed: 'A sensitive heart is not a weak one. Let it feel, then decide.' },
+  { id: 'knight-cups', name: 'Knight of Cups', suit: 'Cups', image: './minor/knight-cups.png', upright: 'An offered cup is a hope, not a promise. Carry it gently.', reversed: 'The rider is romantic. Check where the horse is going.' },
+  { id: 'ace-swords', name: 'Ace of Swords', suit: 'Swords', image: './minor/ace-swords.png', upright: 'One clean truth cuts a way through.', reversed: 'A sharp word is still a word. Sharpen it only for what needs cutting.' },
+  { id: 'two-swords', name: 'Two of Swords', suit: 'Swords', image: './minor/two-swords.png', upright: 'Two choices, both sharp. Do not look away from either.', reversed: 'The blindfold is your own hand. Take it off before you decide.' },
+  { id: 'three-swords', name: 'Three of Swords', suit: 'Swords', image: './minor/three-swords.png', upright: 'A difficult truth can open the way to healing.', reversed: 'Grief is loosening; do not mistake tenderness for weakness.' },
+  { id: 'six-swords', name: 'Six of Swords', suit: 'Swords', image: './minor/six-swords.png', upright: 'A crossing is quiet and sad and necessary. Let the far shore come.', reversed: 'You are still carrying what you meant to leave. Set the pack down.' },
+  { id: 'ten-swords', name: 'Ten of Swords', suit: 'Swords', image: './minor/ten-swords.png', upright: 'It is over. The worst is behind you and the sky is already lighter.', reversed: 'You do not have to rise today. Tomorrow the weight will be lighter.' },
+  { id: 'ace-pentacles', name: 'Ace of Pentacles', suit: 'Pentacles', image: './minor/ace-pentacles.png', upright: 'A seed of worth is put in your hand. Plant it somewhere honest.', reversed: 'What you hold is only a coin until you spend it on something real.' },
+  { id: 'two-pentacles', name: 'Two of Pentacles', suit: 'Pentacles', image: './minor/two-pentacles.png', upright: 'Juggle two things while the tide is calm. Balance is a skill.', reversed: 'Two balls, one hand, too many. Set one down.' },
+  { id: 'four-pentacles', name: 'Four of Pentacles', suit: 'Pentacles', image: './minor/four-pentacles.png', upright: 'Protect what matters, but leave room for it to grow.', reversed: 'A guarded hand may be holding too tightly.' },
+  { id: 'five-pentacles', name: 'Five of Pentacles', suit: 'Pentacles', image: './minor/five-pentacles.png', upright: 'You are less alone than the cold makes you feel. Look for the lit window.', reversed: 'The empty street still leads somewhere. Take one step.' },
+  { id: 'seven-pentacles', name: 'Seven of Pentacles', suit: 'Pentacles', image: './minor/seven-pentacles.png', upright: 'What you planted is still growing. Waiting is part of the work.', reversed: 'Do not pull the seedling up to see if the root is there.' },
+  { id: 'eight-pentacles', name: 'Eight of Pentacles', suit: 'Pentacles', image: './minor/eight-pentacles.png', upright: 'Do the small work again, and again, and the hand learns what the head knows.', reversed: 'Not every flaw needs your hammer. Spend the craft where it counts.' },
+  { id: 'nine-pentacles', name: 'Nine of Pentacles', suit: 'Pentacles', image: './minor/nine-pentacles.png', upright: 'A garden that is yours alone, and it was worth tending.', reversed: 'Self-sufficiency is a fine garden. Leave a gate for someone.' },
+  { id: 'king-pentacles', name: 'King of Pentacles', suit: 'Pentacles', image: './minor/king-pentacles.png', upright: 'The harvest is safe. Sit down and let it be enough.', reversed: 'A full barn does not make a full life. Count what the gold cannot.' },
 ];
 
 // The Ancient Echoes DLC. A power older than the gods: minor arcana cards that
@@ -130,6 +153,43 @@ export const ancientEchoes: EchoCard[] = [
 ];
 
 export const echoHouse = (id: EchoHouseId) => echoHouses.find((house) => house.id === id)!;
+
+// The Classic Arcana. The old deck the world never stopped copying, painted in
+// the same hand as the rest of Oracle: twenty two major arcana cards. They join
+// the oracle reading and the archive, never the run's draft.
+export interface ClassicArcana {
+  id: string;
+  numeral: string;
+  name: string;
+  image: string;
+  upright: string;
+  reversed: string;
+}
+
+export const classicArcana: ClassicArcana[] = [
+  { id: 'magician', numeral: 'I', name: 'The Magician', image: './arcana/magician.png', upright: 'The tools are already in your hands. What is missing is the beginning.', reversed: 'A trick is not a spell. Ask what the hand is hiding.' },
+  { id: 'high-priestess', numeral: 'II', name: 'The High Priestess', image: './arcana/high-priestess.png', upright: 'What you know without being told is the oldest book you own.', reversed: 'A secret kept past its season becomes a wall. Open one door.' },
+  { id: 'empress', numeral: 'III', name: 'The Empress', image: './arcana/empress.png', upright: 'What you tend will grow, whether or not you are watching.', reversed: 'A garden held too tightly forgets how to spread. Leave the gate open.' },
+  { id: 'emperor', numeral: 'IV', name: 'The Emperor', image: './arcana/emperor.png', upright: 'A rule well made is a shelter. Make it well.', reversed: 'Order without warmth is a fence with no door.' },
+  { id: 'hierophant', numeral: 'V', name: 'The Hierophant', image: './arcana/hierophant.png', upright: 'Some wisdom is old enough to be worth listening to twice.', reversed: 'A tradition you have never questioned is only a habit wearing robes.' },
+  { id: 'lovers', numeral: 'VI', name: 'The Lovers', image: './arcana/lovers.png', upright: 'A choice made with the whole heart does not need a second opinion.', reversed: 'Two roads cannot both be taken. Stop pretending you can walk both.' },
+  { id: 'chariot', numeral: 'VII', name: 'The Chariot', image: './arcana/chariot.png', upright: 'Hold the reins. The road does not steer itself.', reversed: 'Speed is not direction. Stop before the wheels decide for you.' },
+  { id: 'strength', numeral: 'VIII', name: 'Strength', image: './arcana/strength.png', upright: 'The lion answers a calm hand sooner than a raised one.', reversed: 'Gentleness that has never been tested is only a habit.' },
+  { id: 'hermit', numeral: 'IX', name: 'The Hermit', image: './arcana/hermit.png', upright: 'Some answers only speak when you walk away from the crowd.', reversed: 'Solitude is a room, not a house. You may still open the door.' },
+  { id: 'wheel-of-fortune', numeral: 'X', name: 'The Wheel of Fortune', image: './arcana/wheel-of-fortune.png', upright: 'The wheel does not ask your permission. Learn its turning.', reversed: 'Not every turn is fate. Some of them are only weather.' },
+  { id: 'justice', numeral: 'XI', name: 'Justice', image: './arcana/justice.png', upright: 'Weigh both sides. The scale does not lean for anyone.', reversed: 'A judgement made in anger is a debt paid twice. Put the sword down first.' },
+  { id: 'hanged-man', numeral: 'XII', name: 'The Hanged Man', image: './arcana/hanged-man.png', upright: 'Hang the question upside down and the answer may fall into your hand.', reversed: 'Waiting only counts while you are still watching. Do not mistake stillness for surrender.' },
+  { id: 'death', numeral: 'XIII', name: 'Death', image: './arcana/death.png', upright: 'An ending is a door. Walk through, do not stand in the frame.', reversed: 'What refuses to end will end anyway, and it will cost more later.' },
+  { id: 'temperance', numeral: 'XIV', name: 'Temperance', image: './arcana/temperance.png', upright: 'Pour slowly and measure twice. The cup holds more than you think.', reversed: 'Too much of one good thing is another poison. Take less.' },
+  { id: 'devil', numeral: 'XV', name: 'The Devil', image: './arcana/devil.png', upright: 'The chain is looser than it looks. Check the other end.', reversed: 'A habit only has the power you lend it. Take the loan back.' },
+  { id: 'tower', numeral: 'XVI', name: 'The Tower', image: './arcana/tower.png', upright: 'What falls was not built to stand. Let it come down.', reversed: 'A storm avoided is a storm delayed. Meet the wind before it gathers.' },
+  { id: 'star', numeral: 'XVII', name: 'The Star', image: './arcana/star.png', upright: 'After the worst, the sky is still there. Let it guide you.', reversed: 'A wish without a step is only a sigh. Choose one small action.' },
+  { id: 'moon', numeral: 'XVIII', name: 'The Moon', image: './arcana/moon.png', upright: 'The path in the dark is real, even when you cannot see its end.', reversed: 'The fog thins at dawn. Stop squinting at shadows.' },
+  { id: 'sun', numeral: 'XIX', name: 'The Sun', image: './arcana/sun.png', upright: 'Joy is not a reward. It is the light you happen to stand in.', reversed: 'A bright day can burn. Rest in the shade before you walk on.' },
+  { id: 'judgement', numeral: 'XX', name: 'Judgement', image: './arcana/judgement.png', upright: 'The horn has sounded. Rise. The old self may stay in the ground.', reversed: 'The summons will come again. This time answer it.' },
+  { id: 'world', numeral: 'XXI', name: 'The World', image: './arcana/world.png', upright: 'The circle closes. Everything you carried was part of the journey.', reversed: 'The last step is the one you keep not taking. Take it.' },
+  { id: 'fool', numeral: 'XXII', name: 'The Fool', image: './arcana/fool.png', upright: 'Step off the edge with your eyes open. The fall is part of the path.', reversed: 'Not every cliff is a door. Look before you leap.' },
+];
 
 export const chapters = [
   {

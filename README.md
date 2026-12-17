@@ -8,9 +8,19 @@ Oracle is a small complete game. You draw a Fate card, pick two companions, and 
 
 ## Download
 
-[**Oracle 2.2.0 for Windows**](https://github.com/NoahIsARider/Oracle/releases/latest) is one portable executable. Download it, run it, keep it anywhere. No installer and no account.
+[**Oracle 2.3.0 for Windows**](https://github.com/NoahIsARider/Oracle/releases/latest) is one portable executable. Download it, run it, keep it anywhere. No installer and no account.
 
 The same game runs in a browser through the Vite dev server. See [Running it](#running-it).
+
+## What 2.3 adds
+
+- **The classic arcana.** The old tarot deck, painted in the same hand as the rest: twenty two major arcana, I to XXII, from The Magician to The Fool.
+- **A fuller minor arcana.** Twenty three more signs join the six that were already there. The suit runs to twenty nine cards, and every one of them answers upright and reversed in the oracle reading.
+- **A louder archive.** One hundred and twenty four cards in all: the two character casts, the twenty two classic arcana, the twenty nine minor arcana, and the twenty four Ancient Echoes of the DLC.
+
+<img src="docs/screens/deck-classic-arcana.png" alt="The classic arcana in the archive, The Magician to The Fool" width="100%">
+
+The classic arcana at the end of the archive: I to XXII, on the same frame and the same cartouche as the rest of the deck.
 
 ## What 2.2 adds
 
@@ -110,7 +120,7 @@ The epilogue keeps a ledger of what you rewrote, what you accepted, how much Fav
 
 A reading that never touches your run. Hold one question in mind, draw three cards from the whole deck, major and minor, and get the past, the present and the possible. A card can arrive reversed, and a reversed card answers with its other voice.
 
-The **Ancient Echoes** switch sits under the question. On, the echo deck joins the draw; off, the reading draws from the original fifty five cards alone. The switch is a preference, so it never touches a run or its save.
+The **Ancient Echoes** switch sits under the question. On, the echo deck joins the draw; off, the reading draws from the hundred cards of the main deck alone (forty nine characters, twenty two classic arcana and twenty nine minor arcana). The switch is a preference, so it never touches a run or its save.
 
 <img src="docs/screens/fortune-reading.png" alt="A three card reading with an Ancient Echo answering" width="100%">
 
@@ -118,7 +128,7 @@ A reading with one echo in it: two character cards and Cancer, an echo of the si
 
 ## The deck
 
-Seventy nine cards in the archive: forty nine character cards drawn from epic and tragedy rather than from a generic fantasy cast, six minor arcana signs, and the twenty four Ancient Echoes of the DLC. Gods who govern things, mortals who were governed by them, the small cards that speak for the everyday, and the echoes that answer from before Olympus.
+One hundred and twenty four cards in the archive: forty nine character cards drawn from epic and tragedy rather than from a generic fantasy cast, twenty two classic arcana from the old tarot deck, twenty nine minor arcana signs, and the twenty four Ancient Echoes of the DLC. Gods who govern things, mortals who were governed by them, the old deck that outlived them, the small cards that speak for the everyday, and the echoes that answer from before Olympus.
 
 <img src="docs/screens/deck.png" alt="The archive above the DLC: both casts and the minor arcana" width="100%">
 
@@ -157,13 +167,14 @@ The game keeps its own save in `localStorage`, so a run survives a reload and th
 
 ```
 src/
-  data.ts       49 character cards, 6 minor arcana, 24 Ancient Echoes, four act scripts
+  data.ts       49 character cards, 29 minor arcana, 22 classic arcana, 24 Ancient Echoes, four act scripts
   game.ts       the whole rules engine as pure state transitions
   App.tsx       every screen: title, oracle reading, draft, board, archive, epilogue
   styles.css    the manuscript look, all of it
 public/
   cards/        the illustrated deck and the card back
-  minor/        the six minor arcana cards
+  minor/        the twenty nine minor arcana cards
+  arcana/       the twenty two classic arcana cards
   echoes/       the twenty four Ancient Echoes, the DLC deck
   skins/        rare character skins
   enemies/      act enemies, including the Knossos set
@@ -178,6 +189,8 @@ docs/screens/   screenshots used in this README
 ## Art pipeline
 
 The illustrations were generated as Mucha style cast sheets, then cut into single cards by `scripts/build_oracle_cards.py`. The script crops the grid, keeps the parchment edge, sets the card size to 512 by 1152 and writes `assets/cards/card-manifest.json`, which the app and the archive both read. `scripts/import_generated_assets.py` does the same work for the newer sets, the minor arcana, the rare skins and the Knossos enemies. The second cast is cut by `scripts/import_expansion_cards.py`, which reads the card list from `assets/cards/expansion-cast.json`, finds the card edges in each new sheet and prints the names in Georgia. Regenerated crops land in `assets/cards/variants/` and are not tracked.
+
+The classic arcana are cut by `scripts/import_classic_arcana.py`, which reads `assets/cards/classic-arcana.json` and the four sheets `assets/cards/sheets/classic-arcana-01.png` to `classic-minor-02.png`. The majors live at `public/arcana/` and the new minors at `public/minor/`; like the echoes, those sheets carry their own lettering, so the script never draws a name plate. A single row of touching cards is divided evenly from its opaque bounding box; a six by two sheet is read from the alpha gutters.
 
 The Ancient Echoes are cut by `scripts/import_ancient_echoes.py`, which reads `assets/cards/ancient-echoes.json` and the two sheets `assets/cards/sheets/ancient-echoes-01.png` and `ancient-echoes-02.png`. Those sheets already carry their own lettering, the numeral or glyph and the name painted into the artwork, so the script finds the gutters between cards, keeps the whole painted border and writes `public/echoes/` without drawing a name plate.
 

@@ -1,0 +1,87 @@
+{
+  "title": "Oracle Classic Arcana",
+  "note": "The classic tarot deck, painted in the same hand as the rest of Oracle. Twenty two major arcana and twenty three minor arcana, four sheets. The numerals and names are painted into the artwork, so scripts/import_classic_arcana.py only finds the card edges and crops them to 512 by 1152. The second six of swords (classic-minor-01 slot 5) is a duplicate of classic-minor-02 slot 4 and is left out.",
+  "card_size": {
+    "width": 512,
+    "height": 1152
+  },
+  "sheets": [
+    {
+      "id": "arcana-1",
+      "file": "classic-arcana-01.png",
+      "columns": 6,
+      "rows": 2,
+      "kind": "major"
+    },
+    {
+      "id": "arcana-2",
+      "file": "classic-arcana-02.png",
+      "columns": 10,
+      "rows": 1,
+      "kind": "major"
+    },
+    {
+      "id": "minor-1",
+      "file": "classic-minor-01.png",
+      "columns": 12,
+      "rows": 1,
+      "kind": "minor"
+    },
+    {
+      "id": "minor-2",
+      "file": "classic-minor-02.png",
+      "columns": 6,
+      "rows": 2,
+      "kind": "minor"
+    }
+  ],
+  "cards": [
+    { "id": "magician", "name": "The Magician", "kind": "major", "numeral": "I", "sheet": "arcana-1", "slot": [0, 0], "upright": "The tools are already in your hands. What is missing is the beginning.", "reversed": "A trick is not a spell. Ask what the hand is hiding." },
+    { "id": "high-priestess", "name": "The High Priestess", "kind": "major", "numeral": "II", "sheet": "arcana-1", "slot": [0, 1], "upright": "What you know without being told is the oldest book you own.", "reversed": "A secret kept past its season becomes a wall. Open one door." },
+    { "id": "empress", "name": "The Empress", "kind": "major", "numeral": "III", "sheet": "arcana-1", "slot": [0, 2], "upright": "What you tend will grow, whether or not you are watching.", "reversed": "A garden held too tightly forgets how to spread. Leave the gate open." },
+    { "id": "emperor", "name": "The Emperor", "kind": "major", "numeral": "IV", "sheet": "arcana-1", "slot": [0, 3], "upright": "A rule well made is a shelter. Make it well.", "reversed": "Order without warmth is a fence with no door." },
+    { "id": "hierophant", "name": "The Hierophant", "kind": "major", "numeral": "V", "sheet": "arcana-1", "slot": [0, 4], "upright": "Some wisdom is old enough to be worth listening to twice.", "reversed": "A tradition you have never questioned is only a habit wearing robes." },
+    { "id": "lovers", "name": "The Lovers", "kind": "major", "numeral": "VI", "sheet": "arcana-1", "slot": [0, 5], "upright": "A choice made with the whole heart does not need a second opinion.", "reversed": "Two roads cannot both be taken. Stop pretending you can walk both." },
+    { "id": "chariot", "name": "The Chariot", "kind": "major", "numeral": "VII", "sheet": "arcana-1", "slot": [1, 0], "upright": "Hold the reins. The road does not steer itself.", "reversed": "Speed is not direction. Stop before the wheels decide for you." },
+    { "id": "strength", "name": "Strength", "kind": "major", "numeral": "VIII", "sheet": "arcana-1", "slot": [1, 1], "upright": "The lion answers a calm hand sooner than a raised one.", "reversed": "Gentleness that has never been tested is only a habit." },
+    { "id": "hermit", "name": "The Hermit", "kind": "major", "numeral": "IX", "sheet": "arcana-1", "slot": [1, 2], "upright": "Some answers only speak when you walk away from the crowd.", "reversed": "Solitude is a room, not a house. You may still open the door." },
+    { "id": "wheel-of-fortune", "name": "The Wheel of Fortune", "kind": "major", "numeral": "X", "sheet": "arcana-1", "slot": [1, 3], "upright": "The wheel does not ask your permission. Learn its turning.", "reversed": "Not every turn is fate. Some of them are only weather." },
+    { "id": "justice", "name": "Justice", "kind": "major", "numeral": "XI", "sheet": "arcana-1", "slot": [1, 4], "upright": "Weigh both sides. The scale does not lean for anyone.", "reversed": "A judgement made in anger is a debt paid twice. Put the sword down first." },
+    { "id": "hanged-man", "name": "The Hanged Man", "kind": "major", "numeral": "XII", "sheet": "arcana-1", "slot": [1, 5], "upright": "Hang the question upside down and the answer may fall into your hand.", "reversed": "Waiting only counts while you are still watching. Do not mistake stillness for surrender." },
+    { "id": "death", "name": "Death", "kind": "major", "numeral": "XIII", "sheet": "arcana-2", "slot": [0, 0], "upright": "An ending is a door. Walk through, do not stand in the frame.", "reversed": "What refuses to end will end anyway, and it will cost more later." },
+    { "id": "temperance", "name": "Temperance", "kind": "major", "numeral": "XIV", "sheet": "arcana-2", "slot": [0, 1], "upright": "Pour slowly and measure twice. The cup holds more than you think.", "reversed": "Too much of one good thing is another poison. Take less." },
+    { "id": "devil", "name": "The Devil", "kind": "major", "numeral": "XV", "sheet": "arcana-2", "slot": [0, 2], "upright": "The chain is looser than it looks. Check the other end.", "reversed": "A habit only has the power you lend it. Take the loan back." },
+    { "id": "tower", "name": "The Tower", "kind": "major", "numeral": "XVI", "sheet": "arcana-2", "slot": [0, 3], "upright": "What falls was not built to stand. Let it come down.", "reversed": "A storm avoided is a storm delayed. Meet the wind before it gathers." },
+    { "id": "star", "name": "The Star", "kind": "major", "numeral": "XVII", "sheet": "arcana-2", "slot": [0, 4], "upright": "After the worst, the sky is still there. Let it guide you.", "reversed": "A wish without a step is only a sigh. Choose one small action." },
+    { "id": "moon", "name": "The Moon", "kind": "major", "numeral": "XVIII", "sheet": "arcana-2", "slot": [0, 5], "upright": "The path in the dark is real, even when you cannot see its end.", "reversed": "The fog thins at dawn. Stop squinting at shadows." },
+    { "id": "sun", "name": "The Sun", "kind": "major", "numeral": "XIX", "sheet": "arcana-2", "slot": [0, 6], "upright": "Joy is not a reward. It is the light you happen to stand in.", "reversed": "A bright day can burn. Rest in the shade before you walk on." },
+    { "id": "judgement", "name": "Judgement", "kind": "major", "numeral": "XX", "sheet": "arcana-2", "slot": [0, 7], "upright": "The horn has sounded. Rise. The old self may stay in the ground.", "reversed": "The summons will come again. This time answer it." },
+    { "id": "world", "name": "The World", "kind": "major", "numeral": "XXI", "sheet": "arcana-2", "slot": [0, 8], "upright": "The circle closes. Everything you carried was part of the journey.", "reversed": "The last step is the one you keep not taking. Take it." },
+    { "id": "fool", "name": "The Fool", "kind": "major", "numeral": "XXII", "sheet": "arcana-2", "slot": [0, 9], "upright": "Step off the edge with your eyes open. The fall is part of the path.", "reversed": "Not every cliff is a door. Look before you leap." },
+
+    { "id": "ace-pentacles", "name": "Ace of Pentacles", "kind": "minor", "suit": "Pentacles", "sheet": "minor-1", "slot": [0, 0], "upright": "A seed of worth is put in your hand. Plant it somewhere honest.", "reversed": "What you hold is only a coin until you spend it on something real." },
+    { "id": "two-swords", "name": "Two of Swords", "kind": "minor", "suit": "Swords", "sheet": "minor-1", "slot": [0, 1], "upright": "Two choices, both sharp. Do not look away from either.", "reversed": "The blindfold is your own hand. Take it off before you decide." },
+    { "id": "three-cups", "name": "Three of Cups", "kind": "minor", "suit": "Cups", "sheet": "minor-1", "slot": [0, 2], "upright": "Raise a cup with friends. What is shared is doubled.", "reversed": "A crowd is not always company. Choose the table that tells you the truth." },
+    { "id": "four-wands", "name": "Four of Wands", "kind": "minor", "suit": "Wands", "sheet": "minor-1", "slot": [0, 3], "upright": "A threshold crossed deserves a garland. Let the house remember the day.", "reversed": "The celebration is not the arrival. Do not stop at the door." },
+    { "id": "five-pentacles", "name": "Five of Pentacles", "kind": "minor", "suit": "Pentacles", "sheet": "minor-1", "slot": [0, 4], "upright": "You are less alone than the cold makes you feel. Look for the lit window.", "reversed": "The empty street still leads somewhere. Take one step." },
+    { "id": "seven-cups", "name": "Seven of Cups", "kind": "minor", "suit": "Cups", "sheet": "minor-1", "slot": [0, 6], "upright": "Many cups, many promises. Not all of them are for drinking.", "reversed": "Choose one cup and taste it. The rest will keep." },
+    { "id": "eight-pentacles", "name": "Eight of Pentacles", "kind": "minor", "suit": "Pentacles", "sheet": "minor-1", "slot": [0, 7], "upright": "Do the small work again, and again, and the hand learns what the head knows.", "reversed": "Not every flaw needs your hammer. Spend the craft where it counts." },
+    { "id": "nine-wands", "name": "Nine of Wands", "kind": "minor", "suit": "Wands", "sheet": "minor-1", "slot": [0, 8], "upright": "You have been hurt before. That is why you can stand this time.", "reversed": "Lower the staff long enough to rest. No wall must be guarded all night." },
+    { "id": "ten-cups", "name": "Ten of Cups", "kind": "minor", "suit": "Cups", "sheet": "minor-1", "slot": [0, 9], "upright": "Home, at last, with everyone you love beneath one roof.", "reversed": "A perfect picture can hide the unsaid. Speak before you raise the glass." },
+    { "id": "page-wands", "name": "Page of Wands", "kind": "minor", "suit": "Wands", "sheet": "minor-1", "slot": [0, 10], "upright": "A bright idea knocks. Answer the door while it is still morning.", "reversed": "An idea without a next step is only smoke. Light a small fire." },
+    { "id": "knight-cups", "name": "Knight of Cups", "kind": "minor", "suit": "Cups", "sheet": "minor-1", "slot": [0, 11], "upright": "An offered cup is a hope, not a promise. Carry it gently.", "reversed": "The rider is romantic. Check where the horse is going." },
+
+    { "id": "ace-swords", "name": "Ace of Swords", "kind": "minor", "suit": "Swords", "sheet": "minor-2", "slot": [0, 0], "upright": "One clean truth cuts a way through.", "reversed": "A sharp word is still a word. Sharpen it only for what needs cutting." },
+    { "id": "two-pentacles", "name": "Two of Pentacles", "kind": "minor", "suit": "Pentacles", "sheet": "minor-2", "slot": [0, 1], "upright": "Juggle two things while the tide is calm. Balance is a skill.", "reversed": "Two balls, one hand, too many. Set one down." },
+    { "id": "three-wands", "name": "Three of Wands", "kind": "minor", "suit": "Wands", "sheet": "minor-2", "slot": [0, 2], "upright": "The ship you sent out is coming back. Watch the horizon.", "reversed": "The view from the cliff is lovely, but the map needs a next line." },
+    { "id": "five-wands", "name": "Five of Wands", "kind": "minor", "suit": "Wands", "sheet": "minor-2", "slot": [0, 3], "upright": "Five hands reach for the same space. Fight fair, and for something that matters.", "reversed": "Not every quarrel is yours. Step out of the ring." },
+    { "id": "six-swords", "name": "Six of Swords", "kind": "minor", "suit": "Swords", "sheet": "minor-2", "slot": [0, 4], "upright": "A crossing is quiet and sad and necessary. Let the far shore come.", "reversed": "You are still carrying what you meant to leave. Set the pack down." },
+    { "id": "seven-pentacles", "name": "Seven of Pentacles", "kind": "minor", "suit": "Pentacles", "sheet": "minor-2", "slot": [0, 5], "upright": "What you planted is still growing. Waiting is part of the work.", "reversed": "Do not pull the seedling up to see if the root is there." },
+    { "id": "eight-cups", "name": "Eight of Cups", "kind": "minor", "suit": "Cups", "sheet": "minor-2", "slot": [1, 0], "upright": "Leave the full cup on the table. Some journeys require leaving.", "reversed": "Before you go, look once more. You may only need a walk." },
+    { "id": "nine-pentacles", "name": "Nine of Pentacles", "kind": "minor", "suit": "Pentacles", "sheet": "minor-2", "slot": [1, 1], "upright": "A garden that is yours alone, and it was worth tending.", "reversed": "Self-sufficiency is a fine garden. Leave a gate for someone." },
+    { "id": "ten-swords", "name": "Ten of Swords", "kind": "minor", "suit": "Swords", "sheet": "minor-2", "slot": [1, 2], "upright": "It is over. The worst is behind you and the sky is already lighter.", "reversed": "You do not have to rise today. Tomorrow the weight will be lighter." },
+    { "id": "page-cups", "name": "Page of Cups", "kind": "minor", "suit": "Cups", "sheet": "minor-2", "slot": [1, 3], "upright": "A message arrives, soft and strange. Read it twice.", "reversed": "A sensitive heart is not a weak one. Let it feel, then decide." },
+    { "id": "queen-wands", "name": "Queen of Wands", "kind": "minor", "suit": "Wands", "sheet": "minor-2", "slot": [1, 4], "upright": "She has been burned and still lights the fire. That is courage.", "reversed": "A flame kept for warmth can become a wall. Keep the hearth open." },
+    { "id": "king-pentacles", "name": "King of Pentacles", "kind": "minor", "suit": "Pentacles", "sheet": "minor-2", "slot": [1, 5], "upright": "The harvest is safe. Sit down and let it be enough.", "reversed": "A full barn does not make a full life. Count what the gold cannot." }
+  ]
+}
