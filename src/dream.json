@@ -1,0 +1,499 @@
+[
+  {
+    "id": "achilles",
+    "name": "阿喀琉斯",
+    "film": "宾虚",
+    "image": "./skins/dream/1.png",
+    "line": "战车掠过最后一个弯道，风只追得上我的红缨。"
+  },
+  {
+    "id": "ajax",
+    "name": "埃阿斯",
+    "film": "光荣之路",
+    "image": "./skins/dream/2.png",
+    "line": "他们在地图上画了一寸，我的弟兄走了一生。"
+  },
+  {
+    "id": "aphrodite",
+    "name": "阿佛洛狄忒",
+    "film": "罗密欧与朱丽叶",
+    "image": "./skins/dream/3.png",
+    "line": "玫瑰可以随你姓什么，只要今夜你还肯翻过那堵墙。"
+  },
+  {
+    "id": "apollo",
+    "name": "阿波罗",
+    "film": "雨中曲",
+    "image": "./skins/dream/4.png",
+    "line": "太阳偶尔也想淋场雨，好听听整条街怎样为它伴奏。"
+  },
+  {
+    "id": "ares",
+    "name": "阿瑞斯",
+    "film": "万世英雄",
+    "image": "./skins/dream/5.png",
+    "line": "城头还认得这面战旗，哪怕明日披甲上马的只是一具空壳。"
+  },
+  {
+    "id": "ariadne",
+    "name": "阿里阿德涅",
+    "film": "迷魂记",
+    "image": "./skins/dream/6.png",
+    "line": "我把红线系在楼梯扶手上。每绕一圈，就离昨天的我更近一点。"
+  },
+  {
+    "id": "artemis",
+    "name": "阿尔忒弥斯",
+    "film": "海蒂",
+    "image": "./skins/dream/7.png",
+    "line": "在山上，鹿铃一响，连月亮都知道回家的路。"
+  },
+  {
+    "id": "asterius",
+    "name": "阿斯忒里俄斯",
+    "film": "巴黎圣母院",
+    "image": "./skins/dream/8.png",
+    "line": "全巴黎都听得见我的钟声，只有你听得懂。"
+  },
+  {
+    "id": "athena",
+    "name": "雅典娜",
+    "film": "花木兰",
+    "image": "./skins/dream/9.png",
+    "line": "万里赴戎机，关山度若飞。"
+  },
+  {
+    "id": "cassandra",
+    "name": "卡珊德拉",
+    "film": "煤气灯下",
+    "image": "./skins/dream/10.png",
+    "line": "灯又暗了一寸。这一次，我把它写在了预言的背面。"
+  },
+  {
+    "id": "cerberus",
+    "name": "刻耳柏洛斯",
+    "film": "阴间大法师",
+    "image": "./skins/dream/11.png",
+    "line": "三张嘴各喊一遍你的名字，阴间的值夜班就该交给你了。"
+  },
+  {
+    "id": "chaos",
+    "name": "卡俄斯",
+    "film": "隐形人",
+    "image": "./skins/dream/12.png",
+    "line": "绷带一圈圈落下，镜子里露出了宇宙最初的模样。"
+  },
+  {
+    "id": "charon",
+    "name": "卡戎",
+    "film": "第三人",
+    "image": "./skins/dream/13.png",
+    "line": "渡钱只收一个人的。可隧道那头，怎么多了一串脚步声？"
+  },
+  {
+    "id": "circe",
+    "name": "喀耳刻",
+    "film": "莎乐美",
+    "image": "./skins/dream/14.png",
+    "line": "第七重纱落地时，银盘里映出了许愿人的脸。"
+  },
+  {
+    "id": "demeter",
+    "name": "得墨忒耳",
+    "film": "乱世佳人",
+    "image": "./skins/dream/15.png",
+    "line": "庄园烧尽了。我攥紧裙袋里最后一把麦种。"
+  },
+  {
+    "id": "dionysus",
+    "name": "狄俄尼索斯",
+    "film": "查理与巧克力工厂",
+    "image": "./skins/dream/16.png",
+    "line": "谁说葡萄只能酿酒？尝尝这颗会让舌头跳舞的糖。"
+  },
+  {
+    "id": "echo",
+    "name": "厄科",
+    "film": "咫尺天涯",
+    "image": "./skins/dream/17.png",
+    "line": "做天使时，我听得见整座城的心事。落地后，我只想听你叫我一声。"
+  },
+  {
+    "id": "electra",
+    "name": "厄勒克特拉",
+    "film": "哈姆雷特",
+    "image": "./skins/dream/18.png",
+    "line": "父亲的幽灵来过了。今夜，该由女儿替他把戏演完。"
+  },
+  {
+    "id": "eris",
+    "name": "厄里斯",
+    "film": "兰闺惊变",
+    "image": "./skins/dream/19.png",
+    "line": "掌声停了四十年，她还在等妹妹替她拉开帷幕。"
+  },
+  {
+    "id": "eurydice",
+    "name": "欧律狄刻",
+    "film": "红菱艳",
+    "image": "./skins/dream/20.png",
+    "line": "谢幕时我想回到人间，红鞋却替我又跳了一支舞。"
+  },
+  {
+    "id": "hades",
+    "name": "哈迪斯",
+    "film": "独行杀手",
+    "image": "./skins/dream/21.png",
+    "line": "巴黎的末班车开走了，地狱的看门犬还在站台上等我。"
+  },
+  {
+    "id": "hecate",
+    "name": "赫卡忒",
+    "film": "黑水仙",
+    "image": "./skins/dream/22.png",
+    "line": "我掌管所有岔路的钥匙，却锁不住从山口吹来的花香。"
+  },
+  {
+    "id": "hephaestus",
+    "name": "赫淮斯托斯",
+    "film": "摩登时代",
+    "image": "./skins/dream/23.png",
+    "line": "下班铃响过了，铁匠的双手还在替星辰拧紧螺丝。"
+  },
+  {
+    "id": "hera",
+    "name": "赫拉",
+    "film": "埃及艳后",
+    "image": "./skins/dream/24.png",
+    "line": "尼罗河把两岸献给我，我只取一支孔雀翎，在盟约上签名。"
+  },
+  {
+    "id": "heracles",
+    "name": "赫拉克勒斯",
+    "film": "淘金记",
+    "image": "./skins/dream/25.png",
+    "line": "十二桩苦役我都熬过来了。今晚，谁来教我把皮靴煮软？"
+  },
+  {
+    "id": "hermes",
+    "name": "赫尔墨斯",
+    "film": "罗马假日",
+    "image": "./skins/dream/26.png",
+    "line": "今天不替诸神送信。后座留给一个只有一天假期的姑娘。"
+  },
+  {
+    "id": "hestia",
+    "name": "赫斯提亚",
+    "film": "蝴蝶梦",
+    "image": "./skins/dream/27.png",
+    "line": "炉火记得这座宅邸的每一任女主人，连灰烬也唤着她的名字。"
+  },
+  {
+    "id": "hypnos",
+    "name": "修普诺斯",
+    "film": "卡里加里博士的小屋",
+    "image": "./skins/dream/28.png",
+    "line": "请把那只柜子关上。梦神也想睡一个没人指使的觉。"
+  },
+  {
+    "id": "icarus",
+    "name": "伊卡洛斯",
+    "film": "达芬奇的一生",
+    "image": "./skins/dream/29.png",
+    "line": "大师在图纸上替我算好了风，却漏算了我对太阳的爱。"
+  },
+  {
+    "id": "iphigenia",
+    "name": "伊菲革涅亚",
+    "film": "女继承人",
+    "image": "./skins/dream/30.png",
+    "line": "他终于回来了。我举着烛台，慢慢走过那扇没有打开的门。"
+  },
+  {
+    "id": "medea",
+    "name": "美狄亚",
+    "film": "美人计",
+    "image": "./skins/dream/31.png",
+    "line": "酒窖的钥匙贴着掌心，我得在下一支舞前学会信任你。"
+  },
+  {
+    "id": "medusa",
+    "name": "美杜莎",
+    "film": "蛇蝎美人",
+    "image": "./skins/dream/32.png",
+    "line": "今晚的珠宝都上了保险，唯独别让摄影机拍到我的眼睛。"
+  },
+  {
+    "id": "megaera",
+    "name": "墨盖拉",
+    "film": "红与黑",
+    "image": "./skins/dream/33.png",
+    "line": "红制服许我功名，黑长袍许我前程。复仇女神只肯许我一把剑。"
+  },
+  {
+    "id": "melinoe",
+    "name": "墨利诺厄",
+    "film": "化身博士",
+    "image": "./skins/dream/34.png",
+    "line": "天亮前，镜中的另一个我抢先吹熄了灯。"
+  },
+  {
+    "id": "nemesis",
+    "name": "涅墨西斯",
+    "film": "控方证人",
+    "image": "./skins/dream/35.png",
+    "line": "请陪审团留神。刚才那句誓言落下时，天平轻了一分。"
+  },
+  {
+    "id": "nyx",
+    "name": "倪克斯",
+    "film": "德古拉",
+    "image": "./skins/dream/36.png",
+    "line": "我把夜色借给伯爵，约好第一声鸡鸣时归还。"
+  },
+  {
+    "id": "odysseus",
+    "name": "奥德修斯",
+    "film": "漩涡之外",
+    "image": "./skins/dream/37.png",
+    "line": "我换过名字，换过港口。旧日的潮水照样找到了我。"
+  },
+  {
+    "id": "oedipus",
+    "name": "俄狄浦斯",
+    "film": "罗生门",
+    "image": "./skins/dream/38.png",
+    "line": "雨停以前，每个人都说自己亲眼见过真相。包括我这个盲人。"
+  },
+  {
+    "id": "orpheus",
+    "name": "俄耳甫斯",
+    "film": "汉诺威广场",
+    "image": "./skins/dream/39.png",
+    "line": "那夜广场上响起的曲子，有一小节是火焰替我写的。"
+  },
+  {
+    "id": "patroclus",
+    "name": "帕特洛克洛斯",
+    "film": "乡村牧师日记",
+    "image": "./skins/dream/40.png",
+    "line": "今天的日记只写了两行。余下的纸，留给一个沉默的祷告。"
+  },
+  {
+    "id": "penelope",
+    "name": "佩涅洛佩",
+    "film": "琼楼遗恨",
+    "image": "./skins/dream/41.png",
+    "line": "白昼织成的家，入夜便从楼梯尽头一针针脱了线。"
+  },
+  {
+    "id": "persephone",
+    "name": "珀耳塞福涅",
+    "film": "绿野仙踪",
+    "image": "./skins/dream/42.png",
+    "line": "沿着黄砖路走吧。就算春天迷了路，也有一颗石榴记得家。"
+  },
+  {
+    "id": "poseidon",
+    "name": "波塞冬",
+    "film": "海底两万里",
+    "image": "./skins/dream/43.png",
+    "line": "舷窗外的两万里海疆，都是我曾赤足走过的庭院。"
+  },
+  {
+    "id": "scylla",
+    "name": "斯库拉",
+    "film": "百万人鱼",
+    "image": "./skins/dream/44.png",
+    "line": "指挥一抬手，我的每一条触腕都在水面开出一朵花。"
+  },
+  {
+    "id": "sisyphus",
+    "name": "西西弗斯",
+    "film": "悲惨世界",
+    "image": "./skins/dream/45.png",
+    "line": "他们给我一个囚号。山顶的风却还记得我的名字。"
+  },
+  {
+    "id": "thanatos",
+    "name": "塔纳托斯",
+    "film": "诺斯费拉图",
+    "image": "./skins/dream/46.png",
+    "line": "钟敲了十二下，瘟疫的船靠了岸。我收起翅膀，免得惊醒孩子。"
+  },
+  {
+    "id": "theseus",
+    "name": "忒修斯",
+    "film": "黑郁金香",
+    "image": "./skins/dream/47.png",
+    "line": "黑郁金香别在胸前，今夜的迷宫是整座城。"
+  },
+  {
+    "id": "zagreus",
+    "name": "扎格柔斯",
+    "film": "乌鸦",
+    "image": "./skins/dream/48.png",
+    "line": "渡过冥河时，一只乌鸦把你的名字衔了回来。"
+  },
+  {
+    "id": "zeus",
+    "name": "宙斯",
+    "film": "浮士德",
+    "image": "./skins/dream/49.png",
+    "line": "雷霆可以劈开契约，却劈不开那个甘愿签字的瞬间。"
+  },
+  {
+    "id": "medea",
+    "name": "美狄亚",
+    "film": "双重赔偿",
+    "image": "./skins/dream/50.png",
+    "line": "保单上写着双倍赔偿。亲爱的，你猜酒杯里装了几份？"
+  },
+  {
+    "id": "orpheus",
+    "name": "俄耳甫斯",
+    "film": "斯文加利",
+    "image": "./skins/dream/51.png",
+    "line": "摆锤来回七次，满座宾客都忘了歌声原本属于谁。"
+  },
+  {
+    "id": "dionysus",
+    "name": "狄俄尼索斯",
+    "film": "大肆挥霍",
+    "image": "./skins/dream/52.png",
+    "line": "今夜让钞票像葡萄叶一样落下来，明早再问谁来付账。"
+  },
+  {
+    "id": "echo",
+    "name": "厄科",
+    "film": "残花泪",
+    "image": "./skins/dream/53.png",
+    "line": "雾把街灯揉成一朵黄花，我小心地捧着它，没敢哭出声。"
+  },
+  {
+    "id": "eurydice",
+    "name": "欧律狄刻",
+    "film": "祖祖",
+    "image": "./skins/dream/54.png",
+    "line": "金笼升到穹顶时，我终于看见了最后一排的你。"
+  },
+  {
+    "id": "hermes",
+    "name": "赫尔墨斯",
+    "film": "雾都孤儿",
+    "image": "./skins/dream/55.png",
+    "line": "信使的手快得很，今天却只想多拿一勺热粥。"
+  },
+  {
+    "id": "hestia",
+    "name": "赫斯提亚",
+    "film": "逆旅惊魂",
+    "image": "./skins/dream/56.png",
+    "line": "旅店的招牌在雨里忽明忽灭。我提着灯，逐扇数过去，多了一间房。"
+  },
+  {
+    "id": "theseus",
+    "name": "忒修斯",
+    "film": "乞丐王子",
+    "image": "./skins/dream/57.png",
+    "line": "换过衣裳才知道，王宫的门只认得金线。"
+  },
+  {
+    "id": "patroclus",
+    "name": "帕特洛克洛斯",
+    "film": "少年维特的烦恼",
+    "image": "./skins/dream/58.png",
+    "line": "蓝衣袋里藏着最后一封信，黄背心下藏着不肯安静的心。"
+  },
+  {
+    "id": "iphigenia",
+    "name": "伊菲革涅亚",
+    "film": "可怜的富家小姑娘",
+    "image": "./skins/dream/59.png",
+    "line": "整座玩具屋里，只有布娃娃肯听我讲完一个故事。"
+  },
+  {
+    "id": "odysseus",
+    "name": "奥德修斯",
+    "film": "马耳他之鹰",
+    "image": "./skins/dream/60.png",
+    "line": "我追了半个地中海的黑鸟，竟停在一张旧金山的书桌上。"
+  },
+  {
+    "id": "hera",
+    "name": "赫拉",
+    "film": "日落大道",
+    "image": "./skins/dream/61.png",
+    "line": "把聚光灯再移近些。天后从来不需要向岁月借光。"
+  },
+  {
+    "id": "ajax",
+    "name": "埃阿斯",
+    "film": "火车怪客",
+    "image": "./skins/dream/62.png",
+    "line": "球网两边各站着一个陌生人，交换的秘密早已越过了界。"
+  },
+  {
+    "id": "aphrodite",
+    "name": "阿佛洛狄忒",
+    "film": "劳拉",
+    "image": "./skins/dream/63.png",
+    "line": "画里的我每晚都在看你。今晚，换你回头了。"
+  },
+  {
+    "id": "ares",
+    "name": "阿瑞斯",
+    "film": "历劫佳人",
+    "image": "./skins/dream/64.png",
+    "line": "边境只隔着一条街，正义却要绕过整座城。"
+  },
+  {
+    "id": "thanatos",
+    "name": "塔纳托斯",
+    "film": "剪刀手爱德华",
+    "image": "./skins/dream/65.png",
+    "line": "我能剪出你的侧脸，却不知道该怎样轻轻碰一碰它。"
+  },
+  {
+    "id": "icarus",
+    "name": "伊卡洛斯",
+    "film": "断头谷",
+    "image": "./skins/dream/66.png",
+    "line": "马蹄声从雾里追来。我把提灯举高，照见一副空荡荡的衣领。"
+  },
+  {
+    "id": "hephaestus",
+    "name": "赫淮斯托斯",
+    "film": "科学怪人",
+    "image": "./skins/dream/67.png",
+    "line": "当那只手第一次握住我的手，我才明白造物也会害怕孤独。"
+  },
+  {
+    "id": "hades",
+    "name": "哈迪斯",
+    "film": "百万英镑",
+    "image": "./skins/dream/68.png",
+    "line": "我向裁缝递去一张大钞。他立刻认出我是地下世界的王。"
+  },
+  {
+    "id": "athena",
+    "name": "雅典娜",
+    "film": "大都会",
+    "image": "./skins/dream/69.png",
+    "line": "他们把智慧女神铸成了机器，却忘了取走她胸中的心。"
+  },
+  {
+    "id": "charon",
+    "name": "卡戎",
+    "film": "将军号",
+    "image": "./skins/dream/70.png",
+    "line": "从前我只管渡河，今天得把整列火车开过一座着火的桥。"
+  },
+  {
+    "id": "persephone",
+    "name": "珀耳塞福涅",
+    "film": "爱丽丝梦游仙境",
+    "image": "./skins/dream/71.png",
+    "line": "我可不是疯子，我的现实只是和你的不一样罢了。"
+  }
+]

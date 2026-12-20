@@ -1,7 +1,7 @@
 import { Fragment, useEffect, useMemo, useState, type FormEvent } from 'react';
 import { ancientEchoes, cards, chapters, cardById, classicArcana, echoHouse, echoHouses, minorArcana, type ClassicArcana, type EchoCard, type RoleCard } from './data';
 import {
-  beginReadingCircle, cardImage, characterImage, cardNeedsTarget, cardRange, cellDistance, chooseReadingCard, createNewGame, endPlayerTurn, enterBoard, oracleEffect,
+  beginReadingCircle, cardImage as original, characterImage as rare, cardNeedsTarget, cardRange, cellDistance, chooseReadingCard, createNewGame, endPlayerTurn, enterBoard, oracleEffect,
   playSelectedCard, recruitCard, resolveStoryChoice, returnToTitle, selectBoardCell,
   selectHandCard, shuffled, type GameState,
 } from './game';
@@ -43,7 +43,12 @@ const loadSaved = (): GameState | null => {
   }
 };
 
+import { Dream, loadDream } from './Dream';
+
 function App() {
+  const [worn, change] = useState(loadDream);
+  const cardImage = (id: string) => worn[id] ?? original(id);
+  const characterImage = (id: string, skins: Record<string,string>) => worn[id] ?? rare(id, skins);
   const [game, setGame] = useState<GameState>(() => returnToTitle());
   const [hasSave, setHasSave] = useState(() => Boolean(loadSaved()));
   const [paused, setPaused] = useState(false);
@@ -142,6 +147,7 @@ function App() {
     <div className={`game-root screen-${game.screen} chapter-${game.chapter}`}>
       <div className="world-backdrop" style={{ backgroundImage: `url("${publicAsset(backdropPath)}")` }} />
       <div className="world-vignette" />
+      {(game.screen === 'title' || game.screen === 'archive') && <Dream worn={worn} change={change} />}
 
       {game.screen === 'title' && (
         <section className="title-screen">
