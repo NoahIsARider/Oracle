@@ -14,6 +14,7 @@ export function loadDream(): Wardrobe {
 }
 
 export function Dream({ worn, change }: { worn: Wardrobe; change: (next: Wardrobe) => void }) {
+  const [bonus, setBonus] = useState(false);
   const [query, search] = useState('');
   const [preview, show] = useState<typeof films[number] | null>(null);
   function equip(next: Wardrobe) {
@@ -28,19 +29,23 @@ export function Dream({ worn, change }: { worn: Wardrobe; change: (next: Wardrob
   }
   return <>
     <button className="dream-open" onClick={() => document.querySelector<HTMLDialogElement>('#dream')?.showModal()}>✧ DREAMCATCHER</button>
-    <dialog id="dream" onClose={() => { show(null); search(''); }}>
+    <dialog id="dream" onClose={() => { show(null); search(''); setBonus(false); }}>
       <header>
         <strong>Dreamcatcher · {Object.keys(worn).length}/49</strong>
+        <button aria-pressed={bonus} onClick={() => setBonus(!bonus)}>Bonus Films</button>
         <input value={query} placeholder="Film or character" onChange={e => search(e.target.value)} />
-        <button onClick={() => equip(Object.fromEntries([...films].reverse().map(f => [f.id, f.image])))}>Equip Set</button>
+        <button onClick={() => equip(bonus
+          ? {...worn, ...Object.fromEntries(films.filter(f => f.bonus).map(f => [f.id, f.image]))}
+          : Object.fromEntries([...films].reverse().map(f => [f.id, f.image])))}>
+          {bonus ? 'Equip Bonus Set' : 'Equip Set'}</button>
         <button onClick={() => equip({})}>Restore Defaults</button>
         <form method="dialog"><button>Back</button></form>
       </header>
       <div className="dream-grid">
-        {films.filter(f => (f.film + cardById(f.id).name).toLowerCase().includes(query.trim().toLowerCase())).map(f =>
+        {films.filter(f => (!bonus || f.bonus) && (f.film + cardById(f.id).name).toLowerCase().includes(query.trim().toLowerCase())).map(f =>
           <article key={f.image}>
             <button onClick={() => show(f)}><img loading="lazy" src={f.image} alt={cardById(f.id).name} />
-              <small>{cardById(f.id).name}</small>{f.film}</button>
+              <small>{f.bonus && '✧ '}{cardById(f.id).name}</small>{f.film}</button>
             <button aria-pressed={worn[f.id] === f.image} onClick={() => toggle(f)}>{worn[f.id] === f.image ? '✓ Equipped' : 'Equip'}</button>
           </article>)}
       </div>
