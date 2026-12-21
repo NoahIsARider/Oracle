@@ -256,5 +256,239 @@
     "film": "Amélie",
     "line": "I put revenge off for five minutes today. Two strangers at the next table were one spoon away from meeting.",
     "image": "./skins/cinema/megaera.png"
+  },
+  {
+    "id": "demeter",
+    "film": "Hamnet",
+    "line": "I saved a little sheaf as always. He used to make swords of it. This year I haven’t untied the string.",
+    "image": "./skins/cinema/demeter-2.png"
+  },
+  {
+    "id": "hermes",
+    "film": "Spirited Away",
+    "line": "I’ve carried countless letters for the gods. Today I wrote my own name on my palm so I’d know it on the way home.",
+    "image": "./skins/cinema/hermes-2.png"
+  },
+  {
+    "id": "cerberus",
+    "film": "The Zone of Interest",
+    "line": "They say it’s quiet in the garden today. All six of my ears are turned toward the wall.",
+    "image": "./skins/cinema/cerberus.png"
+  },
+  {
+    "id": "orpheus",
+    "film": "The Banshees of Inisherin",
+    "line": "I walked half a mile with the finished tune before I remembered you no longer speak to me.",
+    "image": "./skins/cinema/orpheus-2.png"
+  },
+  {
+    "id": "zagreus",
+    "film": "Good Time",
+    "line": "I can break out of the underworld. Why can’t I get my brother out of Queens before dawn?",
+    "image": "./skins/cinema/zagreus-2.png"
+  },
+  {
+    "id": "artemis",
+    "film": "I, Tonya",
+    "line": "The moon turned three and a half times with me. When my blade touched down, the judge was looking at his watch.",
+    "image": "./skins/cinema/artemis-2.png"
+  },
+  {
+    "id": "eris",
+    "film": "Lady Bird",
+    "line": "The name my mother gave me is on my report card. The one I chose is on an envelope bound for New York.",
+    "image": "./skins/cinema/eris-2.png"
+  },
+  {
+    "id": "thanatos",
+    "film": "A Ghost Story",
+    "line": "I’ve seen so many people off. Now it’s my turn and I’m still here, waiting for a scrap of paper in the wall.",
+    "image": "./skins/cinema/thanatos-2.png"
+  },
+  {
+    "id": "patroclus",
+    "film": "Moonlight",
+    "line": "The night you held me in the water, I learned I could open my fists and still float.",
+    "image": "./skins/cinema/patroclus-2.png"
+  },
+  {
+    "id": "icarus",
+    "film": "Interstellar",
+    "line": "My father warned me about flying too high. My daughter just asks how old she’ll be when I get back.",
+    "image": "./skins/cinema/icarus-2.png"
+  },
+  {
+    "id": "persephone",
+    "film": "Little Miss Sunshine",
+    "line": "Nobody could keep score while we were pushing the van. Best dance I ever did.",
+    "image": "./skins/cinema/persephone-2.png"
+  },
+  {
+    "id": "nemesis",
+    "film": "The White Ribbon",
+    "line": "They tied the white ribbon tight. No one has come forward to claim the heavier side of my scales.",
+    "image": "./skins/cinema/nemesis-2.png"
+  },
+  {
+    "id": "aphrodite",
+    "film": "Anora",
+    "line": "The ring pinched. Snow caught in my lashes. I paid my own fare home.",
+    "image": "./skins/cinema/aphrodite-2.png"
+  },
+  {
+    "id": "medusa",
+    "film": "Jennifer’s Body",
+    "line": "I was alone in the locker room. When the mirror broke, every piece kept smiling at me.",
+    "image": "./skins/cinema/medusa-2.png"
+  },
+  {
+    "id": "poseidon",
+    "film": "Big Fish",
+    "line": "My son said the fish grew with every telling. Then we went out together and I saw the river had heard my stories too.",
+    "image": "./skins/cinema/poseidon-2.png"
+  },
+  {
+    "id": "hypnos",
+    "film": "Being John Malkovich",
+    "line": "The door to dreams is on floor seven and a half. Fifteen minutes inside and even my yawn belongs to someone else.",
+    "image": "./skins/cinema/hypnos-2.png"
+  },
+  {
+    "id": "sisyphus",
+    "film": "Synecdoche, New York",
+    "line": "They finally cast someone to push my stone. Today we rehearse the part where I sit and watch him.",
+    "image": "./skins/cinema/sisyphus.png"
+  },
+  {
+    "id": "nyx",
+    "film": "Eyes Wide Shut",
+    "line": "Under the mask I’m still the night. The man at the door insists on a password.",
+    "image": "./skins/cinema/nyx-2.png"
+  },
+  {
+    "id": "hades",
+    "film": "In the Mouth of Madness",
+    "line": "A chapter has appeared in my book of the dead. On the last page I can see myself turning the page.",
+    "image": "./skins/cinema/hades-2.png"
+  },
+  {
+    "id": "hephaestus",
+    "film": "Naked Lunch",
+    "line": "I’ve built men of bronze who could walk. I still jumped when the typewriter asked for a drink.",
+    "image": "./skins/cinema/hephaestus-2.png"
+  },
+  {
+    "id": "circe",
+    "film": "Body Heat",
+    "line": "Each turn of the fan brings you closer to the glass. I can spare myself the spell.",
+    "image": "./skins/cinema/circe-2.png"
+  },
+  {
+    "id": "apollo",
+    "film": "A Zed & Two Noughts",
+    "line": "I lit the same apple every day. On the eighth, a forest grew in its shadow.",
+    "image": "./skins/cinema/apollo-2.png"
+  },
+  {
+    "id": "chaos",
+    "film": "12 Monkeys",
+    "line": "The machine sent me back to yesterday. My broken clock had beaten me there by twelve years.",
+    "image": "./skins/cinema/chaos-2.png"
+  },
+  {
+    "id": "hestia",
+    "film": "The Florida Project",
+    "line": "Move the stove nearer the window. Tonight we cook noodles in a purple castle and wait for distant fireworks.",
+    "image": "./skins/cinema/hestia-2.png"
+  },
+  {
+    "id": "megaera",
+    "film": "Three Billboards Outside Ebbing, Missouri",
+    "line": "I’ve written long letters to vengeance. This time I painted three short lines along the road home.",
+    "image": "./skins/cinema/megaera-2.png"
+  },
+  {
+    "id": "echo",
+    "film": "Close-Up",
+    "line": "They asked why I borrowed another name. It was the only way anyone would listen to my own voice.",
+    "image": "./skins/cinema/echo-2.png"
+  },
+  {
+    "id": "odysseus",
+    "film": "Good Bye, Lenin!",
+    "line": "I spent ten years finding my way home. He saved his mother’s country in an empty pickle jar.",
+    "image": "./skins/cinema/odysseus-2.png"
+  },
+  {
+    "id": "iphigenia",
+    "film": "Rosemary’s Baby",
+    "line": "They’re singing next door again. How do they know the lullaby I heard at the altar?",
+    "image": "./skins/cinema/iphigenia-2.png"
+  },
+  {
+    "id": "hecate",
+    "film": "The Exorcist",
+    "line": "I never used a single key. Upstairs, the door had already been opened from within.",
+    "image": "./skins/cinema/hecate-2.png"
+  },
+  {
+    "id": "melinoe",
+    "film": "Persona",
+    "line": "You were silent so long that when I spoke, your lips moved in the glass.",
+    "image": "./skins/cinema/melinoe-2.png"
+  },
+  {
+    "id": "scylla",
+    "film": "Possession",
+    "line": "Milk runs down the tiles. Each of my arms points to a different home.",
+    "image": "./skins/cinema/scylla.png"
+  },
+  {
+    "id": "asterius",
+    "film": "The Power of the Dog",
+    "line": "I saw the dog in the ridge straight away. I never did understand the rope.",
+    "image": "./skins/cinema/asterius.png"
+  },
+  {
+    "id": "dionysus",
+    "film": "Tangerine",
+    "line": "No snow in Los Angeles this Christmas Eve. We fed our last coin to the washer and watched it spin.",
+    "image": "./skins/cinema/dionysus-2.png"
+  },
+  {
+    "id": "athena",
+    "film": "You Can See Everything",
+    "line": "The camera is still rolling. I hold the vial to the light. My owl keeps watching the people behind the lens.",
+    "image": "./skins/cinema/athena-2.png"
+  },
+  {
+    "id": "ares",
+    "film": "Wild Horse Nine",
+    "line": "They told me to find someone who could keep a secret. I found a whole row of them on the island.",
+    "image": "./skins/cinema/ares-2.png"
+  },
+  {
+    "id": "medea",
+    "film": "Poor Things",
+    "line": "They gave me a new life and a book of rules. I sat on it so I could see the sea.",
+    "image": "./skins/cinema/medea-2.png"
+  },
+  {
+    "id": "achilles",
+    "film": "Dunkirk",
+    "line": "At Troy we wanted our names remembered forever. Today I just want to hear someone shout that the boats are here.",
+    "image": "./skins/cinema/achilles.png"
+  },
+  {
+    "id": "heracles",
+    "film": "Pillion",
+    "line": "None of my twelve labors taught me where to put my hands on the back of a motorcycle.",
+    "image": "./skins/cinema/heracles.png"
+  },
+  {
+    "id": "zeus",
+    "film": "Green Book",
+    "line": "They invite me through the front door to play. Afterward I need a book to find a table where I can eat.",
+    "image": "./skins/cinema/zeus-2.png"
   }
 ]

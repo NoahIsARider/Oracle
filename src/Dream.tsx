@@ -31,6 +31,13 @@ export function Dream({ worn, change }: { worn: Wardrobe; change: (next: Wardrob
     change(next);
     localStorage.setItem(key, JSON.stringify(next));
   }
+  function equipSet() {
+    const next: Wardrobe = {};
+    for (const { id, image } of current) {
+      if (!next[id] || worn[id] === image) next[id] = image;
+    }
+    equip({ ...worn, ...next });
+  }
   function toggle({id, image}: typeof films[number]) {
     const next = {...worn};
     if (next[id] === image) delete next[id];
@@ -44,12 +51,9 @@ export function Dream({ worn, change }: { worn: Wardrobe; change: (next: Wardrob
         {collectionNames.map(key =>
           <button key={key} aria-pressed={collection === key}
             onClick={() => { select(key); search(''); }}>{key}</button>)}
-        <strong>{current.length} skins</strong>
+        <strong>{current.length} skins · {current.filter(f => worn[f.id] === f.image).length}/49 equipped</strong>
         <input value={query} placeholder="Film or character" onChange={e => search(e.target.value)} />
-        <button onClick={() => equip({
-          ...worn,
-          ...Object.fromEntries([...current].reverse().map(f => [f.id, f.image])),
-        })}>Equip Set</button>
+        <button onClick={equipSet}>Equip Set</button>
         <button onClick={() => equip({})}>Reset All Skins</button>
         <form method="dialog"><button>Back</button></form>
       </header>
