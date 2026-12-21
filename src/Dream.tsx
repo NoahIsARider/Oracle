@@ -2,7 +2,16 @@ import { useState } from 'react';
 import { cardById } from './data';
 
 import { cardImage as original } from './game';
-import films from './dream.json';
+import dream from './dream.json';
+import cinema from './cinema.json';
+
+const films = [...dream, ...cinema];
+const collections = {
+  Dreamcatcher: dream,
+  Afterimage: cinema,
+};
+
+const collectionNames = Object.keys(collections) as (keyof typeof collections)[];
 
 type Wardrobe = Record<string, string>;
 const key = 'oracle.dream.v1';
@@ -14,7 +23,8 @@ export function loadDream(): Wardrobe {
 }
 
 export function Dream({ worn, change }: { worn: Wardrobe; change: (next: Wardrobe) => void }) {
-  const [bonus, setBonus] = useState(false);
+  const [collection, select] = useState<keyof typeof collections>('Afterimage');
+  const current = collections[collection];
   const [query, search] = useState('');
   const [preview, show] = useState<typeof films[number] | null>(null);
   function equip(next: Wardrobe) {
@@ -28,24 +38,33 @@ export function Dream({ worn, change }: { worn: Wardrobe; change: (next: Wardrob
     equip(next);
   }
   return <>
-    <button className="dream-open" onClick={() => document.querySelector<HTMLDialogElement>('#dream')?.showModal()}>✧ DREAMCATCHER</button>
-    <dialog id="dream" onClose={() => { show(null); search(''); setBonus(false); }}>
+    <button className="dream-open" onClick={() => document.querySelector<HTMLDialogElement>('#dream')?.showModal()}>✧ CARD SKINS</button>
+    <dialog id="dream" onClose={() => { show(null); search(''); }}>
       <header>
-        <strong>Dreamcatcher · {Object.keys(worn).length}/49</strong>
-        <button aria-pressed={bonus} onClick={() => setBonus(!bonus)}>Bonus Films</button>
+        {collectionNames.map(key =>
+          <button key={key} aria-pressed={collection === key}
+            onClick={() => { select(key); search(''); }}>{key}</button>)}
+        <strong>{current.length} skins</strong>
         <input value={query} placeholder="Film or character" onChange={e => search(e.target.value)} />
-        <button onClick={() => equip(bonus
-          ? {...worn, ...Object.fromEntries(films.filter(f => f.bonus).map(f => [f.id, f.image]))}
-          : Object.fromEntries([...films].reverse().map(f => [f.id, f.image])))}>
-          {bonus ? 'Equip Bonus Set' : 'Equip Set'}</button>
-        <button onClick={() => equip({})}>Restore Defaults</button>
+        <button onClick={() => equip({
+          ...worn,
+          ...Object.fromEntries([...current].reverse().map(f => [f.id, f.image])),
+        })}>Equip Set</button>
+        <button onClick={() => equip({})}>Reset All Skins</button>
         <form method="dialog"><button>Back</button></form>
       </header>
+      {collection === 'Afterimage' && (
+        <div className="afterimage-credit">
+          <small>ORACLE × ICONS</small>
+          <h2>Afterimage</h2>
+          <p>When the screen goes dark, what stays with you?</p>
+        </div>
+      )}
       <div className="dream-grid">
-        {films.filter(f => (!bonus || f.bonus) && (f.film + cardById(f.id).name).toLowerCase().includes(query.trim().toLowerCase())).map(f =>
+        {current.filter(f => (f.film + cardById(f.id).name).toLowerCase().includes(query.trim().toLowerCase())).map(f =>
           <article key={f.image}>
             <button onClick={() => show(f)}><img loading="lazy" src={f.image} alt={cardById(f.id).name} />
-              <small>{f.bonus && '✧ '}{cardById(f.id).name}</small>{f.film}</button>
+              <small>{cardById(f.id).name}</small>{f.film}</button>
             <button aria-pressed={worn[f.id] === f.image} onClick={() => toggle(f)}>{worn[f.id] === f.image ? '✓ Equipped' : 'Equip'}</button>
           </article>)}
       </div>

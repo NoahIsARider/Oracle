@@ -429,259 +429,222 @@
     "id": "apollo",
     "film": "Rear Window",
     "image": "./skins/dream/72.png",
-    "line": "Every evening I send my last ray through that window. Last night someone drew the shade early.",
-    "bonus": true
+    "line": "Every evening I send my last ray through that window. Last night someone drew the shade early."
   },
   {
     "id": "melinoe",
     "film": "Psycho",
     "image": "./skins/dream/73.png",
-    "line": "Upstairs I say we’re full. Downstairs I slip you the key to cabin one.",
-    "bonus": true
+    "line": "Upstairs I say we’re full. Downstairs I slip you the key to cabin one."
   },
   {
     "id": "artemis",
     "film": "The Birds",
     "image": "./skins/dream/74.png",
-    "line": "I lower my bow. The children sing another verse. There’s no room left on the wires.",
-    "bonus": true
+    "line": "I lower my bow. The children sing another verse. There’s no room left on the wires."
   },
   {
     "id": "hermes",
     "film": "North by Northwest",
     "image": "./skins/dream/75.png",
-    "line": "A lifetime of delivering messages, and now a plane is chasing me across a field calling me by the wrong name.",
-    "bonus": true
+    "line": "A lifetime of delivering messages, and now a plane is chasing me across a field calling me by the wrong name."
   },
   {
     "id": "eris",
     "film": "Stage Fright",
     "image": "./skins/dream/76.png",
-    "line": "Leave the golden apple beside the prompter. Tonight, whoever forgets a line must tell the truth.",
-    "bonus": true
+    "line": "Leave the golden apple beside the prompter. Tonight, whoever forgets a line must tell the truth."
   },
   {
     "id": "cassandra",
     "film": "Shadow of a Doubt",
     "image": "./skins/dream/77.png",
-    "line": "Dear Uncle, I dreamed of your return long ago. In the dream I left the door shut.",
-    "bonus": true
+    "line": "Dear Uncle, I dreamed of your return long ago. In the dream I left the door shut."
   },
   {
     "id": "penelope",
     "film": "Suspicion",
     "image": "./skins/dream/78.png",
-    "line": "He brings my milk upstairs. With each footfall I undo one stitch of my wedding dress.",
-    "bonus": true
+    "line": "He brings my milk upstairs. With each footfall I undo one stitch of my wedding dress."
   },
   {
     "id": "hypnos",
     "film": "Spellbound",
     "image": "./skins/dream/79.png",
-    "line": "My patient drew an open eye. I know it. It watched me sleep last night.",
-    "bonus": true
+    "line": "My patient drew an open eye. I know it. It watched me sleep last night."
   },
   {
     "id": "odysseus",
     "film": "The Big Sleep",
     "image": "./skins/dream/80.png",
-    "line": "The greenhouse is hot as the equator. The General asks how far I’d sail to find a missing man.",
-    "bonus": true
+    "line": "The greenhouse is hot as the equator. The General asks how far I’d sail to find a missing man."
   },
   {
     "id": "aphrodite",
     "film": "The Postman Always Rings Twice",
     "image": "./skins/dream/81.png",
-    "line": "At the first ring I would have gone with you. By the second I’d tied my apron again.",
-    "bonus": true
+    "line": "At the first ring I would have gone with you. By the second I’d tied my apron again."
   },
   {
     "id": "ajax",
     "film": "The Blue Dahlia",
     "image": "./skins/dream/82.png",
-    "line": "When we touched down I thought the war was over. Then I found a blue flower on my pillow.",
-    "bonus": true
+    "line": "When we touched down I thought the war was over. Then I found a blue flower on my pillow."
   },
   {
     "id": "achilles",
     "film": "The Killers",
     "image": "./skins/dream/83.png",
-    "line": "In the ring I could always duck the first punch. When those two come tonight, I’ll stay right here.",
-    "bonus": true
+    "line": "In the ring I could always duck the first punch. When those two come tonight, I’ll stay right here."
   },
   {
     "id": "echo",
     "film": "Phantom Lady",
     "image": "./skins/dream/84.png",
-    "line": "They all remember my hat. Only the tunnel will give me back my name.",
-    "bonus": true
+    "line": "They all remember my hat. Only the tunnel will give me back my name."
   },
   {
     "id": "sisyphus",
     "film": "Detour",
     "image": "./skins/dream/85.png",
-    "line": "A kind man gave me a lift. By dawn the stone was waiting at the next turn.",
-    "bonus": true
+    "line": "A kind man gave me a lift. By dawn the stone was waiting at the next turn."
   },
   {
     "id": "poseidon",
     "film": "Chinatown",
     "image": "./skins/dream/86.png",
-    "line": "They say Los Angeles is thirsty. Every midnight I hear someone stealing a river.",
-    "bonus": true
+    "line": "They say Los Angeles is thirsty. Every midnight I hear someone stealing a river."
   },
   {
     "id": "orpheus",
     "film": "The Phantom of the Opera",
     "image": "./skins/dream/87.png",
-    "line": "When she reaches the highest note onstage, a single ring spreads across my underground lake.",
-    "bonus": true
+    "line": "When she reaches the highest note onstage, a single ring spreads across my underground lake."
   },
   {
     "id": "hephaestus",
     "film": "The Fly",
     "image": "./skins/dream/88.png",
-    "line": "The hammer crossed the room intact. When my turn came, I heard a buzz inside the chamber.",
-    "bonus": true
+    "line": "The hammer crossed the room intact. When my turn came, I heard a buzz inside the chamber."
   },
   {
     "id": "heracles",
     "film": "The Wolf Man",
     "image": "./skins/dream/89.png",
-    "line": "At dawn I always hang the lion skin on the wall. This morning I can’t find the seam.",
-    "bonus": true
+    "line": "At dawn I always hang the lion skin on the wall. This morning I can’t find the seam."
   },
   {
     "id": "hades",
     "film": "The Mummy",
     "image": "./skins/dream/90.png",
-    "line": "For three thousand years the dead called me Majesty. You spoke my name once and I woke.",
-    "bonus": true
+    "line": "For three thousand years the dead called me Majesty. You spoke my name once and I woke."
   },
   {
     "id": "medusa",
     "film": "Bride of Frankenstein",
     "image": "./skins/dream/91.png",
-    "line": "They taught me to open my eyes, then to stand. I learned to say no all by myself.",
-    "bonus": true
+    "line": "They taught me to open my eyes, then to stand. I learned to say no all by myself."
   },
   {
     "id": "nyx",
     "film": "The Fall of the House of Usher",
     "image": "./skins/dream/92.png",
-    "line": "I gathered up the stars one by one. The last caught in a crack in the house.",
-    "bonus": true
+    "line": "I gathered up the stars one by one. The last caught in a crack in the house."
   },
   {
     "id": "thanatos",
     "film": "The Masque of the Red Death",
     "image": "./skins/dream/93.png",
-    "line": "Do keep dancing. I’m waiting for the clock to finish so I can return this mask to its host.",
-    "bonus": true
+    "line": "Do keep dancing. I’m waiting for the clock to finish so I can return this mask to its host."
   },
   {
     "id": "hestia",
     "film": "Jane Eyre",
     "image": "./skins/dream/94.png",
-    "line": "I left that house by candlelight. The next hearth I kindle will be my own.",
-    "bonus": true
+    "line": "I left that house by candlelight. The next hearth I kindle will be my own."
   },
   {
     "id": "ares",
     "film": "Wuthering Heights",
     "image": "./skins/dream/95.png",
-    "line": "For twenty years the moor wind has rattled my window. Tonight I’ve lifted the latch.",
-    "bonus": true
+    "line": "For twenty years the moor wind has rattled my window. Tonight I’ve lifted the latch."
   },
   {
     "id": "theseus",
     "film": "The Count of Monte Cristo",
     "image": "./skins/dream/96.png",
-    "line": "The last labyrinth took a thread. This one took fourteen years and a tunnel through stone.",
-    "bonus": true
+    "line": "The last labyrinth took a thread. This one took fourteen years and a tunnel through stone."
   },
   {
     "id": "patroclus",
     "film": "The Three Musketeers",
     "image": "./skins/dream/97.png",
-    "line": "There were three chairs at the inn. When I drew my sword, they made room for a fourth.",
-    "bonus": true
+    "line": "There were three chairs at the inn. When I drew my sword, they made room for a fourth."
   },
   {
     "id": "megaera",
     "film": "Othello",
     "image": "./skins/dream/98.png",
-    "line": "A handkerchief embroidered with strawberries fell to the floor. Jealousy stooped to pick it up.",
-    "bonus": true
+    "line": "A handkerchief embroidered with strawberries fell to the floor. Jealousy stooped to pick it up."
   },
   {
     "id": "zeus",
     "film": "King Lear",
     "image": "./skins/dream/99.png",
-    "line": "I gave my daughters the kingdom. Tonight only the thunder still calls me Father.",
-    "bonus": true
+    "line": "I gave my daughters the kingdom. Tonight only the thunder still calls me Father."
   },
   {
     "id": "charon",
     "film": "The Kid",
     "image": "./skins/dream/100.png",
-    "line": "Wait for me on the corner, little one. We mended enough windows today for two hot dinners.",
-    "bonus": true
+    "line": "Wait for me on the corner, little one. We mended enough windows today for two hot dinners."
   },
   {
     "id": "eurydice",
     "film": "Sunrise",
     "image": "./skins/dream/101.png",
-    "line": "The oars fell still. For the first time I heard him call me back in broad daylight.",
-    "bonus": true
+    "line": "The oars fell still. For the first time I heard him call me back in broad daylight."
   },
   {
     "id": "asterius",
     "film": "Greed",
     "image": "./skins/dream/102.png",
-    "line": "Beyond the labyrinth I learned what a sack of gold buys in the desert. Not one sip.",
-    "bonus": true
+    "line": "Beyond the labyrinth I learned what a sack of gold buys in the desert. Not one sip."
   },
   {
     "id": "hera",
     "film": "The Smiling Madame Beudet",
     "image": "./skins/dream/103.png",
-    "line": "My husband asks why I’m smiling. The wall above the piano opened, and I’ve been to the sea and back.",
-    "bonus": true
+    "line": "My husband asks why I’m smiling. The wall above the piano opened, and I’ve been to the sea and back."
   },
   {
     "id": "iphigenia",
     "film": "The Virgin Spring",
     "image": "./skins/dream/104.png",
-    "line": "I carried three candles into the woods. When I knelt to drink, the spring held three little suns.",
-    "bonus": true
+    "line": "I carried three candles into the woods. When I knelt to drink, the spring held three little suns."
   },
   {
     "id": "athena",
     "film": "Blade Runner",
     "image": "./skins/dream/105.png",
-    "line": "My owl remembers an olive grove. I built her eyes myself, but who gave her that summer?",
-    "bonus": true
+    "line": "My owl remembers an olive grove. I built her eyes myself, but who gave her that summer?"
   },
   {
     "id": "dionysus",
     "film": "Some Like It Hot",
     "image": "./skins/dream/106.png",
-    "line": "The pearls are borrowed, the lashes are false, and that last high note was all mine.",
-    "bonus": true
+    "line": "The pearls are borrowed, the lashes are false, and that last high note was all mine."
   },
   {
     "id": "hecate",
     "film": "The Devils",
     "image": "./skins/dream/107.png",
-    "line": "They gave me the keys to every cell in Loudun. The locks were all on the outside.",
-    "bonus": true
+    "line": "They gave me the keys to every cell in Loudun. The locks were all on the outside."
   },
   {
     "id": "oedipus",
     "film": "Wild Strawberries",
     "image": "./skins/dream/108.png",
-    "line": "I once solved a riddle about the ages of man. Why can’t I remember how it felt to be that boy?",
-    "bonus": true
+    "line": "I once solved a riddle about the ages of man. Why can’t I remember how it felt to be that boy?"
   }
 ]

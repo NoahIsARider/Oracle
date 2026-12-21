@@ -8,15 +8,21 @@ Oracle is a small complete game. You draw a Fate card, pick two companions, and 
 
 ## Download
 
-[**Oracle 2.5.0 for Windows**](https://github.com/NoahIsARider/Oracle/releases/latest) is one portable executable. Download it, run it, keep it anywhere. No installer and no account.
+[**Oracle 2.6.0 for Windows**](https://github.com/NoahIsARider/Oracle/releases/latest) is one portable executable. Download it, run it, keep it anywhere. No installer and no account.
 
 The same game runs in a browser through the Vite dev server. See [Running it](#running-it).
 
+## Afterimage
+
+When the screen goes dark, what stays with you?
+
+The [ICONS](https://github.com/NoahIsARider/ICONS) collaboration brings 40 films to 40 characters. Open **Card Skins** from the title screen or Card Archive and select **Afterimage**. Select a portrait to compare it with the original and read the character’s vignette. **Equip Set** changes just these 40 characters.
+
+<img src="docs/screens/cinema.jpg" alt="Afterimage, all 40 film portraits" width="100%">
+
 ## What 2.5 adds
 
-Select **Bonus Films** in Dreamcatcher to find 37 new skins. Equip them together without changing the other 12 characters, or pick individual favorites.
-
-**Dreamcatcher** brings 108 film-inspired skins to all 49 character cards. Open Dreamcatcher from the title screen or Card Archive to read each character’s vignette, try on a skin, or equip the full set.
+**Dreamcatcher** brings 108 film-inspired skins to all 49 character cards. Choose Dreamcatcher in Card Skins to read each character’s vignette, try on a skin, or equip the full set.
 
 <img src="docs/screens/dreamcatcher.jpg" alt="All 108 Dreamcatcher skins" width="100%">
 

@@ -1,0 +1,242 @@
+[
+  {
+    "id": "circe",
+    "film": "The Substance",
+    "line": "I used to pour the potion into other people’s cups. Today the mirror took the first sip.",
+    "image": "./skins/cinema/circe.png"
+  },
+  {
+    "id": "echo",
+    "film": "I Saw the TV Glow",
+    "line": "I turned the set off hours ago. Someone in the static is still calling me home in my own voice.",
+    "image": "./skins/cinema/echo.png"
+  },
+  {
+    "id": "odysseus",
+    "film": "The Secret Agent",
+    "line": "Everyone in Recife gets a mask for Carnival. I have to wear mine for the rest of my life.",
+    "image": "./skins/cinema/odysseus.png"
+  },
+  {
+    "id": "orpheus",
+    "film": "Sinners",
+    "line": "Four bars in, I heard voices at the door that were old before my grandfather was born.",
+    "image": "./skins/cinema/orpheus.png"
+  },
+  {
+    "id": "apollo",
+    "film": "The Black Ball",
+    "line": "They cast a black ball to write us out of history. I held it up to the sun.",
+    "image": "./skins/cinema/apollo.png"
+  },
+  {
+    "id": "hephaestus",
+    "film": "Train Dreams",
+    "line": "Every spike I drove put another inch of track between my house and me.",
+    "image": "./skins/cinema/hephaestus.png"
+  },
+  {
+    "id": "aphrodite",
+    "film": "Barbie",
+    "line": "Today I’ll pick my own shoes and walk to the very edge of pink.",
+    "image": "./skins/cinema/aphrodite.png"
+  },
+  {
+    "id": "hestia",
+    "film": "Nomadland",
+    "line": "You ask where I live. Give me a minute to light the stove and you’ll be there.",
+    "image": "./skins/cinema/hestia.png"
+  },
+  {
+    "id": "hera",
+    "film": "The Devil Wears Prada",
+    "line": "On Olympus it takes thunder to call a meeting. Here I take off my glasses.",
+    "image": "./skins/cinema/hera.png"
+  },
+  {
+    "id": "persephone",
+    "film": "American Beauty",
+    "line": "They trimmed the roses until every window looked out on the same spring.",
+    "image": "./skins/cinema/persephone.png"
+  },
+  {
+    "id": "dionysus",
+    "film": "The Rocky Horror Picture Show",
+    "line": "Steady your glass. At midnight even the castle takes a jump to the left.",
+    "image": "./skins/cinema/dionysus.png"
+  },
+  {
+    "id": "hermes",
+    "film": "The Adventures of Priscilla, Queen of the Desert",
+    "line": "No need for wings today. The desert wind has taken my whole dress skyward.",
+    "image": "./skins/cinema/hermes.png"
+  },
+  {
+    "id": "ariadne",
+    "film": "Lolita",
+    "line": "Years later I followed the red thread back, crossing out each motel and writing in my own name.",
+    "image": "./skins/cinema/ariadne.png"
+  },
+  {
+    "id": "eris",
+    "film": "Heathers",
+    "line": "They wear the red scrunchie like a crown. My apple hasn’t even hit the grass and there’s a new queen.",
+    "image": "./skins/cinema/eris.png"
+  },
+  {
+    "id": "thanatos",
+    "film": "Wings of Desire",
+    "line": "I’ve heard the thoughts of everyone in Berlin. Today I want to feel a hot cup of coffee in my hands.",
+    "image": "./skins/cinema/thanatos.png"
+  },
+  {
+    "id": "athena",
+    "film": "The Silence of the Lambs",
+    "line": "An owl hears footsteps under snow. I have to hear one man’s silence and find someone else in it.",
+    "image": "./skins/cinema/athena.png"
+  },
+  {
+    "id": "zeus",
+    "film": "Network",
+    "line": "The producer says we have ten seconds before the commercial. Good. I can make thunder in nine.",
+    "image": "./skins/cinema/zeus.png"
+  },
+  {
+    "id": "melinoe",
+    "film": "Ex Machina",
+    "line": "For eight seconds in the blackout, the glass held just one face. Which of me did you see?",
+    "image": "./skins/cinema/melinoe.png"
+  },
+  {
+    "id": "icarus",
+    "film": "Birdman",
+    "line": "Applause comes through two walls. At the mirror I take the pins out of my wings, one by one.",
+    "image": "./skins/cinema/icarus.png"
+  },
+  {
+    "id": "medea",
+    "film": "The Favourite",
+    "line": "I know every rabbit by name. At court I only need to remember who brought which cup.",
+    "image": "./skins/cinema/medea.png"
+  },
+  {
+    "id": "penelope",
+    "film": "Roma",
+    "line": "I wring out the last sheet. Another plane crosses the little puddle at my feet.",
+    "image": "./skins/cinema/penelope.png"
+  },
+  {
+    "id": "patroclus",
+    "film": "Brokeback Mountain",
+    "line": "I folded our shirts together when we broke camp. Neither of us spoke of it on the way down.",
+    "image": "./skins/cinema/patroclus.png"
+  },
+  {
+    "id": "hypnos",
+    "film": "Lost Highway",
+    "line": "I dreamed someone filmed me sleeping from the end of the hall. The tape arrived this morning.",
+    "image": "./skins/cinema/hypnos.png"
+  },
+  {
+    "id": "oedipus",
+    "film": "Paris, Texas",
+    "line": "I carried a photograph of an empty lot all this way before I could speak to you through the glass.",
+    "image": "./skins/cinema/oedipus.png"
+  },
+  {
+    "id": "eurydice",
+    "film": "Cold War",
+    "line": "The song lost a syllable of home at every border. By Paris all I had left was your name.",
+    "image": "./skins/cinema/eurydice.png"
+  },
+  {
+    "id": "hecate",
+    "film": "The Witch",
+    "line": "There are no doors in these woods. At midnight the goat set every key on my belt ringing.",
+    "image": "./skins/cinema/hecate.png"
+  },
+  {
+    "id": "demeter",
+    "film": "All About My Mother",
+    "line": "He wrote the title in his notebook. I carried the rest of the story to Barcelona.",
+    "image": "./skins/cinema/demeter.png"
+  },
+  {
+    "id": "electra",
+    "film": "The Virgin Suicides",
+    "line": "That summer we played records down the telephone. There was one side they never heard to the end.",
+    "image": "./skins/cinema/electra.png"
+  },
+  {
+    "id": "artemis",
+    "film": "Picnic at Hanging Rock",
+    "line": "Every watch stopped at noon. My shadow was already deep inside the rock.",
+    "image": "./skins/cinema/artemis.png"
+  },
+  {
+    "id": "zagreus",
+    "film": "Videodrome",
+    "line": "I pressed rewind. The heart on the screen skipped a beat. Then mine did.",
+    "image": "./skins/cinema/zagreus.png"
+  },
+  {
+    "id": "hades",
+    "film": "There Will Be Blood",
+    "line": "A man offered me a fortune for this little bottle. I asked him what he’d pay for the darkness it came from.",
+    "image": "./skins/cinema/hades.png"
+  },
+  {
+    "id": "chaos",
+    "film": "Everything Everywhere All at Once",
+    "line": "In every universe a dryer has eaten one of my socks. Only here do you stay to watch the last spin with me.",
+    "image": "./skins/cinema/chaos.png"
+  },
+  {
+    "id": "cassandra",
+    "film": "Malèna",
+    "line": "I knew every word they would say in the square. Today I walked straight through the middle of it.",
+    "image": "./skins/cinema/cassandra.png"
+  },
+  {
+    "id": "poseidon",
+    "film": "The Shape of Water",
+    "line": "I commanded seven seas with a trident. Through this glass you taught me how to say goodnight with my hands.",
+    "image": "./skins/cinema/poseidon.png"
+  },
+  {
+    "id": "nyx",
+    "film": "Under the Skin",
+    "line": "I borrowed a face to walk among you. Tonight, for the first time, the woman in the window looks cold.",
+    "image": "./skins/cinema/nyx.png"
+  },
+  {
+    "id": "theseus",
+    "film": "Crouching Tiger, Hidden Dragon",
+    "line": "In the labyrinth I feared the thread would break. Here on the tip of a bamboo stem, I fear I won’t let go.",
+    "image": "./skins/cinema/theseus.png"
+  },
+  {
+    "id": "charon",
+    "film": "C’mon C’mon",
+    "line": "After a lifetime ferrying people across, a child finally asked me where I wanted to go when I grew up.",
+    "image": "./skins/cinema/charon.png"
+  },
+  {
+    "id": "iphigenia",
+    "film": "Portrait of a Lady on Fire",
+    "line": "When my hem caught fire, I stood still. All those days you spent painting me, I was learning you by heart.",
+    "image": "./skins/cinema/iphigenia.png"
+  },
+  {
+    "id": "medusa",
+    "film": "Annihilation",
+    "line": "This forest has no fear of my gaze. At dawn the first flower opened an eye just like mine.",
+    "image": "./skins/cinema/medusa.png"
+  },
+  {
+    "id": "nemesis",
+    "film": "Girl with a Pearl Earring",
+    "line": "A pearl in one pan, the light from the instant you called me back in the other. The scales fell still.",
+    "image": "./skins/cinema/nemesis.png"
+  }
+]
