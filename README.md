@@ -20,6 +20,8 @@ The [ICONS](https://github.com/NoahIsARider/ICONS) collaboration brings 43 films
 
 <img src="docs/screens/cinema.jpg" alt="Afterimage, all 43 film portraits" width="100%">
 
+All forty three Afterimage portraits in one frame, on the same gold arch and cartouche as the rest of the deck.
+
 ## What 2.5 adds
 
 **Dreamcatcher** brings 108 film-inspired skins to all 49 character cards. Choose Dreamcatcher in Card Skins to read each character’s vignette, try on a skin, or equip the full set.
