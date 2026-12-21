@@ -490,5 +490,113 @@
     "film": "Green Book",
     "line": "They invite me through the front door to play. Afterward I need a book to find a table where I can eat.",
     "image": "./skins/cinema/zeus-2.png"
+  },
+  {
+    "id": "ariadne",
+    "film": "Wanda (1970)",
+    "line": "I left the thread on the slag heap. Anybody who wants my old life can follow it back.",
+    "image": "./skins/cinema/ariadne-2.png"
+  },
+  {
+    "id": "achilles",
+    "film": "Stand by Me",
+    "line": "We crossed that bridge in a minute. I’ve spent the rest of my life trying to catch up with those three.",
+    "image": "./skins/cinema/achilles-2.png"
+  },
+  {
+    "id": "scylla",
+    "film": "It",
+    "line": "I used to wait for ships. How did a little paper boat find its way to me?",
+    "image": "./skins/cinema/scylla-2.png"
+  },
+  {
+    "id": "eurydice",
+    "film": "The Sound of Music",
+    "line": "I sang the first six notes. Seven voices came tumbling down the hill with the last one.",
+    "image": "./skins/cinema/eurydice-2.png"
+  },
+  {
+    "id": "theseus",
+    "film": "Source Code",
+    "line": "Eight minutes of thread should get me to the end of this train. Save a little for the way back.",
+    "image": "./skins/cinema/theseus-2.png"
+  },
+  {
+    "id": "charon",
+    "film": "The Hitchhiker’s Guide to the Galaxy",
+    "line": "I’ve ferried half the galaxy for a coin. Surely somebody owes me a lift.",
+    "image": "./skins/cinema/charon-2.png"
+  },
+  {
+    "id": "asterius",
+    "film": "The Lobster",
+    "line": "The waiter brought a second menu. I didn’t have the heart to tell him what I’d ordered yesterday.",
+    "image": "./skins/cinema/asterius-2.png"
+  },
+  {
+    "id": "heracles",
+    "film": "R.M.N.",
+    "line": "I held the scan up to the snow. Show me where in the picture a village learns to fear a stranger.",
+    "image": "./skins/cinema/heracles-2.png"
+  },
+  {
+    "id": "ajax",
+    "film": "Aftersun",
+    "line": "You wanted a turn with the camera. I wish I’d let you keep filming when I stopped smiling.",
+    "image": "./skins/cinema/ajax-2.png"
+  },
+  {
+    "id": "cassandra",
+    "film": "Do Not Expect Too Much from the End of the World",
+    "line": "I warned them about the accident. They asked if I could say it again, a little more upbeat.",
+    "image": "./skins/cinema/cassandra-2.png"
+  },
+  {
+    "id": "penelope",
+    "film": "Showing Up",
+    "line": "I’ve put the wings back on twice. If she falls again, I’ll show her lying down.",
+    "image": "./skins/cinema/penelope-2.png"
+  },
+  {
+    "id": "sisyphus",
+    "film": "Uncut Gems",
+    "line": "I finally got the rock to the top. You should see the odds they’re giving me on the way down.",
+    "image": "./skins/cinema/sisyphus-2.png"
+  },
+  {
+    "id": "oedipus",
+    "film": "Primetime",
+    "line": "I asked the guilty man to take a seat. In the monitor, I was already sitting there.",
+    "image": "./skins/cinema/oedipus-2.png"
+  },
+  {
+    "id": "electra",
+    "film": "The Moment",
+    "line": "They’ve sold out every night of my life till June. Could I have Tuesday morning back?",
+    "image": "./skins/cinema/electra-2.png"
+  },
+  {
+    "id": "hera",
+    "film": "If I Had Legs I’d Kick You",
+    "line": "Yes, I’m still here. I’ve been on hold long enough to learn the whole song by heart.",
+    "image": "./skins/cinema/hera-2.png"
+  },
+  {
+    "id": "demeter",
+    "film": "When Fall Is Coming",
+    "line": "I knew the name of every mushroom in that basket. My daughter asked which ones I’d given her.",
+    "image": "./skins/cinema/demeter-3.png"
+  },
+  {
+    "id": "dionysus",
+    "film": "Bad Education",
+    "line": "You recognized the song before you recognized me. That gave me three more minutes to be her.",
+    "image": "./skins/cinema/dionysus-3.png"
+  },
+  {
+    "id": "cerberus",
+    "film": "Heretic",
+    "line": "He said we were free to choose a door. All three of us could smell the same cellar.",
+    "image": "./skins/cinema/cerberus-2.png"
   }
 ]
