@@ -16,9 +16,9 @@ The same game runs in a browser through the Vite dev server. See [Running it](#r
 
 When the screen goes dark, what stays with you?
 
-The [ICONS](https://github.com/NoahIsARider/ICONS) collaboration brings 40 films to 40 characters. Open **Card Skins** from the title screen or Card Archive and select **Afterimage**. Select a portrait to compare it with the original and read the character’s vignette. **Equip Set** changes just these 40 characters.
+The [ICONS](https://github.com/NoahIsARider/ICONS) collaboration brings 43 films to 43 characters. Open **Card Skins** from the title screen or Card Archive and select **Afterimage**. Select a portrait to compare it with the original and read the character’s vignette. **Equip Set** changes just these 43 characters.
 
-<img src="docs/screens/cinema.jpg" alt="Afterimage, all 40 film portraits" width="100%">
+<img src="docs/screens/cinema.jpg" alt="Afterimage, all 43 film portraits" width="100%">
 
 ## What 2.5 adds
 

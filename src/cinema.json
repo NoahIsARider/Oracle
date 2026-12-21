@@ -238,5 +238,23 @@
     "film": "Girl with a Pearl Earring",
     "line": "A pearl in one pan, the light from the instant you called me back in the other. The scales fell still.",
     "image": "./skins/cinema/nemesis.png"
+  },
+  {
+    "id": "ajax",
+    "film": "Dog Day Afternoon",
+    "line": "My shield could turn a hundred arrows. With all those cameras outside, I can’t hide a single face.",
+    "image": "./skins/cinema/ajax.png"
+  },
+  {
+    "id": "ares",
+    "film": "The Tragedy of Macbeth",
+    "line": "I’ve heard whole armies march beneath these walls. I’ve never heard a forest tread so softly.",
+    "image": "./skins/cinema/ares.png"
+  },
+  {
+    "id": "megaera",
+    "film": "Amélie",
+    "line": "I put revenge off for five minutes today. Two strangers at the next table were one spoon away from meeting.",
+    "image": "./skins/cinema/megaera.png"
   }
 ]
