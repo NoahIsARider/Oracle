@@ -598,5 +598,71 @@
     "film": "Heretic",
     "line": "He said we were free to choose a door. All three of us could smell the same cellar.",
     "image": "./skins/cinema/cerberus-2.png"
+  },
+  {
+    "id": "ajax",
+    "film": "12 Angry Men",
+    "line": "Eleven hands went up. I kept mine down until somebody asked what the boy had said.",
+    "image": "./skins/cinema/ajax-3.png"
+  },
+  {
+    "id": "orpheus",
+    "film": "Pain and Glory",
+    "line": "On the cutting room floor I found three seconds of my mother laughing. I put them back.",
+    "image": "./skins/cinema/orpheus-3.png"
+  },
+  {
+    "id": "hestia",
+    "film": "First Cow",
+    "line": "We agreed to split the money. We never did agree on who got the first cake, so I broke it in two.",
+    "image": "./skins/cinema/hestia-3.png"
+  },
+  {
+    "id": "melinoe",
+    "film": "Mulholland Drive",
+    "line": "The key fits. Before I turn it, tell me which of us is going to wake up.",
+    "image": "./skins/cinema/melinoe-3.png"
+  },
+  {
+    "id": "hypnos",
+    "film": "Her",
+    "line": "I used to put a whole city to sleep. Now I stay up to hear you take a breath you don’t need.",
+    "image": "./skins/cinema/hypnos-3.png"
+  },
+  {
+    "id": "hades",
+    "film": "Sideways",
+    "line": "I saved this bottle for a special occasion. The dog and I have decided that Tuesday will do.",
+    "image": "./skins/cinema/hades-3.png"
+  },
+  {
+    "id": "hephaestus",
+    "film": "Eraserhead",
+    "line": "I shut the factory down at six. Why can I still hear the machines breathing in the nursery?",
+    "image": "./skins/cinema/hephaestus-3.png"
+  },
+  {
+    "id": "eurydice",
+    "film": "El Sur",
+    "line": "Father’s pendulum could find water under stone. Over his letters, it only ever pointed south.",
+    "image": "./skins/cinema/eurydice-3.png"
+  },
+  {
+    "id": "hermes",
+    "film": "Blow-Up",
+    "line": "I carried the news across London in a fraction of a second. It took me all night to see it.",
+    "image": "./skins/cinema/hermes-3.png"
+  },
+  {
+    "id": "ares",
+    "film": "Eddington",
+    "line": "My first war started over a woman. This one started with a sign on the grocery store door.",
+    "image": "./skins/cinema/ares-3.png"
+  },
+  {
+    "id": "apollo",
+    "film": "The Wicker Man",
+    "line": "They asked me to make the orchard bloom. When I went down to see the trees, they’d built another sun.",
+    "image": "./skins/cinema/apollo-3.png"
   }
 ]

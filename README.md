@@ -16,9 +16,9 @@ The same game runs in a browser through the Vite dev server. See [Running it](#r
 
 When the screen goes dark, what stays with you?
 
-The [ICONS](https://github.com/NoahIsARider/ICONS) collaboration brings 100 films to all 49 characters. Open **Card Skins** from the title screen or Card Archive and select **Afterimage**. Select a portrait to compare it with the original and read the character’s vignette. **Equip Set** keeps your current Afterimage choices and fills the remaining slots. Search by character name to see alternate costumes for all 49 characters.
+The [ICONS](https://github.com/NoahIsARider/ICONS) collaboration brings 111 films to all 49 characters. Open **Card Skins** from the title screen or Card Archive and select **Afterimage**. Select a portrait to compare it with the original and read the character’s vignette. **Equip Set** keeps your current Afterimage choices and fills the remaining slots. Search by character name to see alternate costumes for all 49 characters.
 
-<img src="docs/screens/cinema.jpg" alt="Afterimage, all 100 film portraits" width="100%">
+<img src="docs/screens/cinema.jpg" alt="Afterimage, all 111 film portraits" width="100%">
 
 Each Afterimage portrait carries the character’s name in gold beneath a different film scene.
 
