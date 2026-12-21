@@ -1,7 +1,7 @@
 """Crop the expansion cast sheets into single tarot cards.
 
 The cast sheets are one 1024x1536 image holding six cards in three columns and
-two rows. The image model never draws lettering, so this script prints the name
+two rows. Standalone replacements already have lettering. For sheet artwork, print the name
 into the empty cartouche with Georgia, exactly like build_oracle_cards.py.
 
 Card boundaries are read from the sheet itself, because a generated sheet drifts
@@ -11,6 +11,7 @@ a few pixels from the reference grid. The reference grid is the fallback.
 from __future__ import annotations
 
 import json
+import shutil
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont, ImageStat
@@ -92,14 +93,21 @@ def add_name(card: Image.Image, name: str) -> Image.Image:
 def main() -> None:
     spec = json.loads(SPEC.read_text(encoding="utf-8"))
     by_sheet: dict[str, list[dict]] = {}
-    for card in spec["cards"]:
-        by_sheet.setdefault(card["sheet"], []).append(card)
 
     for output in OUTPUTS:
         output.mkdir(parents=True, exist_ok=True)
     PREVIEW.mkdir(parents=True, exist_ok=True)
 
     made: list[Path] = []
+    for card in spec["cards"]:
+        if card.get("standalone"):
+            # Keep the finished illustration and its nameplate on reimport.
+            name = f"{card['id']}.png"
+            shutil.copyfile(OUTPUTS[1] / name, OUTPUTS[0] / name)
+            made.append(OUTPUTS[0] / name)
+        else:
+            by_sheet.setdefault(card["sheet"], []).append(card)
+
     for sheet_name, entries in sorted(by_sheet.items()):
         path = SHEETS / sheet_name
         if not path.exists():
@@ -124,7 +132,7 @@ def main() -> None:
         columns = 8
         thumb = (112, 252)
         gutter = 8
-        rows = (len(made) + columns - 1) // columns
+        rows = (len({p.name for p in made}) + columns - 1) // columns
         sheet_preview = Image.new(
             "RGB",
             (columns * thumb[0] + (columns + 1) * gutter, rows * thumb[1] + (rows + 1) * gutter),

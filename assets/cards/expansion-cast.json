@@ -132,6 +132,7 @@
     },
     {
       "id": "sisyphus",
+      "standalone": true,
       "sheet": "oracle-cast-06.png",
       "slot": [
         0,
