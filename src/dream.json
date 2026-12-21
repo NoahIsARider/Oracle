@@ -648,5 +648,40 @@
     "image": "./skins/dream/103.png",
     "line": "My husband asks why I’m smiling. The wall above the piano opened, and I’ve been to the sea and back.",
     "bonus": true
+  },
+  {
+    "id": "iphigenia",
+    "film": "The Virgin Spring",
+    "image": "./skins/dream/104.png",
+    "line": "I carried three candles into the woods. When I knelt to drink, the spring held three little suns.",
+    "bonus": true
+  },
+  {
+    "id": "athena",
+    "film": "Blade Runner",
+    "image": "./skins/dream/105.png",
+    "line": "My owl remembers an olive grove. I built her eyes myself, but who gave her that summer?",
+    "bonus": true
+  },
+  {
+    "id": "dionysus",
+    "film": "Some Like It Hot",
+    "image": "./skins/dream/106.png",
+    "line": "The pearls are borrowed, the lashes are false, and that last high note was all mine.",
+    "bonus": true
+  },
+  {
+    "id": "hecate",
+    "film": "The Devils",
+    "image": "./skins/dream/107.png",
+    "line": "They gave me the keys to every cell in Loudun. The locks were all on the outside.",
+    "bonus": true
+  },
+  {
+    "id": "oedipus",
+    "film": "Wild Strawberries",
+    "image": "./skins/dream/108.png",
+    "line": "I once solved a riddle about the ages of man. Why can’t I remember how it felt to be that boy?",
+    "bonus": true
   }
 ]

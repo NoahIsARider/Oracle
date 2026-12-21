@@ -14,11 +14,11 @@ The same game runs in a browser through the Vite dev server. See [Running it](#r
 
 ## What 2.5 adds
 
-Select **Bonus Films** in Dreamcatcher to find 32 new skins. Equip them together without changing the other 17 characters, or pick individual favorites.
+Select **Bonus Films** in Dreamcatcher to find 37 new skins. Equip them together without changing the other 12 characters, or pick individual favorites.
 
-**Dreamcatcher** brings 103 film-inspired skins to all 49 character cards. Open Dreamcatcher from the title screen or Card Archive to read each character’s vignette, try on a skin, or equip the full set.
+**Dreamcatcher** brings 108 film-inspired skins to all 49 character cards. Open Dreamcatcher from the title screen or Card Archive to read each character’s vignette, try on a skin, or equip the full set.
 
-<img src="docs/screens/dreamcatcher.jpg" alt="All 103 Dreamcatcher skins" width="100%">
+<img src="docs/screens/dreamcatcher.jpg" alt="All 108 Dreamcatcher skins" width="100%">
 
 ## What 2.3 adds
 
