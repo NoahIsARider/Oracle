@@ -664,5 +664,47 @@
     "film": "The Wicker Man",
     "line": "They asked me to make the orchard bloom. When I went down to see the trees, they’d built another sun.",
     "image": "./skins/cinema/apollo-3.png"
+  },
+  {
+    "id": "echo",
+    "film": "Lost in Translation",
+    "line": "You whispered into my ear on a crowded street. For once in my life, I kept the words.",
+    "image": "./skins/cinema/echo-3.png"
+  },
+  {
+    "id": "penelope",
+    "film": "There’s Still Tomorrow",
+    "line": "Every night I undid the day’s work. Tonight my daughter will watch me leave one little cross in place.",
+    "image": "./skins/cinema/penelope-3.png"
+  },
+  {
+    "id": "dionysus",
+    "film": "Club Kid",
+    "line": "I used to know every name on the guest list. The boy at the door knew mine. He called me Dad.",
+    "image": "./skins/cinema/dionysus-4.png"
+  },
+  {
+    "id": "artemis",
+    "film": "Evil Does Not Exist",
+    "line": "At the meeting they asked where the deer would go. I walked down to the spring. Someone had put a stake through the answer.",
+    "image": "./skins/cinema/artemis-3.png"
+  },
+  {
+    "id": "hera",
+    "film": "The Debut",
+    "line": "The director said my part was to stand beside my husband. I asked him how many centuries of rehearsal he had in mind.",
+    "image": "./skins/cinema/hera-3.png"
+  },
+  {
+    "id": "charon",
+    "film": "Underground",
+    "line": "The band asked what I’d charge to take them home. Then the river carried their whole country past my boat.",
+    "image": "./skins/cinema/charon-3.png"
+  },
+  {
+    "id": "aphrodite",
+    "film": "Obsession",
+    "line": "I heard the willow snap. You asked for all her love. Did you notice she was halfway through an answer?",
+    "image": "./skins/cinema/aphrodite-3.png"
   }
 ]
