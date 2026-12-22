@@ -928,5 +928,17 @@
     "film": "Anatomy of a Fall",
     "line": "Three mouths, and not one word for the court. I put the lead back in the boy’s hand.",
     "image": "./skins/cinema/cerberus-4.png"
+  },
+  {
+    "id": "artemis",
+    "film": "Fjord",
+    "line": "I can follow a fawn across bare rock. I had to ask the boy where he felt safe.",
+    "image": "./skins/cinema/artemis-4.png"
+  },
+  {
+    "id": "electra",
+    "film": "Sentimental Value",
+    "line": "Father, you wrote me a part. I used to sit on these stairs just to hear you come home.",
+    "image": "./skins/cinema/electra-3.png"
   }
 ]
