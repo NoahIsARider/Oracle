@@ -706,5 +706,59 @@
     "film": "Obsession",
     "line": "I heard the willow snap. You asked for all her love. Did you notice she was halfway through an answer?",
     "image": "./skins/cinema/aphrodite-3.png"
+  },
+  {
+    "id": "hermes",
+    "film": "The Grand Budapest Hotel",
+    "line": "Your letter to yesterday has arrived, sir. The key is where you left it.",
+    "image": "./skins/cinema/hermes-4.png"
+  },
+  {
+    "id": "poseidon",
+    "film": "The Lighthouse",
+    "line": "Only one light at sea dares order me back.",
+    "image": "./skins/cinema/poseidon-3.png"
+  },
+  {
+    "id": "ariadne",
+    "film": "In the Mood for Love",
+    "line": "Next time I go down for noodles, I'll let out a little more thread.",
+    "image": "./skins/cinema/ariadne-3.png"
+  },
+  {
+    "id": "melinoe",
+    "film": "Black Swan",
+    "line": "When I took my bow tonight, my reflection kept dancing.",
+    "image": "./skins/cinema/melinoe-4.png"
+  },
+  {
+    "id": "persephone",
+    "film": "Midsommar",
+    "line": "They told me night never falls here. I split a pomegranate and found six months of winter.",
+    "image": "./skins/cinema/persephone-3.png"
+  },
+  {
+    "id": "icarus",
+    "film": "Blade Runner 2049",
+    "line": "They made the sun in this city, Father. May I fly a little closer this time?",
+    "image": "./skins/cinema/icarus-3.png"
+  },
+  {
+    "id": "ajax",
+    "film": "The Bodyguard",
+    "line": "I heard her sing a hundred nights. I know the song by the faces in the crowd.",
+    "image": "./skins/cinema/ajax-4.png"
+  },
+  {
+    "id": "ariadne",
+    "film": "Inception",
+    "line": "I left a flaw in every dream I built. Follow the thread. The last step should have been the first.",
+    "image": "./skins/cinema/ariadne-4.png"
+  },
+  {
+    "id": "hestia",
+    "film": "Marcel the Shell with Shoes On",
+    "line": "I kept the fire small enough for you to carry home.",
+    "image": "./skins/cinema/hestia-4.png"
   }
 ]
