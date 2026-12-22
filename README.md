@@ -8,9 +8,17 @@ Oracle is a small complete game. You draw a Fate card, pick two companions, and 
 
 ## Download
 
-[**Oracle 2.8.0 for Windows**](https://github.com/NoahIsARider/Oracle/releases/latest) is one portable executable. Download it, run it, keep it anywhere. No installer and no account.
+[**Oracle 2.9.0 for Windows**](https://github.com/NoahIsARider/Oracle/releases/latest) is one portable executable. Download it, run it, keep it anywhere. No installer and no account.
 
 The same game runs in a browser through the Vite dev server. See [Running it](#running-it).
+
+## Kallisti
+
+Two Afterimage portraits won the Kallisti Award for the way their stories bring myth and film together. Each returns with a new scene, a new line and a golden apple beneath the character’s name.
+
+<img src="docs/screens/kallisti.jpg" alt="Kallisti winners — Apollo in The Black Ball and Ariadne in Wanda" width="540">
+
+Open **Card Skins** and select **Kallisti** to equip Apollo in *The Black Ball* or Ariadne in *Wanda* (1970). **Equip Set** changes only these two characters. Both earlier portraits remain available in **Afterimage**.
 
 ## Afterimage
 

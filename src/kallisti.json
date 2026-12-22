@@ -1,0 +1,14 @@
+[
+  {
+    "id": "apollo",
+    "film": "The Black Ball",
+    "line": "It snowed hard the night they voted. By dawn, three sets of footprints met at the pass. I held back the thaw.",
+    "image": "./skins/kallisti/apollo.png"
+  },
+  {
+    "id": "ariadne",
+    "film": "Wanda (1970)",
+    "line": "He stood on the roof of the car, waving at every plane. I wanted to say goodbye too. I loosened my grip and let the red thread say it for me.",
+    "image": "./skins/kallisti/ariadne.png"
+  }
+]

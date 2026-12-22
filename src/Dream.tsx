@@ -5,11 +5,14 @@ import { cardImage as original } from './game';
 import dream from './dream.json';
 import cinema from './cinema.json';
 
-const films = [...dream, ...cinema];
+import kallisti from './kallisti.json';
+
 const collections = {
   Dreamcatcher: dream,
   Afterimage: cinema,
+  Kallisti: kallisti,
 };
+const films = Object.values(collections).flat();
 
 const collectionNames = Object.keys(collections) as (keyof typeof collections)[];
 
@@ -51,7 +54,7 @@ export function Dream({ worn, change }: { worn: Wardrobe; change: (next: Wardrob
         {collectionNames.map(key =>
           <button key={key} aria-pressed={collection === key}
             onClick={() => { select(key); search(''); }}>{key}</button>)}
-        <strong>{current.length} skins · {current.filter(f => worn[f.id] === f.image).length}/49 equipped</strong>
+        <strong>{current.length} skins · {current.filter(f => worn[f.id] === f.image).length}/{new Set(current.map(f => f.id)).size} equipped</strong>
         <input value={query} placeholder="Film or character" onChange={e => search(e.target.value)} />
         <button onClick={equipSet}>Equip Set</button>
         <button onClick={() => equip({})}>Reset All Skins</button>
@@ -64,7 +67,14 @@ export function Dream({ worn, change }: { worn: Wardrobe; change: (next: Wardrob
           <p>When the screen goes dark, what stays with you?</p>
         </div>
       )}
-      <div className="dream-grid">
+      {collection === 'Kallisti' && (
+        <div className="afterimage-credit">
+          <small>ORACLE × ICONS</small>
+          <h2>Kallisti</h2>
+          <p>Two Golden Apple editions honoring the winning Afterimage portraits and their stories.</p>
+        </div>
+      )}
+      <div className={collection === 'Kallisti' ? 'dream-grid kallisti-grid' : 'dream-grid'}>
         {current.filter(f => (f.film + cardById(f.id).name).toLowerCase().includes(query.trim().toLowerCase())).map(f =>
           <article key={f.image}>
             <button onClick={() => show(f)}><img loading="lazy" src={f.image} alt={cardById(f.id).name} />

@@ -601,6 +601,7 @@ html, body, #root { min-width: 800px; min-height: 600px; }
 #dream input { flex:1; cursor:text; min-width: 10rem; }
 #dream button:hover, #dream button[aria-pressed=true], .dream-open:hover { background:#e4c78c; color:#191622; }
 .dream-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:1rem; padding:1rem; }
+.kallisti-grid { grid-template-columns:repeat(2, minmax(0, min(24vh, 300px))); justify-content:center; }
 .dream-grid article { display:flex; flex-direction:column; }
 #dream article button:first-child { flex:1; padding:.4rem; border:none; }
 .dream-grid small { display:block; letter-spacing:.1em; margin:.4rem; }
