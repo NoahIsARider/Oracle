@@ -2,7 +2,7 @@
 Add-Type -AssemblyName System.Drawing
 $root = Split-Path $PSScriptRoot
 $cards = Get-Content (Join-Path $root 'src/cinema.json') -Raw | ConvertFrom-Json
-$columns = 16
+$columns = 13
 $rows = [Math]::Ceiling(($cards.Count + 1) / $columns)
 $sheet = [Drawing.Bitmap]::new((16+272*$columns),[int](16+592*$rows))
 $g = [Drawing.Graphics]::FromImage($sheet)

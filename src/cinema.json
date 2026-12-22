@@ -760,5 +760,173 @@
     "film": "Marcel the Shell with Shoes On",
     "line": "I kept the fire small enough for you to carry home.",
     "image": "./skins/cinema/hestia-4.png"
+  },
+  {
+    "id": "cassandra",
+    "film": "Promising Young Woman",
+    "line": "I dated every warning. Someday they'll call it evidence.",
+    "image": "./skins/cinema/cassandra-3.png"
+  },
+  {
+    "id": "nyx",
+    "film": "The Addiction",
+    "line": "I used to draw the night across the city. Now I wait for it to cover my mouth.",
+    "image": "./skins/cinema/nyx-3.png"
+  },
+  {
+    "id": "athena",
+    "film": "Spotlight",
+    "line": "One transfer looked like mercy. I laid thirty years of directories side by side.",
+    "image": "./skins/cinema/athena-3.png"
+  },
+  {
+    "id": "hephaestus",
+    "film": "After Yang",
+    "line": "I taught his eyes to focus. Who taught him to linger?",
+    "image": "./skins/cinema/hephaestus-4.png"
+  },
+  {
+    "id": "penelope",
+    "film": "Past Lives",
+    "line": "In another life I may have waited. In this one, I walked him to his car.",
+    "image": "./skins/cinema/penelope-4.png"
+  },
+  {
+    "id": "echo",
+    "film": "You Hurt My Feelings",
+    "line": "For once he spoke without knowing I could hear. Of all his words, those are the ones I kept.",
+    "image": "./skins/cinema/echo-4.png"
+  },
+  {
+    "id": "patroclus",
+    "film": "Happy as Lazzaro",
+    "line": "The wolf knew me by the hand I held out. So did everyone who needed a favor.",
+    "image": "./skins/cinema/patroclus-3.png"
+  },
+  {
+    "id": "orpheus",
+    "film": "tick, tick... BOOM!",
+    "line": "I could hold the dead still with a song. I can't get that second hand to listen.",
+    "image": "./skins/cinema/orpheus-4.png"
+  },
+  {
+    "id": "zagreus",
+    "film": "Angst",
+    "line": "Every time I break out, I hear my footsteps coming down the stairs ahead of me.",
+    "image": "./skins/cinema/zagreus-3.png"
+  },
+  {
+    "id": "dionysus",
+    "film": "Laurence Anyways",
+    "line": "I spent centuries lending people masks. Today I walked into class in my own clothes.",
+    "image": "./skins/cinema/dionysus-5.png"
+  },
+  {
+    "id": "thanatos",
+    "film": "The Sixth Sense",
+    "line": "All these years I took the dead by the hand. Tonight a child held out his hand to me.",
+    "image": "./skins/cinema/thanatos-3.png"
+  },
+  {
+    "id": "nemesis",
+    "film": "Nocturnal Animals",
+    "line": "He left my side of the scales empty. By dawn I'd put the whole book there.",
+    "image": "./skins/cinema/nemesis-3.png"
+  },
+  {
+    "id": "apollo",
+    "film": "Day for Night",
+    "line": "Give me ten more minutes of sun. We still have a whole night to shoot.",
+    "image": "./skins/cinema/apollo-4.png"
+  },
+  {
+    "id": "megaera",
+    "film": "She Said",
+    "line": "I can wait. The first word on this tape will be yours.",
+    "image": "./skins/cinema/megaera-3.png"
+  },
+  {
+    "id": "demeter",
+    "film": "Janet Planet",
+    "line": "All summer I thought she orbited me. Then I saw the little world she'd built under the table.",
+    "image": "./skins/cinema/demeter-4.png"
+  },
+  {
+    "id": "hades",
+    "film": "El Conde",
+    "line": "I left my heirs the earth. By morning they'd sent for an audit of the underworld.",
+    "image": "./skins/cinema/hades-4.png"
+  },
+  {
+    "id": "medea",
+    "film": "The Girl with the Needle",
+    "line": "I knew what a promise cost. Still I paid her to tell me there was a good home waiting.",
+    "image": "./skins/cinema/medea-3.png"
+  },
+  {
+    "id": "charon",
+    "film": "Night on Earth",
+    "line": "Five cities, five fares. In every language they say, “Just here is fine.”",
+    "image": "./skins/cinema/charon-4.png"
+  },
+  {
+    "id": "zeus",
+    "film": "The Discreet Charm of the Bourgeoisie",
+    "line": "I called down thunder to cover my empty stomach. The audience applauded.",
+    "image": "./skins/cinema/zeus-3.png"
+  },
+  {
+    "id": "cerberus",
+    "film": "Dogtooth",
+    "line": "They taught all three of us that a plane was a toy. Then we heard one go over the wall.",
+    "image": "./skins/cinema/cerberus-3.png"
+  },
+  {
+    "id": "oedipus",
+    "film": "Caché",
+    "line": "I watched the door for two hours before I remembered whom I'd shut out.",
+    "image": "./skins/cinema/oedipus-3.png"
+  },
+  {
+    "id": "aphrodite",
+    "film": "Blue Valentine",
+    "line": "We booked the Future Room. All night we talked about how we met.",
+    "image": "./skins/cinema/aphrodite-4.png"
+  },
+  {
+    "id": "eurydice",
+    "film": "Cléo from 5 to 7",
+    "line": "For two hours I let Paris sing. I wanted to hear what the living sounded like.",
+    "image": "./skins/cinema/eurydice-4.png"
+  },
+  {
+    "id": "hecate",
+    "film": "Hereditary",
+    "line": "I made a key for every door in the house. My mother had left the roof open.",
+    "image": "./skins/cinema/hecate-3.png"
+  },
+  {
+    "id": "hestia",
+    "film": "The Bookshop",
+    "line": "They could put out my hearth. By then half the village had carried a little of it home.",
+    "image": "./skins/cinema/hestia-5.png"
+  },
+  {
+    "id": "echo",
+    "film": "The Piano",
+    "line": "I waited all my life for someone else to speak first. Then I found these keys.",
+    "image": "./skins/cinema/echo-5.png"
+  },
+  {
+    "id": "demeter",
+    "film": "Everytime",
+    "line": "I brought summer back for you. I even saved your place in the shade.",
+    "image": "./skins/cinema/demeter-5.png"
+  },
+  {
+    "id": "cerberus",
+    "film": "Anatomy of a Fall",
+    "line": "Three mouths, and not one word for the court. I put the lead back in the boy’s hand.",
+    "image": "./skins/cinema/cerberus-4.png"
   }
 ]
