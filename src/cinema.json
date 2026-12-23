@@ -2,7 +2,7 @@
   {
     "id": "circe",
     "film": "The Substance",
-    "line": "I used to pour the potion into other people’s cups. Today the mirror took the first sip.",
+    "line": "I mixed it myself. I just didn’t expect to wake up and find I was in the pretty one’s way.",
     "image": "./skins/cinema/circe.png"
   },
   {
@@ -50,7 +50,7 @@
   {
     "id": "hera",
     "film": "The Devil Wears Prada",
-    "line": "On Olympus it takes thunder to call a meeting. Here I take off my glasses.",
+    "line": "I don’t need thunder to call a meeting to order. I just take off my sunglasses.",
     "image": "./skins/cinema/hera.png"
   },
   {
@@ -68,7 +68,7 @@
   {
     "id": "hermes",
     "film": "The Adventures of Priscilla, Queen of the Desert",
-    "line": "No need for wings today. The desert wind has taken my whole dress skyward.",
+    "line": "They say the next town is hundreds of kilometres away. The hem of my dress has already beaten me to the horizon.",
     "image": "./skins/cinema/hermes.png"
   },
   {
@@ -200,7 +200,7 @@
   {
     "id": "poseidon",
     "film": "The Shape of Water",
-    "line": "I commanded seven seas with a trident. Through this glass you taught me how to say goodnight with my hands.",
+    "line": "Through the glass, you taught me the sign for the sea. I never knew two hands could say something so vast.",
     "image": "./skins/cinema/poseidon.png"
   },
   {
@@ -212,13 +212,13 @@
   {
     "id": "theseus",
     "film": "Crouching Tiger, Hidden Dragon",
-    "line": "In the labyrinth I feared the thread would break. Here on the tip of a bamboo stem, I fear I won’t let go.",
+    "line": "I chased her through a forest of bamboo. Each time I thought I’d cut off every escape, the wind opened another path.",
     "image": "./skins/cinema/theseus.png"
   },
   {
     "id": "charon",
     "film": "C’mon C’mon",
-    "line": "After a lifetime ferrying people across, a child finally asked me where I wanted to go when I grew up.",
+    "line": "I held out the microphone to each child and asked where they wanted to go when they grew up. Then one of them held it out to me.",
     "image": "./skins/cinema/charon.png"
   },
   {
@@ -242,7 +242,7 @@
   {
     "id": "ajax",
     "film": "Dog Day Afternoon",
-    "line": "My shield could turn a hundred arrows. With all those cameras outside, I can’t hide a single face.",
+    "line": "I told them I was responsible for every life in the room. The voice on the phone asked, “Does that include yours?”",
     "image": "./skins/cinema/ajax.png"
   },
   {
@@ -266,7 +266,7 @@
   {
     "id": "hermes",
     "film": "Spirited Away",
-    "line": "I’ve carried countless letters for the gods. Today I wrote my own name on my palm so I’d know it on the way home.",
+    "line": "I know where to deliver everything in the bathhouse. This name, though… I’ll have to get home to find out who it belongs to.",
     "image": "./skins/cinema/hermes-2.png"
   },
   {
@@ -284,7 +284,7 @@
   {
     "id": "zagreus",
     "film": "Good Time",
-    "line": "I can break out of the underworld. Why can’t I get my brother out of Queens before dawn?",
+    "line": "I’d figured out how to get us through every door. It never crossed my mind my little brother might not want to come with me again.",
     "image": "./skins/cinema/zagreus-2.png"
   },
   {
@@ -314,7 +314,7 @@
   {
     "id": "icarus",
     "film": "Interstellar",
-    "line": "My father warned me about flying too high. My daughter just asks how old she’ll be when I get back.",
+    "line": "The day I took off, my daughter had to stand on tiptoe to kiss my cheek. Today she told me in a video message she’s as old as I am.",
     "image": "./skins/cinema/icarus-2.png"
   },
   {
@@ -326,7 +326,7 @@
   {
     "id": "nemesis",
     "film": "The White Ribbon",
-    "line": "They tied the white ribbon tight. No one has come forward to claim the heavier side of my scales.",
+    "line": "Father says the white ribbon reminds children to stay pure. I’ve always wondered what grown-ups use to remind themselves.",
     "image": "./skins/cinema/nemesis-2.png"
   },
   {
@@ -374,7 +374,7 @@
   {
     "id": "hephaestus",
     "film": "Naked Lunch",
-    "line": "I’ve built men of bronze who could walk. I still jumped when the typewriter asked for a drink.",
+    "line": "I took the typewriter apart to see where its voice came from. It cried out in pain, so I put the screws back in.",
     "image": "./skins/cinema/hephaestus-2.png"
   },
   {
@@ -440,7 +440,7 @@
   {
     "id": "scylla",
     "film": "Possession",
-    "line": "Milk runs down the tiles. Each of my arms points to a different home.",
+    "line": "Milk and broken eggs all over the floor. Only when I crouched down did I realize I could give birth to another lover.",
     "image": "./skins/cinema/scylla.png"
   },
   {
@@ -476,13 +476,13 @@
   {
     "id": "achilles",
     "film": "Dunkirk",
-    "line": "At Troy we wanted our names remembered forever. Today I just want to hear someone shout that the boats are here.",
+    "line": "I used to think a man had to leave something behind to make his life count. Then people came across the Channel in their own little boats to bring me home.",
     "image": "./skins/cinema/achilles.png"
   },
   {
     "id": "heracles",
     "film": "Pillion",
-    "line": "None of my twelve labors taught me where to put my hands on the back of a motorcycle.",
+    "line": "He told me to hold on tighter. First time anyone’s ever said these hands were too gentle.",
     "image": "./skins/cinema/heracles.png"
   },
   {
@@ -506,7 +506,7 @@
   {
     "id": "scylla",
     "film": "It",
-    "line": "I used to wait for ships. How did a little paper boat find its way to me?",
+    "line": "The little paper boat was already safe ashore. Why did he have to reach in?",
     "image": "./skins/cinema/scylla-2.png"
   },
   {
@@ -626,7 +626,7 @@
   {
     "id": "hypnos",
     "film": "Her",
-    "line": "I used to put a whole city to sleep. Now I stay up to hear you take a breath you don’t need.",
+    "line": "Some nights I pretended to be asleep, just to hear if you breathed when you had no need to speak.",
     "image": "./skins/cinema/hypnos-3.png"
   },
   {
@@ -656,7 +656,7 @@
   {
     "id": "ares",
     "film": "Eddington",
-    "line": "My first war started over a woman. This one started with a sign on the grocery store door.",
+    "line": "The day war broke out, there wasn’t a stranger in town. Across the street, I could name every dog the enemy owned.",
     "image": "./skins/cinema/ares-3.png"
   },
   {
@@ -818,7 +818,7 @@
   {
     "id": "dionysus",
     "film": "Laurence Anyways",
-    "line": "I spent centuries lending people masks. Today I walked into class in my own clothes.",
+    "line": "I took my place at the front of the class as usual today. Once they’ve had a good look at my skirt, we’ll pick up where we left off in yesterday’s poem.",
     "image": "./skins/cinema/dionysus-5.png"
   },
   {
@@ -1028,7 +1028,7 @@
   {
     "id": "odysseus",
     "film": "Le Doulos",
-    "line": "I escaped a cave once by calling myself Nobody. In Paris, a friend had to swear he’d never heard of me.",
+    "line": "The cops asked if he knew me. He said he’d never seen me in his life. In all our years as friends, that’s the sweetest thing he ever said on my behalf.",
     "image": "./skins/cinema/odysseus-3.png"
   },
   {

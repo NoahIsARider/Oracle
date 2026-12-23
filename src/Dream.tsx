@@ -7,10 +7,15 @@ import cinema from './cinema.json';
 
 import kallisti from './kallisti.json';
 
+// Keep each character's first skin as the default for Equip Set.
+function byCharacter<T extends { id: string }>(skins: T[]) {
+  return [...skins].sort((a, b) => cardById(a.id).name.localeCompare(cardById(b.id).name, 'en'));
+}
+
 const collections = {
-  Dreamcatcher: dream,
-  Afterimage: cinema,
-  Kallisti: kallisti,
+  Dreamcatcher: byCharacter(dream),
+  Afterimage: byCharacter(cinema),
+  Kallisti: byCharacter(kallisti),
 };
 const films = Object.values(collections).flat();
 
