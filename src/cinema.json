@@ -940,5 +940,113 @@
     "film": "Sentimental Value",
     "line": "Father, you wrote me a part. I used to sit on these stairs just to hear you come home.",
     "image": "./skins/cinema/electra-3.png"
+  },
+  {
+    "id": "nemesis",
+    "film": "Dogville",
+    "line": "They paid me by the hour. When I weighed what they owed, it took the whole town.",
+    "image": "./skins/cinema/nemesis-4.png"
+  },
+  {
+    "id": "persephone",
+    "film": "Red Desert",
+    "line": "I told him the birds know to fly around the yellow smoke. I never told him what the trees do.",
+    "image": "./skins/cinema/persephone-4.png"
+  },
+  {
+    "id": "circe",
+    "film": "Nymphomaniac",
+    "line": "You can name every fly in that box. I was trying to tell you what it felt like to be hungry.",
+    "image": "./skins/cinema/circe-3.png"
+  },
+  {
+    "id": "nyx",
+    "film": "Melancholia",
+    "line": "I have put the world to bed a thousand times. Tonight he asked me to leave a little light on.",
+    "image": "./skins/cinema/nyx-4.png"
+  },
+  {
+    "id": "cassandra",
+    "film": "Arrival",
+    "line": "I knew the last word of your story before I chose your name. I chose it anyway.",
+    "image": "./skins/cinema/cassandra-4.png"
+  },
+  {
+    "id": "theseus",
+    "film": "(500) Days of Summer",
+    "line": "I drew every turn we took. It never occurred to me that she had been drawing a different map.",
+    "image": "./skins/cinema/theseus-3.png"
+  },
+  {
+    "id": "poseidon",
+    "film": "Dune",
+    "line": "My kingdom once stretched beyond the horizon. Now I wear it in a vial over my heart.",
+    "image": "./skins/cinema/poseidon-4.png"
+  },
+  {
+    "id": "hestia",
+    "film": "The Passengers of the Night",
+    "line": "Leave the radio on. By the time you turn the key, there’ll be a voice in the kitchen.",
+    "image": "./skins/cinema/hestia-6.png"
+  },
+  {
+    "id": "ariadne",
+    "film": "Run Lola Run",
+    "line": "The first time, I marked the way. The second, I marked the time. On the third run I let the thread go.",
+    "image": "./skins/cinema/ariadne-5.png"
+  },
+  {
+    "id": "achilles",
+    "film": "Westworld",
+    "line": "Every morning they mend the bullet holes. Every morning they leave me the same heel.",
+    "image": "./skins/cinema/achilles-3.png"
+  },
+  {
+    "id": "hermes",
+    "film": "The Apartment",
+    "line": "I could get anyone through that door. Some nights I walked the block until I was allowed home.",
+    "image": "./skins/cinema/hermes-5.png"
+  },
+  {
+    "id": "oedipus",
+    "film": "Misericordia",
+    "line": "All my life I wanted the truth. Then a man who knew it gave me an alibi.",
+    "image": "./skins/cinema/oedipus-4.png"
+  },
+  {
+    "id": "hecate",
+    "film": "Day of Wrath",
+    "line": "They asked if I could will a man dead. I had only just learned I could wish him gone.",
+    "image": "./skins/cinema/hecate-4.png"
+  },
+  {
+    "id": "athena",
+    "film": "Manhattan Murder Mystery",
+    "line": "My husband says I need a hobby. The widower next door has just bought two tickets.",
+    "image": "./skins/cinema/athena-4.png"
+  },
+  {
+    "id": "odysseus",
+    "film": "Le Doulos",
+    "line": "I escaped a cave once by calling myself Nobody. In Paris, a friend had to swear he’d never heard of me.",
+    "image": "./skins/cinema/odysseus-3.png"
+  },
+  {
+    "id": "hera",
+    "film": "The Invite",
+    "line": "We used to lie awake listening to the couple upstairs. Tonight I heard my husband laugh for the first time in months.",
+    "image": "./skins/cinema/hera-4.png"
+  },
+  {
+    "id": "echo",
+    "film": "Undertone",
+    "line": "I played the recording backward. For the first time, my voice came before the call.",
+    "image": "./skins/cinema/echo-6.png"
+  },
+  {
+    "id": "chaos",
+    "film": "Werckmeister Harmonies",
+    "line": "In the tavern they needed three men to make an eclipse. I remember when it took only me.",
+    "image": "./skins/cinema/chaos-3.png"
   }
 ]

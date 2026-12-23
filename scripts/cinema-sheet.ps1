@@ -13,7 +13,7 @@ $g.InterpolationMode = 'HighQualityBicubic'
 $ink = [Drawing.SolidBrush]::new([Drawing.Color]::FromArgb(222,193,138))
 $center = [Drawing.StringFormat]::new()
 $center.Alignment = 'Center'
-foreach ($line in @(@('ORACLE × ICONS',24,190), @('AFTERIMAGE',60,250), @("$($cards.Count)   /   FILMS",23,378))) {
+foreach ($line in @(@('ORACLE × ICONS',17,201), @('AFTERIMAGE',29,272), @("$($cards.Count)   /   FILMS",16,364))) {
     $font = [Drawing.Font]::new('Georgia',[single]$line[1],[Drawing.GraphicsUnit]::Pixel)
     $g.DrawString($line[0],$font,$ink,[Drawing.PointF]::new($titleCenter,$line[2]),$center)
     $font.Dispose()
