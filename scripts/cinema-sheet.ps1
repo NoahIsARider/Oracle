@@ -3,7 +3,7 @@ Add-Type -AssemblyName System.Drawing
 $root = Split-Path $PSScriptRoot
 $cards = Get-Content (Join-Path $root 'src/cinema.json') -Raw | ConvertFrom-Json
 $cards = $cards | Group-Object id | Sort-Object Name | ForEach-Object { $_.Group }
-$columns = 16
+$columns = 18
 $titleSlots = 1 + (($columns - (($cards.Count + 1) % $columns)) % $columns)
 $titleCenter = 8 + 136 * $titleSlots
 $rows = [Math]::Ceiling(($cards.Count + $titleSlots) / $columns)

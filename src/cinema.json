@@ -1048,5 +1048,11 @@
     "film": "Werckmeister Harmonies",
     "line": "In the tavern they needed three men to make an eclipse. I remember when it took only me.",
     "image": "./skins/cinema/chaos-3.png"
+  },
+  {
+    "id": "aphrodite",
+    "film": "Marie Antoinette",
+    "line": "The whole court watched me all evening. So I closed my eyes. That way I could be looked at without looking back.",
+    "image": "./skins/cinema/aphrodite-5.png"
   }
 ]
