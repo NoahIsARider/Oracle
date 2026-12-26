@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { cardById } from './data';
 
 import { cardImage as original } from './game';
+import eclipse from './eclipse.json';
 import dream from './dream.json';
 import cinema from './cinema.json';
 
@@ -16,6 +17,7 @@ const collections = {
   Dreamcatcher: byCharacter(dream),
   Afterimage: byCharacter(cinema),
   Kallisti: byCharacter(kallisti),
+  Eclipse: byCharacter(eclipse),
 };
 const films = Object.values(collections).flat();
 
@@ -32,7 +34,10 @@ export function loadDream(): Wardrobe {
 
 export function Dream({ worn, change }: { worn: Wardrobe; change: (next: Wardrobe) => void }) {
   const [collection, select] = useState<keyof typeof collections>('Afterimage');
-  const current = collections[collection];
+  const [aspect, setAspect] = useState('');
+  const current = collection === 'Eclipse' && aspect
+    ? collections.Eclipse.filter(skin => skin.aspect === aspect)
+    : collections[collection];
   const [query, search] = useState('');
   const [preview, show] = useState<typeof films[number] | null>(null);
   function equip(next: Wardrobe) {
@@ -58,13 +63,19 @@ export function Dream({ worn, change }: { worn: Wardrobe; change: (next: Wardrob
       <header>
         {collectionNames.map(key =>
           <button key={key} aria-pressed={collection === key}
-            onClick={() => { select(key); search(''); }}>{key}</button>)}
+            onClick={() => { select(key); search(''); setAspect(''); }}>{key}</button>)}
         <strong>{current.length} skins · {current.filter(f => worn[f.id] === f.image).length}/{new Set(current.map(f => f.id)).size} equipped</strong>
-        <input value={query} placeholder="Film or character" onChange={e => search(e.target.value)} />
+        <input value={query} placeholder={collection === 'Eclipse' ? 'Title or character' : 'Film or character'} onChange={e => search(e.target.value)} />
         <button onClick={equipSet}>Equip Set</button>
         <button onClick={() => equip({})}>Reset All Skins</button>
         <form method="dialog"><button>Back</button></form>
       </header>
+      {collection === 'Eclipse' && <div className="afterimage-credit eclipse-credit">
+        <small>ONE SUN · TWO VERDICTS</small><h2>Eclipse</h2>
+        <p>Above the clouds they weighed the cost of peace. In the streets below they paid it.</p>
+        {['', 'Reason', 'Vengeance'].map(side => <button key={side} aria-pressed={side === aspect}
+          onClick={() => { setAspect(side); search(''); }}>{side || 'All'}</button>)}
+      </div>}
       {collection === 'Afterimage' && (
         <div className="afterimage-credit">
           <small>ORACLE × ICONS</small>

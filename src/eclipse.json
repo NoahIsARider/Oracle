@@ -1,0 +1,86 @@
+[
+  {
+    "id": "athena",
+    "film": "The First Wall",
+    "line": "I drew the city gates wide enough for two armies to leave together.",
+    "aspect": "Reason",
+    "image": "./skins/eclipse/athena.png"
+  },
+  {
+    "id": "apollo",
+    "film": "The Interval",
+    "line": "One string fell silent. For the first time, I could hear the distance between the stars.",
+    "aspect": "Reason",
+    "image": "./skins/eclipse/apollo.png"
+  },
+  {
+    "id": "nemesis",
+    "film": "Equal Measure",
+    "line": "Even the hand that holds the scales must answer for its weight.",
+    "aspect": "Reason",
+    "image": "./skins/eclipse/nemesis.png"
+  },
+  {
+    "id": "hestia",
+    "film": "The Common Flame",
+    "line": "Before we drew the borders, I asked how many hearths we would need.",
+    "aspect": "Reason",
+    "image": "./skins/eclipse/hestia.png"
+  },
+  {
+    "id": "hermes",
+    "film": "Right of Passage",
+    "line": "I carried their terms across the bridge. Halfway back, I took down the toll.",
+    "aspect": "Reason",
+    "image": "./skins/eclipse/hermes.png"
+  },
+  {
+    "id": "artemis",
+    "film": "Sanctuary",
+    "line": "I followed the last white stag all winter to learn where the hunt must end.",
+    "aspect": "Reason",
+    "image": "./skins/eclipse/artemis.png"
+  },
+  {
+    "id": "ares",
+    "film": "The Last Standard",
+    "line": "At dusk I found my son’s helmet on the steps. By dawn there were no steps.",
+    "aspect": "Vengeance",
+    "image": "./skins/eclipse/ares.png"
+  },
+  {
+    "id": "medea",
+    "film": "The Wedding Cup",
+    "line": "I saved a little of the wedding wine. You still owe me a toast.",
+    "aspect": "Vengeance",
+    "image": "./skins/eclipse/medea.png"
+  },
+  {
+    "id": "achilles",
+    "film": "Borrowed Bronze",
+    "line": "They gave me back my armor. I asked them where he was.",
+    "aspect": "Vengeance",
+    "image": "./skins/eclipse/achilles.png"
+  },
+  {
+    "id": "megaera",
+    "film": "The Appeal",
+    "line": "The judges went home before the sentence was read. I know the way.",
+    "aspect": "Vengeance",
+    "image": "./skins/eclipse/megaera.png"
+  },
+  {
+    "id": "hades",
+    "film": "Open Graves",
+    "line": "I sent the dead back up the road. Let the kings count their victories again.",
+    "aspect": "Vengeance",
+    "image": "./skins/eclipse/hades.png"
+  },
+  {
+    "id": "cassandra",
+    "film": "The Last Witness",
+    "line": "You heard me well enough to lock the gates. Tonight you’ll hear me name the men who held the keys.",
+    "aspect": "Vengeance",
+    "image": "./skins/eclipse/cassandra.png"
+  }
+]

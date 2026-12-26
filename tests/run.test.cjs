@@ -1,0 +1,101 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const g = require('../release/test-game/game.js');
+const { cards, chapters } = require('../release/test-game/data.js');
+const { difficulties } = require('../release/test-game/run.js');
+
+function start(level) {
+  let s = g.createNewGame(level);
+  for (const id of s.spread.slice(0,3)) s = g.chooseReadingCard(s,id);
+  return g.enterBoard(g.beginReadingCircle(s));
+}
+
+for (const level of Object.keys(difficulties)) test(level + ' formation, reward and ending', () => {
+  let s = start(level);
+  for (let i=0; i<6; i++) {
+    assert.equal(s.chapter,i);
+    assert.equal(s.screen,'battle');
+    assert.equal(s.allies.length,3+i);
+    assert.equal(s.gifts.length,i);
+    assert.equal(s.enemies.length,2+Number(i>0)+Number(level==='Nemesis'));
+    const cells = [...s.allies,...s.enemies].map(u=>u.cell);
+    assert.equal(new Set(cells).size,cells.length);
+    assert.ok(cells.every(c=>c>=0 && c<20));
+    assert.deepEqual(s.allies.map(a=>a.id),s.collection);
+    s = g.resolveStoryChoice({...s,screen:'choice'},chapters[i].choices[0].kind);
+    if (i===5) break;
+    assert.equal(s.offers.length,3);
+    assert.ok(s.offers.every(id=>!s.gifts.includes(id)));
+    assert.equal(g.recruitCard(s,s.recruitOptions[0]),s);
+    s=g.takeGift(s,s.offers[0]);
+    s=g.enterBoard(g.recruitCard(s,s.recruitOptions[0]));
+  }
+  assert.equal(s.screen,'ending');
+});
+
+test('every possible final recruit can play its card',()=>{
+  for (const {id} of cards) {
+    const collection=cards.map(c=>c.id).filter(x=>x!==id).slice(0,7);
+    let s=g.enterBoard(g.recruitCard({...start('Oracle'),collection,screen:'recruit',chapter:4,recruitOptions:[id]},id));
+    assert.equal(s.allies[7].id,id);
+    s={...s,hand:[id],drawPile:collection,enemies:[{...s.enemies[0],cell:8}]};
+    const next=g.playSelectedCard(g.selectBoardCell(g.selectHandCard(s,id),8));
+    assert.equal(next.actions,s.actions-1,id);
+  }
+});
+
+test('legacy Delphi saves recover the sixth ally without resetting combat',()=>{
+  const s=start('Oracle');
+  const collection=cards.slice(0,6).map(c=>c.id);
+  const allies=g.deployParty(collection.slice(0,5),[]);
+  allies[1].cell=12;
+  const loaded=g.restoreRun({...s,version:2,chapter:3,collection,allies,turn:7});
+  assert.equal(loaded.chapter,5);
+  assert.equal(loaded.turn,7);
+  assert.equal(loaded.allies.length,6);
+  assert.deepEqual(loaded.allies.slice(0,5),allies);
+  assert.equal(loaded.allies[5].cell,16);
+  assert.deepEqual(g.restoreRun(loaded).allies,loaded.allies);
+});
+
+test('swap, ranged strike, blessing synergy and spent action',()=>{
+  const s=start('Oracle');
+  const swapped=g.selectBoardCell(g.selectBoardCell(s,15),16);
+  assert.deepEqual(swapped.allies.map(a=>a.cell),[16,15,17]);
+  assert.equal(swapped.actions,s.actions-1);
+  const enemy={...s.enemies[0],targetAlly:s.allies[0].id,cell:5,range:2,damage:2,ward:0,hp:8};
+  const state={...s,enemyOracle:'hermes',enemies:[enemy],gifts:['flame','mirror'],hand:['aphrodite'],drawPile:[],allies:[{id:'aphrodite',cell:15}]};
+  const next=g.endPlayerTurn(g.playSelectedCard(g.selectHandCard(state,'aphrodite')));
+  assert.equal(next.will,s.will);
+  assert.equal(next.enemies[0].hp,5);
+  assert.equal(next.ward,0);
+});
+test('Cycle exchanges one card per turn without losing a party member',()=>{
+  const s={...start('Oracle'),hand:['apollo','ares','hades','hera'],drawPile:['athena'],selectedCard:'ares'};
+  const next=g.cycleCard(s);
+  assert.equal(next.actions,s.actions);
+  assert.deepEqual(next.hand,['apollo','hades','hera','athena']);
+  assert.deepEqual(next.discard,['ares']);
+  assert.equal(g.cycleCard(g.selectHandCard(next,'apollo')).hand,next.hand);
+  assert.equal(g.endPlayerTurn(next).cycled,false);
+});
+
+test('Nemesis only rescues once per act',()=>{
+  const s=start('Nemesis');
+  const enemy={...s.enemies[0],cell:10,targetAlly:s.allies[0].id,damage:12};
+  const first=g.endPlayerTurn({...s,will:1,enemies:[enemy],favor:8,thread:3});
+  assert.equal(first.rescued,true);
+  assert.equal(first.screen,'battle');
+  assert.equal(g.endPlayerTurn(first).screen,'ending');
+});
+test('Delphi chorus shields only when alive and free to act',()=>{
+  const s=start('Oracle');
+  const enemies=chapters[5].enemies.map(e=>({...e,ward:0,stunned:false,maxHp:e.hp}));
+  const next=()=>g.endPlayerTurn({...s,chapter:5,enemyOracle:'apollo',enemies}).enemies[0].ward;
+  assert.equal(next(),3);
+  enemies[1].stunned=true;
+  assert.equal(next(),0);
+  enemies[1].stunned=false;
+  enemies[1].hp=0;
+  assert.equal(next(),0);
+});

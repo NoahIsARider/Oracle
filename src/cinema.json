@@ -1050,9 +1050,21 @@
     "image": "./skins/cinema/chaos-3.png"
   },
   {
-    "id": "aphrodite",
+    "id": "hera",
     "film": "Marie Antoinette",
-    "line": "The whole court watched me all evening. So I closed my eyes. That way I could be looked at without looking back.",
-    "image": "./skins/cinema/aphrodite-5.png"
+    "line": "All of France came to see us married. I’ve spent every morning since waiting to have breakfast with my husband.",
+    "image": "./skins/cinema/hera-5.png"
+  },
+  {
+    "id": "patroclus",
+    "film": "Beautiful Evening, Beautiful Day",
+    "line": "They asked why I kept the two seconds after you turned around. That’s when you saw me.",
+    "image": "./skins/cinema/patroclus-4.png"
+  },
+  {
+    "id": "asterius",
+    "film": "Minotaur (2026)",
+    "line": "They wanted fourteen men. I folded the list until the only space left was the line for my signature.",
+    "image": "./skins/cinema/asterius-3.png"
   }
 ]

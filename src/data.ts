@@ -244,11 +244,45 @@ export const chapters = [
     ],
   },
   {
+    title: 'The Weight of Noon',
+    place: 'OLYMPUS · THE SUN COURT',
+    subtitle: 'The sun has stopped above the scales.',
+    opening: 'The court offers a perfect peace. Each city must give up the name of one citizen before sunset. Athena turns the list over. On the back, in a child’s hand, someone has written every name twice.',
+    objective: 'Break the court’s hold on the scales before the sun returns.',
+    omen: 'The Sun Seer strikes from two spaces away.',
+    enemies: [
+      { id: 'labyrinth-king', name: 'High Judge', hp: 17, damage: 4, cell: 2, intent: 'ADVANCE · 4' },
+      { id: 'labyrinth-seer', name: 'Sun Seer', hp: 10, damage: 2, cell: 4, range: 2, intent: 'ADVANCE · 2' },
+    ],
+    choiceTitle: 'Who will answer for the list?',
+    choices: [
+      { title: 'Erase every name', text: 'Let the court go hungry for a day.', kind: 'mercy' },
+      { title: 'Add the judges', text: 'Make the law weigh those who wrote it.', kind: 'reckoning' },
+    ],
+  },
+  {
+    title: 'The Horse at Midnight',
+    place: 'TROY · THE WESTERN WALL',
+    subtitle: 'The warning came in time. No one listened.',
+    opening: 'Cassandra is still ringing the warning bell. The horse stands open. Beneath the western wall one boat waits, its hull too shallow for both the bronze records of the war and the families on the quay.',
+    objective: 'Clear a path to the quay through the burning city.',
+    omen: 'The Ash Oracle can reach across two spaces.',
+    enemies: [
+      { id: 'labyrinth-oracle', name: 'Ash Oracle', hp: 12, damage: 3, cell: 0, range: 2, intent: 'ADVANCE · 3' },
+      { id: 'vow', name: 'Oath of Blood', hp: 16, damage: 4, cell: 3, intent: 'ADVANCE · 4' },
+    ],
+    choiceTitle: 'What will the ship carry?',
+    choices: [
+      { title: 'Take the families', text: 'Let the living tell the story.', kind: 'mercy' },
+      { title: 'Cast the bronze into a bell', text: 'Stay and call the whole fleet back.', kind: 'defiance' },
+    ],
+  },
+  {
     title: 'The Fates’ Loom',
     place: 'DELPHI · THE INNER SANCTUARY',
     subtitle: 'The final thread is already in your hand.',
     opening: 'The sanctuary opens beneath the mountain. Clotho spins, Lachesis measures, and Atropos holds the shears. The cards you carried here are no longer predictions. They are testimony.',
-    objective: 'Face the last measure, then choose what the loom may keep.',
+    objective: 'Stun or silence the Chorus before it weaves 3 Ward around Atropos each round.',
     omen: 'Enemies pursue a marked life. They strike for the Will damage shown beside their portrait only when adjacent; otherwise they advance.',
     enemies: [
       { id: 'atropos', name: 'Atropos', hp: 18, damage: 4, cell: 2, intent: 'ADVANCE · 4' },

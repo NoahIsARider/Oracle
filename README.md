@@ -1,16 +1,28 @@
-# Oracle
+# Oracle · Eclipse
+
+**Version 3.0.0**
 
 **A turn-based tarot board game about fate, will, and the cost of choosing.**
 
-Oracle is a small complete game. You draw a Fate card, pick two companions, and walk them through four acts of Greek tragedy. Every act ends with a question the gods will not answer for you.
+Draw a Fate card, pick two companions, and lead them through six acts of Greek tragedy. Every act ends with a question the gods will not answer for you.
 
-<img src="docs/screens/title.png" alt="Oracle title screen" width="100%">
+<img src="docs/screens/title.png" alt="Oracle 3.0.0 · Eclipse title screen" width="100%">
 
 ## Download
 
-[**Oracle 2.11.2 for Windows**](https://github.com/NoahIsARider/Oracle/releases/latest) is one portable executable. Download it, run it, keep it anywhere. No installer and no account.
+[**Latest public release for Windows**](https://github.com/NoahIsARider/Oracle/releases/latest) is one portable executable. Download it, run it, keep it anywhere. No installer and no account.
 
 The same game runs in a browser through the Vite dev server. See [Running it](#running-it).
+
+## Eclipse portraits
+
+One sun, two verdicts. In **Card Skins → Eclipse**, choose **Reason** for six ivory and gold portraits or **Vengeance** for six survivors of the burning city. **Equip Set** respects the selected side.
+
+<img src="docs/screens/eclipse.jpg" alt="Eclipse — Reason above, Vengeance below" width="100%">
+
+## Six acts and twelve blessings
+
+Choose **Story** (20 Will, 5 recovery), **Oracle** (16 Will, 3 recovery) or **Nemesis** (14 Will, 2 recovery). From Act II, a random Bow Guard, Fury or Iron Warden joins the opposition. Nemesis adds one more from the start and allows only one rescue per act. At each intermission pick one of three blessings, then recruit a companion. Both stay for the rest of the run. Pair Sacred Flame with Mirror Shield to turn healing into retaliation. Open the hand’s star button to review your gifts.
 
 ## Kallisti
 
@@ -24,11 +36,11 @@ Open **Card Skins** and select **Kallisti** to equip Apollo in *The Black Ball* 
 
 When the screen goes dark, what stays with you?
 
-The [ICONS](https://github.com/NoahIsARider/ICONS) collaboration brings 176 films to all 49 characters. Open **Card Skins** from the title screen or Card Archive and select **Afterimage**. Select a portrait to compare it with the original and read the character’s vignette. **Equip Set** keeps your current Afterimage choices and fills the remaining slots. Search by character name to see alternate costumes for all 49 characters.
+The [ICONS](https://github.com/NoahIsARider/ICONS) collaboration brings 178 films to all 49 characters. Open **Card Skins** from the title screen or Card Archive and select **Afterimage**. Select a portrait to compare it with the original and read the character’s vignette. **Equip Set** keeps your current Afterimage choices and fills the remaining slots. Search by character name to see alternate costumes for all 49 characters.
 
-<img src="docs/screens/cinema.jpg" alt="Afterimage, all 176 film portraits" width="100%">
+<img src="docs/screens/cinema.jpg" alt="Afterimage, all 178 film portraits" width="100%">
 
-Each Afterimage portrait carries the character’s name in gold beneath a different film scene.
+The latest portraits feature Hera in *Marie Antoinette* (2006), Patroclus in *Beautiful Evening, Beautiful Day* and Asterius in *Minotaur* (2026). Each Afterimage portrait carries the character’s name in gold beneath a different film scene.
 
 ## What 2.5 adds
 
@@ -81,7 +93,7 @@ The archive at the join between the two casts, all twenty four of the new names 
 
 ## What 2.0 adds
 
-- **A fourth act.** The Labyrinth's Echo takes the run to Knossos, under the bronze maze, where the Minotaur guards what the court buried. Four acts now, each with its own board, enemies and story choice.
+- **A fourth act.** The Labyrinth's Echo takes the run to Knossos, under the bronze maze, where the Minotaur guards what the court buried. The maze brings its own board, enemies and story choice.
 - **Ask the Oracle.** A three card reading outside the run. Hold one question, draw the past, the present and the possible, and read the answer across all three.
 - **The minor arcana.** Six illustrated signs of the everyday join the archive and the oracle deck.
 - **Rare rooms and rare skins.** Some runs open in a room that does not belong to the act, and some characters arrive in a skin from another century.
@@ -94,18 +106,18 @@ You turn three cards from a six card spread. The first is your **Fate**, it cann
 
 <img src="docs/screens/battle-act1.png" alt="Act I board at the gates of Thebes" width="100%">
 
-Each round gives you two actions. You can play a card, move an ally to an adjacent cell, or both. Every card requires its own named ally to be within range, so the board is as much about positioning as it is about damage.
+Each round grants two actions, plus one on Story and one from Act IV onward. You can play a card, step or swap allies across adjacent cells, or both. Once a round, select a card and choose **Cycle** to trade it for a reserve card for free. Every card requires its own named ally to be within range, so the board is as much about positioning as it is about damage.
 
 | Resource | Meaning |
 | --- | --- |
-| **Will** | The shared life of the whole party. It starts at 14. You do not have per-hero health bars, you protect one number. |
+| **Will** | The shared life of the whole party. It starts at 14, 16 or 20 depending on difficulty. You do not have per-hero health bars, you protect one number. |
 | **Thread** | The expensive currency. Some cards spend it for their strong effect. |
 | **Favor** | Earned by reading your enemies well. |
 | **Burden** | What the story costs you. Rescues and reckless plays add it. |
 
 <img src="docs/screens/battle-targeting.png" alt="Selecting a foe and playing a card" width="100%">
 
-The foe draws one **Oracle card** for the entire act. Its portrait and power stay pinned above the board, so wrath, aegis, healing or foresight is visible from the first round. Foes mark one ally and advance toward that ally. When a foe is adjacent, it strikes and drains Will by the number printed beside its portrait. Move the marked ally away and the foe has to spend its turn walking.
+The foe draws one **Oracle card** for the entire run. Its portrait and power stay pinned above the board, so wrath, aegis, healing or foresight is visible from the first round. Foes mark one ally and advance toward that ally. Most foes strike when adjacent. Bow Guards, Sun Seers and Ash Oracles reach two spaces. A hit lands and drains Will by the number printed beside its portrait. Move the marked ally out of range and the foe has to spend its turn walking.
 
 <img src="docs/screens/battle-midfight.png" alt="Mid fight, Will running low" width="100%">
 
@@ -117,22 +129,28 @@ The pause menu keeps the run between turns, and the full rules sit one key away 
 | --- | --- |
 | <img src="docs/screens/pause.png" alt="Pause menu" width="100%"> | <img src="docs/screens/rules.png" alt="Rules modal" width="100%"> |
 
-## Four acts, four boards
+## Six acts, six boards
 
 | Act | Place | Question |
 | --- | --- | --- |
 | I | [Thebes, Eastern Gate](docs/screens/battle-act1.png) | What shall the city remember? |
 | II | [Corinth, the Bridal Hall](docs/screens/battle-act2.png) | What will you offer Medea? |
 | III | [Knossos, the Bronze Maze](docs/screens/battle-act3.png) | What name will you give the monster? |
-| IV | [Delphi, the Inner Sanctuary](docs/screens/battle-act4.png) | How will you answer the Fates? |
+| IV | [Olympus, the Sun Court](docs/screens/eclipse-act4.jpg) | Who will answer for the list? |
+| V | [Troy, the Western Wall](docs/screens/eclipse-act5.jpg) | What will the ship carry? |
+| VI | [Delphi, the Inner Sanctuary](docs/screens/eclipse-act6.jpg) | How will you answer the Fates? |
 
 <img src="docs/screens/battle-act2.png" alt="Act II, the bridal hall at Corinth" width="100%">
 
 <img src="docs/screens/battle-act3.png" alt="Act III, under the bronze maze at Knossos" width="100%">
 
-<img src="docs/screens/battle-act4.png" alt="Act IV, the inner sanctuary at Delphi" width="100%">
+<img src="docs/screens/eclipse-act4.jpg" alt="Act IV, the Sun Court of Olympus" width="100%">
 
-Each act ends with a story choice that changes your standing in the next one, and between acts a new character card surfaces and joins the circle. The choices compound. A first reading and a fourth reading do not end in the same place.
+<img src="docs/screens/eclipse-act5.jpg" alt="Act V, the burning walls of Troy" width="100%">
+
+<img src="docs/screens/eclipse-act6.jpg" alt="Act VI, the inner sanctuary at Delphi" width="100%">
+
+At Delphi, stun or defeat the Chorus to stop it weaving 3 Ward around Atropos each round. Each act ends with a story choice that changes your standing in the next one, and between acts a new character card surfaces and joins the circle. The choices compound. A first reading and a fourth reading do not end in the same place.
 
 <img src="docs/screens/choice-act3.png" alt="Naming the monster at Knossos" width="100%">
 
@@ -174,7 +192,7 @@ Open the archive from the title screen, the pause menu or the epilogue and read 
 
 <img src="docs/screens/rare-cyber-arcade.png" alt="A rare room, Athens lit by a later century" width="100%">
 
-A run can open in a room that does not belong to its act, and a character can arrive in a skin from another century. Both are rolled once when the reading begins, so a rare run stays rare for all four acts.
+A run can open in a room that does not belong to its act, and a character can arrive in a skin from another century. Both are rolled once when the reading begins, so a rare run stays rare for all six acts.
 
 ## Running it
 

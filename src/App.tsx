@@ -1,9 +1,10 @@
+import { difficulties, gifts, type Difficulty } from './run';
 import { Fragment, useEffect, useMemo, useState, type FormEvent } from 'react';
 import { ancientEchoes, cards, chapters, cardById, classicArcana, echoHouse, echoHouses, minorArcana, type ClassicArcana, type EchoCard, type RoleCard } from './data';
 import {
   beginReadingCircle, cardImage as original, characterImage as rare, cardNeedsTarget, cardRange, cellDistance, chooseReadingCard, createNewGame, endPlayerTurn, enterBoard, oracleEffect,
   playSelectedCard, recruitCard, resolveStoryChoice, returnToTitle, selectBoardCell,
-  selectHandCard, shuffled, type GameState,
+  selectHandCard, shuffled, restoreRun, takeGift, cycleCard, type GameState,
 } from './game';
 
 const SAVE_KEY = 'oracle.the-thread-of-thebes.save.v1';
@@ -24,6 +25,15 @@ const saveEchoDeck = (on: boolean) => {
     // A preference that cannot be stored is still honoured for this sitting.
   }
 };
+const bossIcons: Record<string, string> = {
+  'labyrinth-king': 'judge', 'labyrinth-seer': 'seer', 'labyrinth-oracle': 'oracle-ash',
+  atropos: 'atropos', chorus: 'chorus',
+};
+function enemyImage(id: string, chapter: number) {
+  const icon = chapter === 4 && id === 'vow' ? 'oath' : bossIcons[id];
+  return icon ? `./icons/run/${icon}.png` : `./enemies/${id}.png`;
+}
+
 const publicAsset = (path: string) => `./${path}`;
 type FortuneCard = { id: string; name: string; label: string; image: string; upright: string; reversed: string; reversedDraw: boolean };
 const loadSaved = (): GameState | null => {
@@ -31,13 +41,14 @@ const loadSaved = (): GameState | null => {
     const raw = localStorage.getItem(SAVE_KEY);
     if (!raw) return null;
     const saved = JSON.parse(raw) as GameState & { version?: number };
-    if (saved.version !== 2) {
-      if ((saved.version ?? 1) < 2 && saved.chapter >= 2) saved.chapter += 1;
+    if ((saved.version ?? 1) < 2) {
+      if (saved.chapter >= 2) saved.chapter += 1;
       saved.version = 2;
     }
     saved.rareBackground ??= null;
     saved.rareSkins ??= {};
-    return saved;
+    if (saved.screen === 'archive') saved.screen = saved.collection.length ? 'battle' : 'title';
+    return restoreRun(saved);
   } catch {
     return null;
   }
@@ -64,7 +75,7 @@ function App() {
   useEffect(() => {
     // A reading at the oracle is not part of a run, so it must never overwrite
     // the saved thread the title screen offers to continue.
-    if (game.screen === 'fortune') return;
+    if (game.screen === 'fortune' || game.screen === 'archive') return;
     if (game.screen === 'title' && game.collection.length === 0) return;
     localStorage.setItem(SAVE_KEY, JSON.stringify(game));
     setHasSave(true);
@@ -72,8 +83,9 @@ function App() {
 
   const chapter = chapters[Math.min(game.chapter, chapters.length - 1)];
   const archiveCardCount = cards.length + minorArcana.length + classicArcana.length + ancientEchoes.length;
-  const standardBackdrop = `backgrounds/${['thebes-gate-board.png', 'corinth-board.png', 'knossos-labyrinth.png', 'delphi-inner-board.png'][Math.min(game.chapter, 3)]}`;
-  const backdropPath = game.screen === 'title' || game.screen === 'fortune'
+  const standardBackdrop = `backgrounds/${['thebes-gate-board.png', 'corinth-board.png', 'knossos-labyrinth.png', 'olympus.png', 'troy.png', 'delphi-inner-board.png'][game.chapter]}`;
+  const backdropPath = game.screen === 'title' ? 'backgrounds/eclipse-title.png'
+    : game.screen === 'fortune'
     ? 'backgrounds/oracle-title-poster-mucha.png'
     : game.rareBackground && ['scene', 'battle'].includes(game.screen) ? `backgrounds/${game.rareBackground}` : standardBackdrop;
   const enemyOracle = game.enemyOracle ? cardById(game.enemyOracle) : null;
@@ -90,7 +102,7 @@ function App() {
   const canMoveTo = (cell: number) => {
     const mover = game.allies.find((ally) => ally.id === game.selectedAlly);
     if (!mover || game.actions < 1) return false;
-    const occupied = [...game.allies.map((ally) => ally.cell), ...game.enemies.filter((enemy) => enemy.hp > 0).map((enemy) => enemy.cell)];
+    const occupied = game.enemies.filter((enemy) => enemy.hp > 0).map((enemy) => enemy.cell);
     return !occupied.includes(cell) && cellDistance(mover.cell, cell) === 1;
   };
   const enemyTargetId = (enemy: GameState['enemies'][number]) => enemy.targetAlly
@@ -104,14 +116,16 @@ function App() {
     const target = game.allies.find((ally) => ally.id === enemyTargetId(enemy));
     if (!target || enemy.stunned) return false;
     const distance = Math.abs(Math.floor(enemy.cell / 5) - Math.floor(target.cell / 5)) + Math.abs((enemy.cell % 5) - (target.cell % 5));
-    return distance <= 1;
+    return distance <= (enemy.range ?? 1);
   };
   const enemyIntent = (enemy: GameState['enemies'][number]) => enemy.stunned
     ? 'DELAYED'
     : enemyWillStrike(enemy) ? `STRIKE −${enemy.damage + (oracle.kind === 'wrath' ? 1 : 0) + (oracle.kind === 'doom' && game.turn >= 3 ? 2 : 0)} WILL` : oracle.kind === 'foresight' ? 'ADVANCE ×2' : 'ADVANCE';
 
   const update = (fn: (state: GameState) => GameState) => setGame((state) => fn(state));
-  const begin = () => { setPaused(false); setGame(createNewGame()); };
+  const act = ['I', 'II', 'III', 'IV', 'V', 'VI'][game.chapter];
+  const [choosing, setChoosing] = useState(false);
+  const begin = () => { setPaused(false); setChoosing(true); };
   const openFortune = () => { setFortuneQuestion(''); setFortuneDraw(null); setGame((state) => ({ ...state, screen: 'fortune' })); };
   const toggleEchoDeck = () => { const next = !echoDeck; saveEchoDeck(next); setEchoDeck(next); };
   const drawFortune = (event: FormEvent<HTMLFormElement>) => {
@@ -152,7 +166,7 @@ function App() {
       {game.screen === 'title' && (
         <section className="title-screen">
           <div className="title-copy">
-            <div className="title-mark" aria-hidden="true">✦</div>
+            <div className="title-mark">ECLIPSE <span>✦ 3.0.0</span></div>
             <h1>ORACLE</h1>
             <p className="title-subtitle">The Thread of Thebes</p>
             <div className="title-actions">
@@ -185,6 +199,24 @@ function App() {
           </>}
         </section>
       )}
+
+      {choosing && <div className="modal-backdrop">
+        <section className="run-pick" role="dialog" aria-label="Choose difficulty">
+          <div className="screen-kicker">SIX ACTS · ONE THREAD</div>
+          <h1>Choose your trial</h1>
+          <div className="run-options">
+            {(Object.keys(difficulties) as Difficulty[]).map(key => {
+              const level = difficulties[key];
+              return <button key={key} onClick={() => { setChoosing(false); setGame(createNewGame(key)); }}>
+                <img className="run-icon" src={`./icons/run/${key}.png`} alt="" /><b>{key}</b>
+                <span>{level.will} Will · +{level.recovery} between acts</span>
+                <p>{level.description}</p>
+              </button>;
+            })}
+          </div>
+          <button className="quiet-action" onClick={() => setChoosing(false)}>← Back</button>
+        </section>
+      </div>}
 
       {game.screen === 'reading' && (
         <section className="reading-screen">
@@ -226,6 +258,9 @@ function App() {
             <p className="interlude-subtitle">{chapter.subtitle}</p>
             <p className="interlude-story">{chapter.opening}</p>
             <div className="interlude-objective">{chapter.objective}</div>
+            <div className="encounter-note">{game.enemies.map(e =>
+              <span key={e.id}><img src={enemyImage(e.id,game.chapter)} alt="" />{e.name}{e.range === 2 ? ' · R2' : ''}</span>
+            )}</div>
           </div>
         </section>
       )}
@@ -249,7 +284,7 @@ function App() {
                     return (
                       <button key={cell} role="gridcell" className={`board-cell ${terrain} ${ally ? 'has-ally' : ''} ${enemy ? 'has-enemy' : ''} ${ally && game.selectedAlly === ally.id ? 'selected-unit' : ''} ${enemy && game.selectedTarget === enemy.id ? 'targeted' : ''} ${game.moveMode && canMoveTo(cell) ? 'move-possible' : ''}`} onClick={() => update((state) => selectBoardCell(state, cell))}>
                         {ally && <span className={`unit-token ally-token ${game.enemies.some((foe) => foe.hp > 0 && !foe.stunned && enemyTargetId(foe) === ally.id && enemyWillStrike(foe)) ? 'ally-threatened' : ''}`} title={cardById(ally.id).name}><img src={characterImage(ally.id, game.rareSkins)} alt={cardById(ally.id).name} /><b>{cardById(ally.id).name}</b>{game.enemies.some((foe) => foe.hp > 0 && !foe.stunned && enemyTargetId(foe) === ally.id) && <small>MARKED</small>}</span>}
-                        {enemy && <span className={`unit-token enemy-token ${enemyWillStrike(enemy) ? 'enemy-striking' : ''}`} title={`${enemy.name}: ${enemyIntent(enemy)}. ${enemy.hp} HP${enemy.ward > 0 ? `, ${enemy.ward} Ward` : ''}. Move the marked ally to dodge.`}><img src={publicAsset(`enemies/${enemy.id}.png`)} alt={enemy.name} /><b>{enemy.name}</b><small className="enemy-intent">{enemyIntent(enemy)}</small><em className="enemy-vitals">{enemy.hp} HP{enemy.ward > 0 ? ` · ${enemy.ward} WARD` : ''}</em></span>}
+                        {enemy && <span className={`unit-token enemy-token ${enemyWillStrike(enemy) ? 'enemy-striking' : ''}`} title={`${enemy.name}: ${enemyIntent(enemy)}. ${enemy.hp} HP${enemy.ward > 0 ? `, ${enemy.ward} Ward` : ''}. Move the marked ally out of reach to dodge.`}><img src={enemyImage(enemy.id, game.chapter)} alt={enemy.name} /><b>{enemy.name}</b><small className="enemy-intent">{enemyIntent(enemy)}</small><em className="enemy-vitals">{enemy.hp} HP{enemy.ward > 0 ? ` · ${enemy.ward} WARD` : ''}</em></span>}
                         {!ally && !enemy && <span className="cell-mark">{terrain ? '✦' : ''}</span>}
                       </button>
                     );
@@ -257,7 +292,7 @@ function App() {
                 </div>
               </div>
               <div className="board-hint">
-                {game.actions === 0 ? 'End your turn · foes advance or strike now' : game.moveMode ? 'Choose a glowing adjacent space · costs 1 action' : selectedCardOutOfRange ? `Move ${selectedCard?.name} within ${selectedCard ? cardRange(selectedCard) : 0} spaces of a foe` : selectedTarget ? `${selectedTarget.name} · ${selectedTarget.hp} HP · play a card` : 'Choose a foe, then play a card · move its ally into range'}
+                {game.actions === 0 ? 'End your turn · foes advance or strike now' : game.moveMode ? 'Step or swap with an adjacent ally · 1 action' : selectedCardOutOfRange ? `Move ${selectedCard?.name} within ${selectedCard ? cardRange(selectedCard) : 0} spaces of a foe` : selectedTarget ? `${selectedTarget.name} · ${selectedTarget.hp} HP · play a card` : game.enemies.some(e => e.id === 'chorus' && e.hp > 0) ? 'Stun or defeat the Chorus to stop it shielding Atropos (+3 Ward)' : 'Choose a foe, then play a card · move its ally into range'}
               </div>
               {game.log[0] && <div className={`battle-event ${willWasHit ? 'event-damage' : ''}`} aria-live="polite">{game.log.slice(0, 3).join('  ·  ')}</div>}
             </div>
@@ -267,7 +302,7 @@ function App() {
           <footer className="card-dock">
             <div className="bottom-hud">
               <div className="resource-strip" aria-label="Fate resources">
-                <div className="bottom-chapter"><small>ACT {['I', 'II', 'III', 'IV'][game.chapter]}</small><b>{chapter.place}</b></div>
+                <div className="bottom-chapter"><small>ACT {act}</small><b>{chapter.place}</b></div>
                 <div className={`resource-chip will-chip ${willWasHit ? 'will-lost' : ''}`} title="Will"><img src={publicAsset('icons/will.png')} alt="Will" /><b>{game.will}<small>/{game.maxWill}</small></b></div>
                 <div className="resource-chip" title="Thread"><img src={publicAsset('icons/thread.png')} alt="Thread" /><b>{game.thread}</b></div>
                 <div className="resource-chip" title="Favor"><img src={publicAsset('icons/favor.png')} alt="Favor" /><b>{game.favor}</b></div>
@@ -276,7 +311,12 @@ function App() {
               </div>
             <div className="hand-row">
               <div className="hand-zone">
-                <div className="hand-zone-title">YOUR HAND <span>{game.hand.length} CARDS</span></div>
+                <div className="hand-zone-title">
+                  <button className="gift-info" onClick={() => setShowRules(true)}>{game.difficulty} · {game.gifts.length} ✦{game.difficulty === 'Nemesis' && game.rescued && ' · Rescue spent'}</button>
+                  <button className="gift-info cycle" title="Trade a selected card for a new draw once per round"
+                    disabled={game.cycled || !selectedCard || !(game.drawPile.length || game.discard.length)}
+                    onClick={() => update(cycleCard)}>↻ Cycle</button>
+                </div>
                 <div className="hand-cards">
                   {game.hand.map((id) => {
                     const card = cardById(id);
@@ -294,13 +334,13 @@ function App() {
                   {selectedCard && <p>{selectedCardOutOfRange ? `Move ${selectedCard.name} within ${cardRange(selectedCard)} spaces of a foe.` : `${selectedCard.description}${cardNeedsTarget(selectedCard) ? ` · Range ${cardRange(selectedCard)}` : ` · Target a foe to add 2 damage (range ${cardRange(selectedCard)})`}`}</p>}
                 </div>
                 <button className="play-card-button" disabled={!selectedCard || game.actions < 1 || selectedCardOutOfRange} onClick={() => update(playSelectedCard)}><span>Play Card</span><b>↗</b></button>
-                <button className="end-turn-button" disabled={game.actions >= 2} onClick={() => update(endPlayerTurn)}><span>End Turn</span><small>↵</small></button>
+                <button className="end-turn-button" onClick={() => update(endPlayerTurn)}><span>End Turn</span><small>↵</small></button>
               </div>
               <aside className="enemy-ledger" aria-label="Enemy status">
                 <div className="enemy-ledger-list">
                   {game.enemies.filter((enemy) => enemy.hp > 0).map((enemy) => <div className="enemy-ledger-card" key={enemy.id}>
-                    <img className="enemy-ledger-portrait" src={publicAsset(`enemies/${enemy.id}.png`)} alt="" />
-                    <div className="enemy-ledger-copy"><b>{enemy.name}</b><span>{enemy.hp}/{enemy.maxHp} HP{enemy.ward > 0 ? ` · ${enemy.ward} WARD` : ''}</span><div className="foe-health-bar"><i style={{ width: `${Math.max(0, (enemy.hp / enemy.maxHp) * 100)}%` }} /></div><small>{enemy.stunned ? 'STUNNED' : enemy.exposed ? `EXPOSED · ${enemyIntent(enemy)}` : enemyIntent(enemy)}</small></div>
+                    <img className="enemy-ledger-portrait" src={enemyImage(enemy.id, game.chapter)} alt="" />
+                    <div className="enemy-ledger-copy"><b>{enemy.name}</b><span>{enemy.hp}/{enemy.maxHp} HP{enemy.range === 2 ? " · R2" : ""}{enemy.ward > 0 ? ` · ${enemy.ward} WARD` : ''}</span><div className="foe-health-bar"><i style={{ width: `${Math.max(0, (enemy.hp / enemy.maxHp) * 100)}%` }} /></div><small>{enemy.stunned ? 'STUNNED' : enemy.exposed ? `EXPOSED · ${enemyIntent(enemy)}` : enemyIntent(enemy)}</small></div>
                   </div>)}
                   {game.enemies.every((enemy) => enemy.hp <= 0) && <div className="enemy-field-clear">THE FIELD IS QUIET</div>}
                 </div>
@@ -313,9 +353,9 @@ function App() {
 
       {game.screen === 'choice' && (
         <section className="story-choice-screen">
-          <div className="choice-art"><img src={cardImage(['oedipus', 'medea', 'hades', 'persephone'][Math.min(game.chapter, chapters.length - 1)])} alt="" /></div>
+          <div className="choice-art"><img src={cardImage(['oedipus', 'medea', 'ariadne', 'athena', 'cassandra', 'persephone'][Math.min(game.chapter, chapters.length - 1)])} alt="" /></div>
           <div className="choice-copy">
-            <div className="screen-kicker">THE FIELD IS QUIET <i>✦</i> ACT {['I', 'II', 'III', 'IV'][game.chapter]} COMPLETE</div>
+            <div className="screen-kicker">THE FIELD IS QUIET <i>✦</i> ACT {act} COMPLETE</div>
             <h1>{chapter.choiceTitle}</h1>
             <p>{chapter.opening}</p>
             <div className="choice-options">{storyChoices.map((choice) => <button key={choice.kind} className="choice-option" onClick={() => update((state) => resolveStoryChoice(state, choice.kind as 'mercy' | 'defiance' | 'reckoning' | 'rewrite' | 'accept'))}><span className="choice-sigil">✦</span><span><b>{choice.title}</b><small>{choice.text}</small></span><i>→</i></button>)}</div>
@@ -323,7 +363,20 @@ function App() {
         </section>
       )}
 
-      {game.screen === 'recruit' && (
+      {game.screen === 'recruit' && game.offers.length > 0 && (
+        <section className="run-pick">
+          <div className="screen-kicker">ACT {act} · {game.difficulty} · {game.will}/{game.maxWill} WILL</div>
+          <h1>Choose a blessing</h1>
+          <p>Keep one gift for the rest of this reading. Then recruit a companion.</p>
+          <div className="run-options">
+            {game.offers.map(id => <button key={id} onClick={() => update(state => takeGift(state,id))}>
+              <img className="run-icon" src={`./icons/run/${id}.png`} alt="" /><b>{gifts[id][0]}</b><p>{gifts[id][1]}</p>
+            </button>)}
+          </div>
+          <p>{game.gifts.map(id => gifts[id][0]).join('  ·  ')}</p>
+        </section>
+      )}
+      {game.screen === 'recruit' && !game.offers.length && (
         <section className="recruit-screen">
           <div className="screen-kicker">BETWEEN THE ACTS <i>✦</i> A NEW NAME SURFACES</div>
           <h1>Who joins your reading?</h1>
@@ -376,7 +429,10 @@ function App() {
         <div className="modal-backdrop pause-backdrop"><div className="pause-modal"><p>The moment holds. Your progress is saved between turns.</p><button className="primary-action" onClick={() => setPaused(false)}><span>Return to the Board</span><b>→</b></button><button className="quiet-action" onClick={() => setShowRules(true)}>Read the rules <span>?</span></button><button className="quiet-action" onClick={() => openArchive('pause')}>Open the card archive <span>⌘</span></button><button className="quiet-action return-title" onClick={() => { setGame(returnToTitle()); setPaused(false); }}>Return to title <span>↗</span></button></div></div>
       )}
 
-      {showRules && <div className="modal-backdrop" onClick={() => setShowRules(false)}><div className="rules-modal" onClick={(event) => event.stopPropagation()}><button className="close-modal" onClick={() => setShowRules(false)}>×</button><div className="rules-prose"><p>Each round gives you two actions. Every card belongs to its named ally. Strike reaches 2 spaces; Bind and Rewrite reach 3; Oedipus reaches 4; Electra strikes at 2. Ward, Mend and other Insight cards can also strike for 2 damage at range 4 when you select a foe, while still using their support power. Play them without a target to focus on support.</p><p>Move an ally to a glowing adjacent space for one action. Move a card’s ally closer when its foe is out of range. Move a marked ally away when a foe is about to strike; the foe must spend its turn advancing instead.</p><p>At the end of your turn, each foe advances toward its marked ally or strikes when adjacent. A strike drains your Will by the damage shown beside the foe’s portrait. Your allies have no separate health bars; you are protecting your Will.</p><p>The foe draws one Oracle card for the whole reading. Its portrait and power stay visible above the board. Foes have more health now, and their Oracle may grant extra damage, Ward, healing, faster movement or added Burden.</p><p>Wards absorb damage. At zero Will, Thread saves you first, then Favor; each rescue adds Burden. If both are gone, the reading ends. Clear the board to choose how the story continues.</p></div><button className="primary-action" onClick={() => setShowRules(false)}><span>Understood</span><b>→</b></button></div></div>}
+      {showRules && <div className="modal-backdrop" onClick={() => setShowRules(false)}><div className="rules-modal" onClick={(event) => event.stopPropagation()}><button className="close-modal" onClick={() => setShowRules(false)}>×</button><div className="rules-prose"><h3>{game.difficulty} · Act {act}</h3>
+          {game.gifts.map(id => <p key={id}><img className="gift-mini" src={`./icons/run/${id}.png`} alt="" /><strong>{gifts[id][0]}</strong> · {gifts[id][1]}</p>)}
+          <p>Once per round, select a card and use Cycle to exchange it for a fresh draw for free if a spare card exists. On Nemesis, only one rescue is allowed per act.</p>
+          <p>Each round grants two actions, plus one on Story and one from Act IV onward. Every card belongs to its named ally. Strike reaches 2 spaces; Bind and Rewrite reach 3; Oedipus reaches 4; Electra strikes at 2. Ward, Mend and other Insight cards can also strike for 2 damage at range 4 when you select a foe, while still using their support power. Play them without a target to focus on support.</p><p>Move one space or swap with a neighboring ally for one action. Select the same ally again to cancel. Move a card’s ally closer when its foe is out of range. Move a marked ally out of range when a foe is about to strike; the foe must spend its turn advancing instead.</p><p>At the end of your turn, each foe advances toward its marked ally or strikes within range. Bow Guards, Sun Seers and Ash Oracles reach two spaces. Other foes must be adjacent. A strike drains your Will by the damage shown beside the foe’s portrait. Your allies have no separate health bars; you are protecting your Will.</p><p>The foe draws one Oracle card for the whole reading. Its portrait and power stay visible above the board. Foes have more health now, and their Oracle may grant extra damage, Ward, healing, faster movement or added Burden.</p><p>Wards absorb damage. At zero Will, Thread saves you first, then Favor; each rescue adds Burden. If both are gone, the reading ends. Clear the board to choose how the story continues.</p></div><button className="primary-action" onClick={() => setShowRules(false)}><span>Understood</span><b>→</b></button></div></div>}
     </div>
   );
 }
