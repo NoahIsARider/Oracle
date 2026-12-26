@@ -124,5 +124,19 @@
     "author": "Harper Lee",
     "line": "I watched twelve men file out. I wonder which of them will meet that boy's eyes tomorrow.",
     "image": "./skins/evergreen/athena.png"
+  },
+  {
+    "id": "penelope",
+    "film": "If on a winter's night a traveler",
+    "author": "Italo Calvino",
+    "line": "Nine times I picked up the thread and found myself at the beginning of another book. The tenth time, you were holding the other end.",
+    "image": "./skins/evergreen/penelope.png"
+  },
+  {
+    "id": "sisyphus",
+    "film": "Stoner",
+    "author": "John Williams",
+    "line": "Every September I turn back to the first page. This morning a boy in the last row looked up. I remember the day I did.",
+    "image": "./skins/evergreen/sisyphus.png"
   }
 ]

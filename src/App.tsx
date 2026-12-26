@@ -166,7 +166,7 @@ function App() {
       {game.screen === 'title' && (
         <section className="title-screen">
           <div className="title-copy">
-            <div className="title-mark">ECLIPSE <span>✦ 3.1.0</span></div>
+            <div className="title-mark">ECLIPSE <span>✦ 3.1.1</span></div>
             <h1>ORACLE</h1>
             <p className="title-subtitle">The Thread of Thebes</p>
             <div className="title-actions">

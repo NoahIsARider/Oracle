@@ -10,5 +10,11 @@
     "film": "Wanda (1970)",
     "line": "He stood on the roof of the car, waving at every plane. I wanted to say goodbye too. I loosened my grip and let the red thread say it for me.",
     "image": "./skins/kallisti/ariadne.png"
+  },
+  {
+    "id": "poseidon",
+    "film": "Chinatown",
+    "line": "The tide had been out for hours. At midnight, someone turned the river on.",
+    "image": "./skins/kallisti/poseidon.png"
   }
 ]

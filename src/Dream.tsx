@@ -100,9 +100,9 @@ export function Dream({ worn, change }: { worn: Wardrobe; change: (next: Wardrob
       )}
       {collection === 'Kallisti' && (
         <div className="afterimage-credit">
-          <small>ORACLE × ICONS</small>
+          <small>GOLDEN APPLE AWARDS</small>
           <h2>Kallisti</h2>
-          <p>Two Golden Apple editions honoring the winning Afterimage portraits and their stories.</p>
+          <p>Three award-winning portraits from Afterimage and Dreamcatcher.</p>
         </div>
       )}
       {rows.map(row => (
