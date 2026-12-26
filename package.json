@@ -1,6 +1,6 @@
 {
   "name": "oracle-fate-card-game",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "private": true,
   "description": "Oracle · Eclipse — a mythic turn-based tarot board game",
   "main": "electron/main.cjs",

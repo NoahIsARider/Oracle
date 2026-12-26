@@ -1,12 +1,12 @@
 # Oracle · Eclipse
 
-**Version 3.0.0**
+**Version 3.0.1**
 
 **A turn-based tarot board game about fate, will, and the cost of choosing.**
 
 Draw a Fate card, pick two companions, and lead them through six acts of Greek tragedy. Every act ends with a question the gods will not answer for you.
 
-<img src="docs/screens/title.png" alt="Oracle 3.0.0 · Eclipse title screen" width="100%">
+<img src="docs/screens/title.png" alt="Oracle 3.0.1 · Eclipse title screen" width="100%">
 
 ## Download
 
@@ -228,7 +228,7 @@ public/
   echoes/       the twenty four Ancient Echoes, the DLC deck
   skins/        rare character skins
   enemies/      act enemies, including the Knossos set
-  backgrounds/  four painted boards, the title poster and the rare rooms
+  backgrounds/  six painted boards, the title poster and the rare rooms
   icons/        Will, Thread, Favor, Burden
 electron/       main and preload for the portable build
 scripts/        art pipeline that crops generated sheets into single cards
