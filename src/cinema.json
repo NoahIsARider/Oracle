@@ -1066,5 +1066,11 @@
     "film": "Minotaur (2026)",
     "line": "They wanted fourteen men. I folded the list until the only space left was the line for my signature.",
     "image": "./skins/cinema/asterius-3.png"
+  },
+  {
+    "id": "poseidon",
+    "film": "Chinatown",
+    "line": "The tide had been out for hours. At midnight, someone turned the river on.",
+    "image": "./skins/cinema/poseidon-5.png"
   }
 ]

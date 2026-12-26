@@ -38,7 +38,7 @@ Three portraits from Afterimage and Dreamcatcher won the Kallisti Award for the 
 
 <img src="docs/screens/kallisti.jpg" alt="Kallisti winners — Apollo in The Black Ball, Ariadne in Wanda and Poseidon in Chinatown" width="816">
 
-Open **Card Skins** and select **Kallisti** to equip Apollo in *The Black Ball*, Ariadne in *Wanda* (1970) or Poseidon in *Chinatown*. **Equip Set** changes only these three characters. The originals remain in **Afterimage** for Apollo and Ariadne and **Dreamcatcher** for Poseidon.
+Open **Card Skins** and select **Kallisti** to equip Apollo in *The Black Ball*, Ariadne in *Wanda* (1970) or Poseidon in *Chinatown*. **Equip Set** changes only these three characters. The midnight spillway scene from *Chinatown* is available in **Afterimage**. The originals remain in **Afterimage** for Apollo and Ariadne and **Dreamcatcher** for Poseidon.
 
 [Explore the alternate artwork](docs/art-studies/) for *Chinatown*, *Marie Antoinette* and *Stoner*.
 
@@ -46,9 +46,9 @@ Open **Card Skins** and select **Kallisti** to equip Apollo in *The Black Ball*,
 
 When the screen goes dark, what stays with you?
 
-The [ICONS](https://github.com/NoahIsARider/ICONS) collaboration brings 178 films to all 49 characters. Open **Card Skins** from the title screen or Card Archive and select **Afterimage**. Select a portrait to compare it with the original and read the character’s vignette. **Equip Set** keeps your current Afterimage choices and fills the remaining slots. Search by character name to see alternate costumes for all 49 characters.
+The [ICONS](https://github.com/NoahIsARider/ICONS) collaboration brings 179 films to all 49 characters. Open **Card Skins** from the title screen or Card Archive and select **Afterimage**. Select a portrait to compare it with the original and read the character’s vignette. **Equip Set** keeps your current Afterimage choices and fills the remaining slots. Search by character name to see alternate costumes for all 49 characters.
 
-<img src="docs/screens/cinema.jpg" alt="Afterimage, all 178 film portraits" width="100%">
+<img src="docs/screens/cinema.jpg" alt="Afterimage, all 179 film portraits" width="100%">
 
 The latest portraits feature Hera in *Marie Antoinette* (2006), Patroclus in *Beautiful Evening, Beautiful Day* and Asterius in *Minotaur* (2026). Each Afterimage portrait carries the character’s name in gold beneath a different film scene.
 

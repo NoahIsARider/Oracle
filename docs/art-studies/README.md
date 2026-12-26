@@ -8,9 +8,9 @@ These alternate illustrations are preserved here for comparison and are excluded
 | --- | --- | --- | --- | --- |
 | ![Street](street.png) | ![Close-up](close-up.png) | ![Stride](stride.png) | ![Three-quarter](three-quarter.png) | ![Looking back](over-the-shoulder.png) |
 
-| Belted coat | Straight coat |
-| --- | --- |
-| ![Belted coat](belted-coat.png) | ![Straight coat](straight-coat.png) |
+| Belted coat | Straight coat | In the wind |
+| --- | --- | --- |
+| ![Belted coat](belted-coat.png) | ![Straight coat](straight-coat.png) | ![In the wind](wind.png) |
 
 ## Afterimage · Marie Antoinette
 
