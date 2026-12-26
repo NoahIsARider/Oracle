@@ -50,7 +50,7 @@ The [ICONS](https://github.com/NoahIsARider/ICONS) collaboration brings 180 film
 
 <img src="docs/screens/cinema.jpg" alt="Afterimage, all 180 film portraits" width="100%">
 
-The latest portraits feature Hera in *Marie Antoinette* (2006), Patroclus in *Beautiful Evening, Beautiful Day* Asterius in *Minotaur* (2026) and Zeus in *Dr. Strangelove*. Each Afterimage portrait carries the character’s name in gold beneath a different film scene.
+The latest portraits feature Hera in *Marie Antoinette* (2006), Patroclus in *Beautiful Evening, Beautiful Day*, Asterius in *Minotaur* (2026) and Zeus in *Dr. Strangelove*. Each Afterimage portrait carries the character’s name in gold beneath a different film scene.
 
 ## What 2.5 adds
 
