@@ -1072,5 +1072,11 @@
     "film": "Chinatown",
     "line": "The tide had been out for hours. At midnight, someone turned the river on.",
     "image": "./skins/cinema/poseidon-5.png"
+  },
+  {
+    "id": "zeus",
+    "film": "Dr. Strangelove",
+    "line": "My thunder was mine to throw. Theirs keeps itself, and the only thing I can do is wait until it wakes.",
+    "image": "./skins/cinema/zeus-4.png"
   }
 ]
