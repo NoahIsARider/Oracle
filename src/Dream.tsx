@@ -3,6 +3,7 @@ import { cardById } from './data';
 
 import { cardImage as original } from './game';
 import eclipse from './eclipse.json';
+import evergreen from './evergreen.json';
 import dream from './dream.json';
 import cinema from './cinema.json';
 
@@ -18,8 +19,10 @@ const collections = {
   Afterimage: byCharacter(cinema),
   Kallisti: byCharacter(kallisti),
   Eclipse: byCharacter(eclipse),
+  Evergreen: byCharacter(evergreen),
 };
-const films = Object.values(collections).flat();
+type Skin = (typeof collections)[keyof typeof collections][number];
+const skins: Skin[] = Object.values(collections).flat();
 
 const collectionNames = Object.keys(collections) as (keyof typeof collections)[];
 
@@ -28,18 +31,28 @@ const key = 'oracle.dream.v1';
 export function loadDream(): Wardrobe {
   try {
     const saved = JSON.parse(localStorage.getItem(key) || '{}');
-    return Object.fromEntries(films.filter(f => saved[f.id] === f.image).map(f => [f.id, f.image]));
+    return Object.fromEntries(skins.filter(f => saved[f.id] === f.image).map(f => [f.id, f.image]));
   } catch { return {}; }
 }
 
 export function Dream({ worn, change }: { worn: Wardrobe; change: (next: Wardrobe) => void }) {
   const [collection, select] = useState<keyof typeof collections>('Afterimage');
-  const [aspect, setAspect] = useState('');
-  const current = collection === 'Eclipse' && aspect
-    ? collections.Eclipse.filter(skin => skin.aspect === aspect)
-    : collections[collection];
+  const current: Skin[] = collections[collection];
+  // Eclipse reads as two rows: ivory and gold above, the burning city below.
+  const rows = collection === 'Eclipse'
+    ? [
+        { label: 'Reason', skins: current.filter(skin => 'aspect' in skin && skin.aspect === 'Reason') },
+        { label: 'Vengeance', skins: current.filter(skin => 'aspect' in skin && skin.aspect === 'Vengeance') },
+      ]
+    : [{ label: '', skins: current }];
   const [query, search] = useState('');
-  const [preview, show] = useState<typeof films[number] | null>(null);
+  const matches = (skin: Skin) => {
+    const fields = [skin.film, cardById(skin.id).name];
+    if ('author' in skin) fields.push(skin.author);
+    const normalize = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').replaceAll('’', "'").toLowerCase();
+    return normalize(fields.join(' ')).includes(normalize(query.trim()));
+  };
+  const [preview, show] = useState<Skin | null>(null);
   function equip(next: Wardrobe) {
     change(next);
     localStorage.setItem(key, JSON.stringify(next));
@@ -51,7 +64,7 @@ export function Dream({ worn, change }: { worn: Wardrobe; change: (next: Wardrob
     }
     equip({ ...worn, ...next });
   }
-  function toggle({id, image}: typeof films[number]) {
+  function toggle({id, image}: Skin) {
     const next = {...worn};
     if (next[id] === image) delete next[id];
     else next[id] = image;
@@ -63,18 +76,20 @@ export function Dream({ worn, change }: { worn: Wardrobe; change: (next: Wardrob
       <header>
         {collectionNames.map(key =>
           <button key={key} aria-pressed={collection === key}
-            onClick={() => { select(key); search(''); setAspect(''); }}>{key}</button>)}
+            onClick={() => { select(key); search(''); }}>{key}</button>)}
         <strong>{current.length} skins · {current.filter(f => worn[f.id] === f.image).length}/{new Set(current.map(f => f.id)).size} equipped</strong>
-        <input value={query} placeholder={collection === 'Eclipse' ? 'Title or character' : 'Film or character'} onChange={e => search(e.target.value)} />
+        <input value={query} placeholder={collection === 'Evergreen' ? 'Book, author or character' : collection === 'Eclipse' ? 'Title or character' : 'Film or character'} onChange={e => search(e.target.value)} />
         <button onClick={equipSet}>Equip Set</button>
         <button onClick={() => equip({})}>Reset All Skins</button>
         <form method="dialog"><button>Back</button></form>
       </header>
+      {collection === 'Evergreen' && <div className="afterimage-credit evergreen-credit">
+        <small>ORACLE × WILDFIRE</small><h2>Evergreen</h2>
+        <p>Each guest left a book behind. Someone has signed the register in your name.</p>
+      </div>}
       {collection === 'Eclipse' && <div className="afterimage-credit eclipse-credit">
         <small>ONE SUN · TWO VERDICTS</small><h2>Eclipse</h2>
         <p>Above the clouds they weighed the cost of peace. In the streets below they paid it.</p>
-        {['', 'Reason', 'Vengeance'].map(side => <button key={side} aria-pressed={side === aspect}
-          onClick={() => { setAspect(side); search(''); }}>{side || 'All'}</button>)}
       </div>}
       {collection === 'Afterimage' && (
         <div className="afterimage-credit">
@@ -90,20 +105,27 @@ export function Dream({ worn, change }: { worn: Wardrobe; change: (next: Wardrob
           <p>Two Golden Apple editions honoring the winning Afterimage portraits and their stories.</p>
         </div>
       )}
-      <div className={collection === 'Kallisti' ? 'dream-grid kallisti-grid' : 'dream-grid'}>
-        {current.filter(f => (f.film + cardById(f.id).name).toLowerCase().includes(query.trim().toLowerCase())).map(f =>
-          <article key={f.image}>
-            <button onClick={() => show(f)}><img loading="lazy" src={f.image} alt={cardById(f.id).name} />
-              <small>{cardById(f.id).name}</small>{f.film}</button>
-            <button aria-pressed={worn[f.id] === f.image} onClick={() => toggle(f)}>{worn[f.id] === f.image ? '✓ Equipped' : 'Equip'}</button>
-          </article>)}
-      </div>
+      {rows.map(row => (
+        <section key={row.label || collection} className="dream-row">
+          {row.label && <h3 className="dream-row-title">{row.label}</h3>}
+          <div className={collection === 'Kallisti' ? 'dream-grid kallisti-grid' : collection === 'Eclipse' ? 'dream-grid eclipse-grid' : 'dream-grid'}>
+            {row.skins.filter(matches).map(f =>
+              <article key={f.image}>
+                <button onClick={() => show(f)}><img loading="lazy" src={f.image} alt={cardById(f.id).name} />
+                  <small>{cardById(f.id).name}</small>{f.film}
+                  {'author' in f && <em className="book-author">{f.author}</em>}</button>
+                <button aria-pressed={worn[f.id] === f.image} onClick={() => toggle(f)}>{worn[f.id] === f.image ? '✓ Equipped' : 'Equip'}</button>
+              </article>)}
+          </div>
+        </section>
+      ))}
       {preview && <div className="dream-preview" onClick={() => show(null)}>
         <div className="dream-pair">
           <img src={original(preview.id)} alt={cardById(preview.id).name + ' · Original'} />
           <img src={preview.image} alt={preview.film} />
         </div>
         <strong>{cardById(preview.id).name} · {preview.film}</strong>
+        {'author' in preview && <em className="book-author">{preview.author}</em>}
         <p>{preview.line}</p>
         <button onClick={e => { e.stopPropagation(); toggle(preview); }}>{worn[preview.id] === preview.image ? 'Remove' : 'Equip'}</button>
         <button>Back to Collection</button>

@@ -608,9 +608,9 @@ html, body, #root { min-width: 800px; min-height: 600px; }
 .dream-grid img { width:100%; display:block; aspect-ratio:4/9; object-fit:contain; cursor:zoom-in; }
 .dream-preview { position:fixed; inset:0; background:#080710f7; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.5rem; }
 .dream-preview img { height: min(78vh, 887px); }
-.game-root img:is([src*="/skins/dream/"],[src*="/skins/cinema/"],[src*="/skins/eclipse/"]) { object-fit:contain; aspect-ratio:4/9; }
-.game-root .game-hud img:is([src*="/skins/dream/"],[src*="/skins/cinema/"],[src*="/skins/eclipse/"]) { object-fit:cover; object-position:50% 20%; }
-.game-root .ally-token img:is([src*="/skins/dream/"],[src*="/skins/cinema/"],[src*="/skins/eclipse/"]) { object-fit: cover; object-position: 50% 19%; }
+.game-root img:is([src*="/skins/dream/"],[src*="/skins/cinema/"],[src*="/skins/eclipse/"],[src*="/skins/evergreen/"]) { object-fit:contain; aspect-ratio:4/9; }
+.game-root .game-hud img:is([src*="/skins/dream/"],[src*="/skins/cinema/"],[src*="/skins/eclipse/"],[src*="/skins/evergreen/"]) { object-fit:cover; object-position:50% 20%; }
+.game-root .ally-token img:is([src*="/skins/dream/"],[src*="/skins/cinema/"],[src*="/skins/eclipse/"],[src*="/skins/evergreen/"]) { object-fit: cover; object-position: 50% 19%; }
 .dream-pair { display:flex; gap:1rem; justify-content:center; }
 .dream-pair img { aspect-ratio:4/9; height:min(61vh, 887px, 105vw); max-width:45vw; object-fit:contain; }
 .dream-preview p { margin:0; padding:0 1em; max-width:38em; text-align:center; color:#fff1d6; line-height:1.6; }
@@ -647,7 +647,6 @@ html, body, #root { min-width: 800px; min-height: 600px; }
 .enemy-ledger-list { overflow-y:auto; scrollbar-width:thin; scrollbar-color:#a68d62 transparent; }
 .hand-cards { min-width:0; }
 .hand-card { flex-shrink:1; min-width:0; }
-.eclipse-credit button { margin:12px 4px 0; }
 @media (max-width:700px) {
   .run-options { grid-template-columns:1fr; }
   .run-options button { padding:8px; }
@@ -686,3 +685,8 @@ html, body, #root { min-width: 800px; min-height: 600px; }
 }
 .title-mark { display:flex; align-items:center; gap:16px; margin:0 0 14px 7px; letter-spacing:.36em; font:700 clamp(21px,2.1vw,34px)/1.1 'Cinzel Decorative',Georgia,serif; color:#f7ce82; }
 .title-mark span { font:500 14px Georgia,serif; letter-spacing:.16em; }
+
+.evergreen-credit { background:linear-gradient(110deg,#302218,#15241c); }
+.book-author { display:block; color:#ddc497; font-size:.9em; margin-top:.25em; }
+.eclipse-grid { grid-template-columns:repeat(6,minmax(0,1fr)); }
+.dream-row-title { margin:.8rem 1rem 0; text-align:center; font:400 clamp(1rem,1.5vw,1.5rem) Georgia,serif; letter-spacing:.22em; text-transform:uppercase; color:#f4e5c6; }

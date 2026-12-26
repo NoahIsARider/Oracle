@@ -1,12 +1,12 @@
 # Oracle · Eclipse
 
-**Version 3.0.1**
+**Version 3.1.0**
 
 **A turn-based tarot board game about fate, will, and the cost of choosing.**
 
 Draw a Fate card, pick two companions, and lead them through six acts of Greek tragedy. Every act ends with a question the gods will not answer for you.
 
-<img src="docs/screens/title.png" alt="Oracle 3.0.1 · Eclipse title screen" width="100%">
+<img src="docs/screens/title.png" alt="Oracle 3.1.0 · Eclipse title screen" width="100%">
 
 ## Download
 
@@ -14,9 +14,15 @@ Draw a Fate card, pick two companions, and lead them through six acts of Greek t
 
 The same game runs in a browser through the Vite dev server. See [Running it](#running-it).
 
+## Evergreen
+
+In this collaboration with [Wildfire](https://github.com/NoahIsARider/Wildfire), eighteen guests leave eighteen books at the hotel. Follow the branches from Hestia’s front desk to the shores of Solaris. Open **Card Skins → Evergreen** to search by book, author or character. Select a portrait to read an original line or use **Equip Set** to dress all eighteen characters.
+
+<img src="docs/screens/evergreen.jpg" alt="Evergreen, eighteen literary portraits framed by woven branches" width="100%">
+
 ## Eclipse portraits
 
-One sun, two verdicts. In **Card Skins → Eclipse**, choose **Reason** for six ivory and gold portraits or **Vengeance** for six survivors of the burning city. **Equip Set** respects the selected side.
+One sun, two verdicts. In **Card Skins → Eclipse**, the six ivory and gold portraits of **Reason** sit in the top row and the six survivors of the burning city sit below as **Vengeance**. **Equip Set** dresses all twelve.
 
 <img src="docs/screens/eclipse.jpg" alt="Eclipse — Reason above, Vengeance below" width="100%">
 

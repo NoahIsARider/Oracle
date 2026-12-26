@@ -1,0 +1,128 @@
+[
+  {
+    "id": "hestia",
+    "film": "The Hotel New Hampshire",
+    "author": "John Irving",
+    "line": "Guests always ask if breakfast is included. I never tell them the fire is free, too.",
+    "image": "./skins/evergreen/hestia.png"
+  },
+  {
+    "id": "hermes",
+    "film": "On the Road",
+    "author": "Jack Kerouac",
+    "line": "The driver asked where I was going. Just drive, I said. We'll give the place a name at sundown.",
+    "image": "./skins/evergreen/hermes.png"
+  },
+  {
+    "id": "persephone",
+    "film": "One Hundred Years of Solitude",
+    "author": "Gabriel García Márquez",
+    "line": "They called up to me to bring the sheets back. It had been so long since anyone was that sure I'd come back.",
+    "image": "./skins/evergreen/persephone.png"
+  },
+  {
+    "id": "demeter",
+    "film": "The Grapes of Wrath",
+    "author": "John Steinbeck",
+    "line": "I used to count the rows of wheat. Now I count the children and tip the ladle a little less.",
+    "image": "./skins/evergreen/demeter.png"
+  },
+  {
+    "id": "zagreus",
+    "film": "East of Eden",
+    "author": "John Steinbeck",
+    "line": "I knew what a pound of beans would fetch. I was wrong about the price of hearing my father say my name.",
+    "image": "./skins/evergreen/zagreus.png"
+  },
+  {
+    "id": "achilles",
+    "film": "Rabbit, Run",
+    "author": "John Updike",
+    "line": "For half a block I could hear them cheering. Then it was just my heels on the pavement.",
+    "image": "./skins/evergreen/achilles.png"
+  },
+  {
+    "id": "hypnos",
+    "film": "The Magic Mountain",
+    "author": "Thomas Mann",
+    "line": "They gave me seven minutes to take my temperature. Would you mind looking to see what year it is?",
+    "image": "./skins/evergreen/hypnos.png"
+  },
+  {
+    "id": "artemis",
+    "film": "The Catcher in the Rye",
+    "author": "J. D. Salinger",
+    "line": "Let them run. I've walked the whole edge of the field. I know where to stand.",
+    "image": "./skins/evergreen/artemis.png"
+  },
+  {
+    "id": "odysseus",
+    "film": "Catch-22",
+    "author": "Joseph Heller",
+    "line": "Every time I fly the last mission, home moves another five missions away.",
+    "image": "./skins/evergreen/odysseus.png"
+  },
+  {
+    "id": "icarus",
+    "film": "Gravity’s Rainbow",
+    "author": "Thomas Pynchon",
+    "line": "They gave me a map of where the rockets fell. I held it up to the light to see where they'd been highest.",
+    "image": "./skins/evergreen/icarus.png"
+  },
+  {
+    "id": "orpheus",
+    "film": "Last Evenings on Earth",
+    "author": "Roberto Bolaño",
+    "line": "I read the same verse aloud until my father came up for air. Then I started it again.",
+    "image": "./skins/evergreen/orpheus.png"
+  },
+  {
+    "id": "hephaestus",
+    "film": "Crash",
+    "author": "J. G. Ballard",
+    "line": "I can hammer the door back into shape. It's the exact curve of the dent I want to keep.",
+    "image": "./skins/evergreen/hephaestus.png"
+  },
+  {
+    "id": "ariadne",
+    "film": "Light in August",
+    "author": "William Faulkner",
+    "line": "I set out following his trail. Somewhere along the way the baby started kicking whenever I stopped.",
+    "image": "./skins/evergreen/ariadne.png"
+  },
+  {
+    "id": "echo",
+    "film": "Solaris",
+    "author": "Stanisław Lem",
+    "line": "If I am only what you remember of me, how did I learn to miss you in your sleep?",
+    "image": "./skins/evergreen/echo.png"
+  },
+  {
+    "id": "hades",
+    "film": "The Long Goodbye",
+    "author": "Raymond Chandler",
+    "line": "The bartender knows to bring two gimlets. He also knows which one to leave untouched when he clears the table.",
+    "image": "./skins/evergreen/hades.png"
+  },
+  {
+    "id": "chaos",
+    "film": "2001: A Space Odyssey",
+    "author": "Arthur C. Clarke",
+    "line": "Beyond Saturn I found a door. For the first time in my life I was small enough to go through.",
+    "image": "./skins/evergreen/chaos.png"
+  },
+  {
+    "id": "eurydice",
+    "film": "Wuthering Heights",
+    "author": "Emily Brontë",
+    "line": "Turn around. This time there's only a pane of glass between us.",
+    "image": "./skins/evergreen/eurydice.png"
+  },
+  {
+    "id": "athena",
+    "film": "To Kill a Mockingbird",
+    "author": "Harper Lee",
+    "line": "I watched twelve men file out. I wonder which of them will meet that boy's eyes tomorrow.",
+    "image": "./skins/evergreen/athena.png"
+  }
+]
