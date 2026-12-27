@@ -19,11 +19,13 @@ function byCharacter<T extends { id: string }>(skins: T[]) {
 import anima from './anima.json';
 import vesper from './vesper.json';
 import palimpsest from './palimpsest.json';
+import deus from './deus.json';
 
 const themes: Record<string, string> = {
   'Anima Mundi': 'Feather, coral, velvet moss. The living world dresses its gods.',
   Vesper: 'The palace falls. Each guest wears what remains of a sacred relic.',
   Palimpsest: 'Above them, the old stories in pigment. Below, the same hands in silk.',
+  'Deus Ex Machina': 'The gods were dead. For centuries, the machines received our prayers in silence. Then we offered flesh, and the statues drew breath.',
 };
 
 const collections = {
@@ -37,6 +39,7 @@ const collections = {
   'Anima Mundi': byCharacter(anima),
   Vesper: byCharacter(vesper),
   Palimpsest: byCharacter(palimpsest),
+  'Deus Ex Machina': byCharacter(deus),
 };
 type Skin = (typeof collections)[keyof typeof collections][number];
 const skins: Skin[] = Object.values(collections).flat();

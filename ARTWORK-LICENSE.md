@@ -23,7 +23,7 @@ described below** — not by the MIT License, not by a fork, not by a copy of th
 - chapter titles, subtitles, openings, objectives, omens and story choices
 - every card name, line, vignette and author credit in `src/cinema.json`, `src/dream.json`,
   `src/eclipse.json`, `src/evergreen.json`, `src/kallisti.json`, `src/theophany.json`,
-  `src/phosphor.json`, `src/anima.json`, `src/vesper.json`, `src/palimpsest.json`
+  `src/phosphor.json`, `src/anima.json`, `src/vesper.json`, `src/palimpsest.json`, `src/deus.json`
 - the card, enemy, gift and act data in `src/data.ts` and `src/run.ts` (the data itself, as opposed
   to the code that runs it)
 

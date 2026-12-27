@@ -1,6 +1,6 @@
 # Oracle · Eclipse
 
-**Version 3.4.0**
+**Version 3.5.0**
 
 **A turn-based tarot board game about fate, will, and the cost of choosing.**
 
@@ -13,6 +13,14 @@ Draw a Fate card, pick two companions, and lead them through six acts of Greek t
 [**Latest public release for Windows**](https://github.com/NoahIsARider/Oracle/releases/latest) is one portable executable. Download it, run it, keep it anywhere. No installer and no account.
 
 The same game runs in a browser through the Vite dev server. See [Running it](#running-it).
+
+## Deus Ex Machina
+
+For centuries the machines received our prayers in silence. Then we offered flesh, and the statues drew breath.
+
+Open **Card Skins → Deus Ex Machina** for six biomechanical portraits. Each has its own line and can be equipped individually or as a set.
+
+<img src="docs/screens/deus.jpg" alt="Asterius, Cerberus, Circe, Icarus, Scylla and Sisyphus as living idols" width="100%">
 
 ## Anima Mundi · Vesper · Palimpsest
 

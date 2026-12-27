@@ -608,9 +608,9 @@ html, body, #root { min-width: 800px; min-height: 600px; }
 .dream-grid img { width:100%; display:block; aspect-ratio:4/9; object-fit:contain; cursor:zoom-in; }
 .dream-preview { position:fixed; inset:0; background:#080710f7; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.5rem; }
 .dream-preview img { height: min(78vh, 887px); }
-.game-root img:is([src*="/skins/dream/"],[src*="/skins/cinema/"],[src*="/skins/eclipse/"],[src*="/skins/evergreen/"],[src*="/skins/theophany/"],[src*="/skins/phosphor/"],[src*="/skins/anima/"],[src*="/skins/vesper/"],[src*="/skins/palimpsest/"]) { object-fit:contain; aspect-ratio:4/9; }
-.game-root .game-hud img:is([src*="/skins/dream/"],[src*="/skins/cinema/"],[src*="/skins/eclipse/"],[src*="/skins/evergreen/"],[src*="/skins/theophany/"],[src*="/skins/phosphor/"],[src*="/skins/anima/"],[src*="/skins/vesper/"],[src*="/skins/palimpsest/"]) { object-fit:cover; object-position:50% 20%; }
-.game-root .ally-token img:is([src*="/skins/dream/"],[src*="/skins/cinema/"],[src*="/skins/eclipse/"],[src*="/skins/evergreen/"],[src*="/skins/theophany/"],[src*="/skins/phosphor/"],[src*="/skins/anima/"],[src*="/skins/vesper/"],[src*="/skins/palimpsest/"]) { object-fit: cover; object-position: 50% 19%; }
+.game-root img:is([src*="/skins/dream/"],[src*="/skins/cinema/"],[src*="/skins/eclipse/"],[src*="/skins/evergreen/"],[src*="/skins/theophany/"],[src*="/skins/phosphor/"],[src*="/skins/anima/"],[src*="/skins/vesper/"],[src*="/skins/palimpsest/"],[src*="/skins/deus/"]) { object-fit:contain; aspect-ratio:4/9; }
+.game-root .game-hud img:is([src*="/skins/dream/"],[src*="/skins/cinema/"],[src*="/skins/eclipse/"],[src*="/skins/evergreen/"],[src*="/skins/theophany/"],[src*="/skins/phosphor/"],[src*="/skins/anima/"],[src*="/skins/vesper/"],[src*="/skins/palimpsest/"],[src*="/skins/deus/"]) { object-fit:cover; object-position:50% 20%; }
+.game-root .ally-token img:is([src*="/skins/dream/"],[src*="/skins/cinema/"],[src*="/skins/eclipse/"],[src*="/skins/evergreen/"],[src*="/skins/theophany/"],[src*="/skins/phosphor/"],[src*="/skins/anima/"],[src*="/skins/vesper/"],[src*="/skins/palimpsest/"],[src*="/skins/deus/"]) { object-fit: cover; object-position: 50% 19%; }
 .dream-pair { display:flex; gap:1rem; justify-content:center; }
 .dream-pair img { aspect-ratio:4/9; height:min(61vh, 887px, 105vw); max-width:45vw; object-fit:contain; }
 .dream-preview p { margin:0; padding:0 1em; max-width:38em; text-align:center; color:#fff1d6; line-height:1.6; }

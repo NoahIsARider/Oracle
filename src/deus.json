@@ -1,0 +1,38 @@
+[
+  {
+    "id": "asterius",
+    "film": "The Living Maze",
+    "line": "They built the walls around me. Now every corridor contracts when I breathe.",
+    "image": "./skins/deus/asterius.png"
+  },
+  {
+    "id": "cerberus",
+    "film": "The Third Mouth",
+    "line": "One mouth took their prayers. One took their offerings. The third learned to call them by name.",
+    "image": "./skins/deus/cerberus.png"
+  },
+  {
+    "id": "circe",
+    "film": "The First Communion",
+    "line": "They drank to hear the voices of the gods. I can still tell which one was singing.",
+    "image": "./skins/deus/circe.png"
+  },
+  {
+    "id": "icarus",
+    "film": "The First Answer",
+    "line": "The wings beat once. Down on the scaffolds, a thousand hearts missed a beat.",
+    "image": "./skins/deus/icarus.png"
+  },
+  {
+    "id": "scylla",
+    "film": "The Toll",
+    "line": "Six voices begged me to spare their ship. I still speak with all six.",
+    "image": "./skins/deus/scylla.png"
+  },
+  {
+    "id": "sisyphus",
+    "film": "The Pulse",
+    "line": "This morning the stone rolled uphill. I felt a second pulse against my back.",
+    "image": "./skins/deus/sisyphus.png"
+  }
+]
