@@ -159,5 +159,12 @@
     "author": "Albert Camus",
     "line": "I knew the way out of Oran. Every morning I took the same turn back into the city, toward the first house on my list.",
     "image": "./skins/evergreen/theseus.png"
+  },
+  {
+    "id": "thanatos",
+    "film": "Dubliners",
+    "author": "James Joyce",
+    "line": "I knew the boy in Galway. Until she spoke his name tonight, I had no idea how far he had come.",
+    "image": "./skins/evergreen/thanatos.png"
   }
 ]
