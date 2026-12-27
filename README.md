@@ -264,4 +264,11 @@ The Ancient Echoes are cut by `scripts/import_ancient_echoes.py`, which reads `a
 
 ## License
 
-Code is MIT. The card illustrations, background paintings and other artwork are not covered by that license and are not licensed for reuse. See [LICENSE](LICENSE).
+Oracle ships under two licenses, split by what the file is.
+
+| What | License | Terms |
+| --- | --- | --- |
+| **Source code** — `src/*.ts`, `src/*.tsx`, `src/styles.css`, `electron/`, `scripts/`, `tests/` | [MIT](LICENSE) | use, modify and commercialise freely; keep the copyright notice |
+| **Artwork and game content** — every image in `public/`, `assets/` and `docs/`, the Oracle name and card frame, and all card, chapter and skin text and data in `src/*.json` and `src/data.ts` | [All rights reserved](ARTWORK-LICENSE.md) | no reuse, redistributing, derivative works, commercial use or model training without written permission |
+
+Looking at the art and quoting a short excerpt with credit is fine; open an issue for permission to do anything else. Third-party fonts keep their own licenses. See [ARTWORK-LICENSE.md](ARTWORK-LICENSE.md) for the exact paths and terms.

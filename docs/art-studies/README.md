@@ -25,3 +25,7 @@ The published portrait features Hera.
 <img src="stoner-lectern.png" width="300" alt="Sisyphus with lettering angled along the lectern">
 
 The final edition keeps the lettering level.
+
+---
+
+Every image on this page is covered by [ARTWORK-LICENSE.md](../../ARTWORK-LICENSE.md) — all rights reserved, no reuse or commercial use.
