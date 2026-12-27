@@ -1,0 +1,38 @@
+[
+  {
+    "id": "hecate",
+    "film": "Three Ways",
+    "line": "The painter gave me three faces. I kept a key for each door.",
+    "image": "./skins/palimpsest/hecate.png"
+  },
+  {
+    "id": "heracles",
+    "film": "The Lion’s Share",
+    "line": "They gave the whole wall to the fight. I kept the warmth of his coat.",
+    "image": "./skins/palimpsest/heracles.png"
+  },
+  {
+    "id": "hermes",
+    "film": "In Transit",
+    "line": "By the time the plaster dried, I had crossed that sky a thousand times.",
+    "image": "./skins/palimpsest/hermes.png"
+  },
+  {
+    "id": "medusa",
+    "film": "The Gaze",
+    "line": "They painted my eyes shut. Come a little closer and tell me what color they are.",
+    "image": "./skins/palimpsest/medusa.png"
+  },
+  {
+    "id": "nyx",
+    "film": "Nightfall",
+    "line": "Each evening I draw the last thread of daylight through the eye of a star.",
+    "image": "./skins/palimpsest/nyx.png"
+  },
+  {
+    "id": "poseidon",
+    "film": "High Water",
+    "line": "They hung the sea above the marble floor. By morning there was salt on the stairs.",
+    "image": "./skins/palimpsest/poseidon.png"
+  }
+]

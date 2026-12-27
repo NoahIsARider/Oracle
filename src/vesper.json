@@ -1,0 +1,38 @@
+[
+  {
+    "id": "ares",
+    "film": "The Folded Standard",
+    "line": "I have carried this flag into a hundred cities. Today it took both hands to fold it.",
+    "image": "./skins/vesper/ares.png"
+  },
+  {
+    "id": "athena",
+    "film": "The Last Counsel",
+    "line": "I laid out every way to save the city. Then I took off my helmet and asked who was left.",
+    "image": "./skins/vesper/athena.png"
+  },
+  {
+    "id": "dionysus",
+    "film": "The Last Toast",
+    "line": "Leave the cups. For once, the toast is to us.",
+    "image": "./skins/vesper/dionysus.png"
+  },
+  {
+    "id": "eris",
+    "film": "The Invitation",
+    "line": "At last, a place was set for me. I came in white and found the flowers dead.",
+    "image": "./skins/vesper/eris.png"
+  },
+  {
+    "id": "hera",
+    "film": "The Last Audience",
+    "line": "Let them go. Someone must be here to receive the evening.",
+    "image": "./skins/vesper/hera.png"
+  },
+  {
+    "id": "thanatos",
+    "film": "A Brief Reprieve",
+    "line": "The palace can wait. Something on my sleeve is still deciding whether to fly.",
+    "image": "./skins/vesper/thanatos.png"
+  }
+]

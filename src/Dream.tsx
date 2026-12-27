@@ -16,6 +16,16 @@ function byCharacter<T extends { id: string }>(skins: T[]) {
   return [...skins].sort((a, b) => cardById(a.id).name.localeCompare(cardById(b.id).name, 'en'));
 }
 
+import anima from './anima.json';
+import vesper from './vesper.json';
+import palimpsest from './palimpsest.json';
+
+const themes: Record<string, string> = {
+  'Anima Mundi': 'Feather, coral, velvet moss. The living world dresses its gods.',
+  Vesper: 'The palace falls. Each guest wears what remains of a sacred relic.',
+  Palimpsest: 'Above them, the old stories in pigment. Below, the same hands in silk.',
+};
+
 const collections = {
   Dreamcatcher: byCharacter(dream),
   Afterimage: byCharacter(cinema),
@@ -24,6 +34,9 @@ const collections = {
   Evergreen: byCharacter(evergreen),
   Theophany: byCharacter(theophany),
   Phosphor: byCharacter(phosphor),
+  'Anima Mundi': byCharacter(anima),
+  Vesper: byCharacter(vesper),
+  Palimpsest: byCharacter(palimpsest),
 };
 type Skin = (typeof collections)[keyof typeof collections][number];
 const skins: Skin[] = Object.values(collections).flat();
@@ -82,11 +95,15 @@ export function Dream({ worn, change }: { worn: Wardrobe; change: (next: Wardrob
           <button key={key} aria-pressed={collection === key}
             onClick={() => { select(key); search(''); }}>{key}</button>)}
         <strong>{current.length} skins · {current.filter(f => worn[f.id] === f.image).length}/{new Set(current.map(f => f.id)).size} equipped</strong>
-        <input value={query} placeholder={collection === 'Theophany' ? 'Deity or character' : collection === 'Phosphor' ? 'Series or character' : collection === 'Evergreen' ? 'Book, author or character' : collection === 'Eclipse' ? 'Title or character' : 'Film or character'} onChange={e => search(e.target.value)} />
+        <input value={query} placeholder={collection in themes ? 'Title or character' : collection === 'Theophany' ? 'Deity or character' : collection === 'Phosphor' ? 'Series or character' : collection === 'Evergreen' ? 'Book, author or character' : collection === 'Eclipse' ? 'Title or character' : 'Film or character'} onChange={e => search(e.target.value)} />
         <button onClick={equipSet}>Equip Set</button>
         <button onClick={() => equip({})}>Reset All Skins</button>
         <form method="dialog"><button>Back</button></form>
       </header>
+      {themes[collection] && <div className="afterimage-credit theophany-credit">
+        <small>SIX PORTRAITS</small><h2>{collection}</h2>
+        <p>{themes[collection]}</p>
+      </div>}
       {collection === 'Phosphor' && <div className="afterimage-credit phosphor-credit">
         <small>TWELVE SERIES</small><h2>Phosphor</h2>
         <p>The last episode aired years ago. The glass is still lit.</p>
@@ -120,7 +137,7 @@ export function Dream({ worn, change }: { worn: Wardrobe; change: (next: Wardrob
       {rows.map(row => (
         <section key={row.label || collection} className="dream-row">
           {row.label && <h3 className="dream-row-title">{row.label}</h3>}
-          <div className={collection === 'Kallisti' ? 'dream-grid kallisti-grid' : collection === 'Eclipse' || collection === 'Theophany' || collection === 'Phosphor' ? 'dream-grid eclipse-grid' : 'dream-grid'}>
+          <div className={collection === 'Kallisti' ? 'dream-grid kallisti-grid' : collection === 'Eclipse' || collection === 'Theophany' || collection in themes || collection === 'Phosphor' ? 'dream-grid eclipse-grid' : 'dream-grid'}>
             {row.skins.filter(matches).map(f =>
               <article key={f.image}>
                 <button onClick={() => show(f)}><img loading="lazy" src={f.image} alt={cardById(f.id).name} />

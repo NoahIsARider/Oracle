@@ -2,6 +2,14 @@
 
 These alternate illustrations are preserved here for comparison and are excluded from the playable collections.
 
+## Palimpsest
+
+The first costume studies paired classical dress with the murals. The playable portraits keep the paintings and introduce contemporary tailoring.
+
+| Medusa | Heracles | Hecate |
+| --- | --- | --- |
+| ![Medusa](palimpsest-medusa.png) | ![Heracles](palimpsest-heracles.png) | ![Hecate](palimpsest-hecate.png) |
+
 ## Kallisti · Chinatown
 
 | Street | Close-up | Stride | Three-quarter | Looking back |

@@ -1,0 +1,38 @@
+[
+  {
+    "id": "athena",
+    "film": "White Silence",
+    "line": "The owl taught me the one thing no general ever could. How to arrive without a sound.",
+    "image": "./skins/anima/athena.png"
+  },
+  {
+    "id": "dionysus",
+    "film": "The Forest Vintage",
+    "line": "Leave the fallen trees where they are. You should see what the forest pours in autumn.",
+    "image": "./skins/anima/dionysus.png"
+  },
+  {
+    "id": "hephaestus",
+    "film": "The First Forge",
+    "line": "Long before I lifted a hammer, I could hear the mountain working.",
+    "image": "./skins/anima/hephaestus.png"
+  },
+  {
+    "id": "hera",
+    "film": "The Coral Court",
+    "line": "A thousand eyes open in the folds of my gown. Down here, even the light must bow.",
+    "image": "./skins/anima/hera.png"
+  },
+  {
+    "id": "hypnos",
+    "film": "Moth Hour",
+    "line": "Close your eyes. I can carry you the rest of the way on wings this thin.",
+    "image": "./skins/anima/hypnos.png"
+  },
+  {
+    "id": "iphigenia",
+    "film": "A Wind at Aulis",
+    "line": "The wind came at last. The ships went one way, the doe and I another.",
+    "image": "./skins/anima/iphigenia.png"
+  }
+]

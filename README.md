@@ -1,18 +1,28 @@
 # Oracle · Eclipse
 
-**Version 3.3.0**
+**Version 3.4.0**
 
 **A turn-based tarot board game about fate, will, and the cost of choosing.**
 
 Draw a Fate card, pick two companions, and lead them through six acts of Greek tragedy. Every act ends with a question the gods will not answer for you.
 
-<img src="docs/screens/title.png" alt="Oracle 3.3.0 · Eclipse title screen" width="100%">
+<img src="docs/screens/title.png" alt="Oracle · Eclipse title screen" width="100%">
 
 ## Download
 
 [**Latest public release for Windows**](https://github.com/NoahIsARider/Oracle/releases/latest) is one portable executable. Download it, run it, keep it anywhere. No installer and no account.
 
 The same game runs in a browser through the Vite dev server. See [Running it](#running-it).
+
+## Anima Mundi · Vesper · Palimpsest
+
+Three collections of six portraits each, shown in the order below. Open **Card Skins** to compare and equip them.
+
+* **Anima Mundi** dresses the gods in living landscapes, from Athena's snowy peaks to the molten seams of Hephaestus's mantle.
+* **Vesper** gathers the gods in a collapsing palace. Ares wears his spearheads as medals. Eris arrives in white.
+* **Palimpsest** pairs contemporary couture with monumental paintings of the same gods. See the [earlier costume studies](docs/art-studies/README.md#palimpsest).
+
+<img src="docs/screens/three-collections.jpg" alt="Anima Mundi, Vesper and Palimpsest, six portraits per row" width="100%">
 
 ## Phosphor
 
