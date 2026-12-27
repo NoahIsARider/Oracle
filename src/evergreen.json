@@ -138,5 +138,26 @@
     "author": "John Williams",
     "line": "Every September I turn back to the first page. This morning a boy in the last row looked up. I remember the day I did.",
     "image": "./skins/evergreen/sisyphus.png"
+  },
+  {
+    "id": "iphigenia",
+    "film": "The English Patient",
+    "author": "Michael Ondaatje",
+    "line": "They told me what one life could buy in wartime. Tonight I spent an hour finding him a page he wanted me to read twice.",
+    "image": "./skins/evergreen/iphigenia.png"
+  },
+  {
+    "id": "apollo",
+    "film": "The Great Gatsby",
+    "author": "F. Scott Fitzgerald",
+    "line": "I used to think I could make the sun rise. Then I spent a summer waiting for one little green light.",
+    "image": "./skins/evergreen/apollo.png"
+  },
+  {
+    "id": "theseus",
+    "film": "The Plague",
+    "author": "Albert Camus",
+    "line": "I knew the way out of Oran. Every morning I took the same turn back into the city, toward the first house on my list.",
+    "image": "./skins/evergreen/theseus.png"
   }
 ]

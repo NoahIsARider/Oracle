@@ -1,0 +1,74 @@
+[
+  {
+    "id": "aphrodite",
+    "film": "Ishtar",
+    "line": "At the seventh gate they took my last jewel. The lion still knew my step.",
+    "image": "./skins/theophany/aphrodite.png"
+  },
+  {
+    "id": "chaos",
+    "film": "Tezcatlipoca",
+    "line": "Before there was a face to look into the mirror, there was smoke. Before the smoke, there was room.",
+    "image": "./skins/theophany/chaos.png"
+  },
+  {
+    "id": "circe",
+    "film": "Xiwangmu",
+    "line": "I asked the boar if he wanted to live forever. He nudged the peach aside and drank from my cup.",
+    "image": "./skins/theophany/circe.png"
+  },
+  {
+    "id": "dionysus",
+    "film": "Cernunnos",
+    "line": "For once I filled the cup with spring water. The whole forest came to drink.",
+    "image": "./skins/theophany/dionysus.png"
+  },
+  {
+    "id": "electra",
+    "film": "Amaterasu",
+    "line": "I had forgotten what morning looked like. Someone held a mirror to the mouth of the cave.",
+    "image": "./skins/theophany/electra.png"
+  },
+  {
+    "id": "eris",
+    "film": "Pele",
+    "line": "By morning there was new land where the sea had been. Already two men were arguing over the boundary.",
+    "image": "./skins/theophany/eris.png"
+  },
+  {
+    "id": "hades",
+    "film": "Anubis",
+    "line": "The king asked what his crown would weigh. I told him to leave it with the dog.",
+    "image": "./skins/theophany/hades.png"
+  },
+  {
+    "id": "heracles",
+    "film": "Shango",
+    "line": "My son used to count the seconds between the flash and the thunder. He said he could tell how far I was from home.",
+    "image": "./skins/theophany/heracles.png"
+  },
+  {
+    "id": "medusa",
+    "film": "Wadjet",
+    "line": "They set me above the brow of a king. For the first time, someone wanted me to keep my eyes open.",
+    "image": "./skins/theophany/medusa.png"
+  },
+  {
+    "id": "scylla",
+    "film": "Tiamat",
+    "line": "The sailors counted six mouths in the dark. I knew each voice before it had a name.",
+    "image": "./skins/theophany/scylla.png"
+  },
+  {
+    "id": "zagreus",
+    "film": "Krishna",
+    "line": "I played the tune I used to whistle on my way out of the dark. A calf came running through the reeds.",
+    "image": "./skins/theophany/zagreus.png"
+  },
+  {
+    "id": "zeus",
+    "film": "Odin",
+    "line": "One raven tells me what I decreed. The other tells me what they heard.",
+    "image": "./skins/theophany/zeus.png"
+  }
+]

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { cardById } from './data';
 
 import { cardImage as original } from './game';
+import theophany from './theophany.json';
 import eclipse from './eclipse.json';
 import evergreen from './evergreen.json';
 import dream from './dream.json';
@@ -20,6 +21,7 @@ const collections = {
   Kallisti: byCharacter(kallisti),
   Eclipse: byCharacter(eclipse),
   Evergreen: byCharacter(evergreen),
+  Theophany: byCharacter(theophany),
 };
 type Skin = (typeof collections)[keyof typeof collections][number];
 const skins: Skin[] = Object.values(collections).flat();
@@ -78,11 +80,15 @@ export function Dream({ worn, change }: { worn: Wardrobe; change: (next: Wardrob
           <button key={key} aria-pressed={collection === key}
             onClick={() => { select(key); search(''); }}>{key}</button>)}
         <strong>{current.length} skins · {current.filter(f => worn[f.id] === f.image).length}/{new Set(current.map(f => f.id)).size} equipped</strong>
-        <input value={query} placeholder={collection === 'Evergreen' ? 'Book, author or character' : collection === 'Eclipse' ? 'Title or character' : 'Film or character'} onChange={e => search(e.target.value)} />
+        <input value={query} placeholder={collection === 'Theophany' ? 'Deity or character' : collection === 'Evergreen' ? 'Book, author or character' : collection === 'Eclipse' ? 'Title or character' : 'Film or character'} onChange={e => search(e.target.value)} />
         <button onClick={equipSet}>Equip Set</button>
         <button onClick={() => equip({})}>Reset All Skins</button>
         <form method="dialog"><button>Back</button></form>
       </header>
+      {collection === 'Theophany' && <div className="afterimage-credit theophany-credit">
+        <small>TWELVE DIVINE PORTRAITS</small><h2>Theophany</h2>
+        <p>Under a stranger’s crown, what gives a god away?</p>
+      </div>}
       {collection === 'Evergreen' && <div className="afterimage-credit evergreen-credit">
         <small>ORACLE × WILDFIRE</small><h2>Evergreen</h2>
         <p>Each guest left a book behind. Someone has signed the register in your name.</p>
@@ -108,7 +114,7 @@ export function Dream({ worn, change }: { worn: Wardrobe; change: (next: Wardrob
       {rows.map(row => (
         <section key={row.label || collection} className="dream-row">
           {row.label && <h3 className="dream-row-title">{row.label}</h3>}
-          <div className={collection === 'Kallisti' ? 'dream-grid kallisti-grid' : collection === 'Eclipse' ? 'dream-grid eclipse-grid' : 'dream-grid'}>
+          <div className={collection === 'Kallisti' ? 'dream-grid kallisti-grid' : collection === 'Eclipse' || collection === 'Theophany' ? 'dream-grid eclipse-grid' : 'dream-grid'}>
             {row.skins.filter(matches).map(f =>
               <article key={f.image}>
                 <button onClick={() => show(f)}><img loading="lazy" src={f.image} alt={cardById(f.id).name} />

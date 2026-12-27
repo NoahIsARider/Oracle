@@ -3,7 +3,7 @@ Add-Type -AssemblyName System.Drawing
 $root = Split-Path $PSScriptRoot
 $cards = Get-Content (Join-Path $root 'src/evergreen.json') -Raw | ConvertFrom-Json
 $cards = $cards | Sort-Object id
-$columns = 5
+$columns = 6
 $rows = [Math]::Ceiling($cards.Count / $columns)
 $sheet = [Drawing.Bitmap]::new((16+272*$columns),[int](16+592*$rows))
 $g = [Drawing.Graphics]::FromImage($sheet)

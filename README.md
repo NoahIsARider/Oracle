@@ -1,12 +1,12 @@
 # Oracle · Eclipse
 
-**Version 3.1.1**
+**Version 3.2.0**
 
 **A turn-based tarot board game about fate, will, and the cost of choosing.**
 
 Draw a Fate card, pick two companions, and lead them through six acts of Greek tragedy. Every act ends with a question the gods will not answer for you.
 
-<img src="docs/screens/title.png" alt="Oracle 3.1.1 · Eclipse title screen" width="100%">
+<img src="docs/screens/title.png" alt="Oracle 3.2.0 · Eclipse title screen" width="100%">
 
 ## Download
 
@@ -14,13 +14,21 @@ Draw a Fate card, pick two companions, and lead them through six acts of Greek t
 
 The same game runs in a browser through the Vite dev server. See [Running it](#running-it).
 
+## Theophany
+
+Twelve Greek figures take on divine roles from other traditions. Circe carries a peach in her cup as Xiwangmu. Zeus listens to Odin’s ravens. Medusa wears the cobra crown of Wadjet.
+
+Open **Card Skins → Theophany** to search by either name, compare the portrait with its original or equip all twelve. Your other characters keep their current skins.
+
+<img src="docs/screens/theophany.jpg" alt="All twelve Theophany portraits in character order" width="100%">
+
 ## Evergreen
 
-In this collaboration with [Wildfire](https://github.com/NoahIsARider/Wildfire), twenty guests leave twenty books at the hotel. Follow the branches from Hestia’s front desk to the shores of Solaris. Open **Card Skins → Evergreen** to search by book, author or character. Select a portrait to read an original line or use **Equip Set** to dress all twenty characters.
+In this collaboration with [Wildfire](https://github.com/NoahIsARider/Wildfire), twenty-three guests leave twenty-three books at the hotel. Follow the branches from Hestia’s front desk to the shores of Solaris. Open **Card Skins → Evergreen** to search by book, author or character. Select a portrait to read an original line or use **Equip Set** to dress all twenty-three characters.
 
-<img src="docs/screens/evergreen.jpg" alt="Evergreen, twenty literary portraits framed by woven branches" width="100%">
+<img src="docs/screens/evergreen.jpg" alt="Evergreen, twenty-three literary portraits framed by woven branches" width="100%">
 
-Penelope in *If on a winter's night a traveler* and Sisyphus in *Stoner* close the collection.
+The latest guests are Iphigenia in *The English Patient*, Apollo in *The Great Gatsby* and Theseus in *The Plague*.
 
 ## Eclipse portraits
 
