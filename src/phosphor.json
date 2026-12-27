@@ -1,0 +1,86 @@
+[
+  {
+    "id": "odysseus",
+    "episode": 1,
+    "film": "True Detective",
+    "line": "Seventeen years. Every road home runs past that church the fire left standing.",
+    "image": "./skins/phosphor/odysseus.png"
+  },
+  {
+    "id": "hera",
+    "episode": 2,
+    "film": "Big Little Lies",
+    "line": "They asked whether I was happy. That night four other women kept the answer for me.",
+    "image": "./skins/phosphor/hera.png"
+  },
+  {
+    "id": "dionysus",
+    "episode": 3,
+    "film": "The White Lotus",
+    "line": "The wine is included in the room rate. As for what you said last night, ask whoever poured it.",
+    "image": "./skins/phosphor/dionysus.png"
+  },
+  {
+    "id": "orpheus",
+    "episode": 4,
+    "film": "How I Met Your Mother",
+    "line": "Kids, I know I’ve told this one already. Let me look back at her one more time.",
+    "image": "./skins/phosphor/orpheus.png"
+  },
+  {
+    "id": "electra",
+    "episode": 5,
+    "film": "Sharp Objects",
+    "line": "My mother picked the wallpaper down to the last flower. So why is my sister’s room locked from the outside?",
+    "image": "./skins/phosphor/electra.png"
+  },
+  {
+    "id": "apollo",
+    "episode": 6,
+    "film": "The Newsroom",
+    "line": "Kill the teleprompter. We got that story wrong last night, and I want to correct it looking them in the eye.",
+    "image": "./skins/phosphor/apollo.png"
+  },
+  {
+    "id": "hestia",
+    "episode": 7,
+    "film": "2 Broke Girls",
+    "line": "We’re three hundred short on the rent. Keep hers hot, she hasn’t had dinner.",
+    "image": "./skins/phosphor/hestia.png"
+  },
+  {
+    "id": "nyx",
+    "episode": 8,
+    "film": "Euphoria",
+    "line": "Every turn of the Ferris wheel, for a few seconds, the whole city’s lights are under my feet.",
+    "image": "./skins/phosphor/nyx.png"
+  },
+  {
+    "id": "hephaestus",
+    "episode": 9,
+    "film": "Breaking Bad",
+    "line": "I said it was for my family. But that last fire, I couldn’t bring myself to put it out.",
+    "image": "./skins/phosphor/hephaestus.png"
+  },
+  {
+    "id": "athena",
+    "episode": 10,
+    "film": "The Good Fight",
+    "line": "They left a chair for me. I sat down in it and took the other side of the case.",
+    "image": "./skins/phosphor/athena.png"
+  },
+  {
+    "id": "artemis",
+    "episode": 11,
+    "film": "Godless",
+    "line": "Don’t count the men still in town. Count the guns on the roofs.",
+    "image": "./skins/phosphor/artemis.png"
+  },
+  {
+    "id": "persephone",
+    "episode": 12,
+    "film": "The Handmaid’s Tale",
+    "line": "They count my days every month. Only my mother knows I’m counting how many until spring.",
+    "image": "./skins/phosphor/persephone.png"
+  }
+]

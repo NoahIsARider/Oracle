@@ -1,18 +1,26 @@
 # Oracle · Eclipse
 
-**Version 3.2.1**
+**Version 3.3.0**
 
 **A turn-based tarot board game about fate, will, and the cost of choosing.**
 
 Draw a Fate card, pick two companions, and lead them through six acts of Greek tragedy. Every act ends with a question the gods will not answer for you.
 
-<img src="docs/screens/title.png" alt="Oracle 3.2.1 · Eclipse title screen" width="100%">
+<img src="docs/screens/title.png" alt="Oracle 3.3.0 · Eclipse title screen" width="100%">
 
 ## Download
 
 [**Latest public release for Windows**](https://github.com/NoahIsARider/Oracle/releases/latest) is one portable executable. Download it, run it, keep it anywhere. No installer and no account.
 
 The same game runs in a browser through the Vite dev server. See [Running it](#running-it).
+
+## Phosphor
+
+A sister shelf to Afterimage, this time for the small screen: twelve Greek figures step into twelve television series. Odysseus walks home past the burnt church of *True Detective*, Hera keeps her secret with the wives of *Big Little Lies*, and Persephone counts the days to spring in *The Handmaid's Tale*. The first season covers *True Detective*, *Big Little Lies*, *The White Lotus*, *How I Met Your Mother*, *Sharp Objects*, *The Newsroom*, *2 Broke Girls*, *Euphoria*, *Breaking Bad*, *The Good Fight*, *Godless* and *The Handmaid's Tale*.
+
+Open **Card Skins → Phosphor** to search by series or character, compare the portrait with its original or equip all twelve. Each portrait carries the series name beneath the character's name.
+
+<img src="docs/screens/phosphor.jpg" alt="All twelve Phosphor portraits in character order" width="100%">
 
 ## Theophany
 
