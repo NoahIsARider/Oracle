@@ -1,6 +1,6 @@
 # Oracle · The Abyss
 
-**Version 4.1.0**
+**Version 4.1.1**
 
 **A turn-based tarot board game about fate, will, and the cost of choosing.**
 
@@ -16,7 +16,7 @@ Open **Card Skins → Character** to compare every portrait of one hero across c
 
 **Opus**
 
-<img src="public/skins/opus/clytemnestra.png" alt="clytemnestra · Judith I" width="16%"><img src="public/skins/opus/electra.png" alt="electra · Madame X" width="16%"><img src="public/skins/opus/hypnos.png" alt="hypnos · Flaming June" width="16%"><img src="public/skins/opus/medusa.png" alt="medusa · Medusa" width="16%"><img src="public/skins/opus/mnemosyne.png" alt="mnemosyne · Mnemosyne" width="16%"><img src="public/skins/opus/patroclus.png" alt="patroclus · The Fallen Angel" width="16%">
+<img src="public/skins/opus/clytemnestra.png" alt="clytemnestra · Judith I" width="16%"><img src="public/skins/opus/electra.png" alt="electra · Madame X" width="16%"><img src="public/skins/opus/hypnos.png" alt="hypnos · Flaming June" width="16%"><img src="public/skins/opus/medusa.png" alt="medusa · Medusa" width="16%"><img src="public/skins/opus/mnemosyne.png" alt="mnemosyne · A Bar at the Folies-Bergère" width="16%"><img src="public/skins/opus/patroclus.png" alt="patroclus · The Fallen Angel" width="16%">
 
 **Apocrypha**
 
