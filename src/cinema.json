@@ -1,4 +1,10 @@
 [
+{"id":"bellerophon","film":"Backrooms","line":"Every flight of stairs brings me back to this carpet. I miss the fall.","image":"./skins/cinema/bellerophon.png"},
+{"id":"pandora","film":"Pearl","line":"I kept smiling long after they closed the door. Something in the box smiled back.","image":"./skins/cinema/pandora.png"},
+{"id":"atalanta","film":"Men","line":"I ran until I lost him. At the mouth of the tunnel my own footsteps came back wearing his shoes.","image":"./skins/cinema/atalanta.png"},
+{"id":"perseus","film":"Enemy","line":"I held the mirror up to keep myself alive. He was already looking through it.","image":"./skins/cinema/perseus.png"},
+{"id":"antigone","film":"Incendies","line":"Two letters, two graves to find. I have been standing over the same earth all morning.","image":"./skins/cinema/antigone.png"},
+{"id":"hector","film":"Apocalypse Now","line":"My son was afraid of my helmet. Tonight I heard the blades above the river and understood.","image":"./skins/cinema/hector.png"},
   {
     "id": "circe",
     "film": "The Substance",

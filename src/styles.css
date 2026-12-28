@@ -25,6 +25,19 @@ button:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 3p
 .screen-title .world-backdrop { background-position: center; filter: brightness(.83) saturate(.9); }
 .screen-title .world-vignette { background: linear-gradient(90deg, rgba(7,13,12,.62), rgba(7,13,12,.38) 31%, rgba(7,13,12,.04) 60%), linear-gradient(0deg, rgba(7,10,8,.36), transparent 30%); }
 .title-screen { position: relative; z-index: 1; width: 100%; height: 100%; }
+.screen-title .title-screen {background:linear-gradient(90deg,#070d12d9,transparent 69%);overflow:auto}
+.screen-title .title-copy {top:max(50%,285px);padding:16px 0}
+.screen-title .title-actions {gap:8px;width:min(365px,100%)}
+.screen-title .deep {color:#dfca92;background:linear-gradient(120deg,#123f42,#091820);border:1px solid #bc9957}
+.screen-title .deep b {color:#9ddacd}
+.screen-title .title-subtitle {letter-spacing:.08em;margin-bottom:20px}
+.screen-title .world-backdrop {transition:filter .6s,transform .8s}
+.screen-title:has(.deep:hover) .world-backdrop {transform:scale(1.1);transform-origin:bottom;filter:saturate(1.4)}
+.screen-title:has(.primary-action:first-child:hover) .world-backdrop {transform:scale(1.1);transform-origin:top;filter:brightness(1.25)}
+.abyss-note {margin:14px auto;color:#a6eadb;font-size:18px}
+.abyss-note .quiet-action {margin:auto;color:#ace6d8;background:#061b20da;border:1px solid #af925e;padding:10px 18px}
+.below .interlude-copy {max-height:90vh;overflow:auto;background:#041419b8;padding:2vh 3vw;border-block:1px solid #a98a56}
+.below .choice-copy {max-height:90vh;overflow:auto}
 .title-copy { position: absolute; top: 50%; left: 8.5vw; width: min(530px, 40vw); transform: translateY(-50%); }
 .overline { display: flex; align-items: center; gap: 15px; color: var(--gold-bright); font: 700 15px 'Alegreya', Georgia, serif; letter-spacing: .13em; text-transform: uppercase; text-shadow: 0 2px 8px #060908; }
 .overline-rule { width: 34px; height: 1px; background: var(--gold); }

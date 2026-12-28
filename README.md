@@ -1,18 +1,63 @@
-# Oracle · Eclipse
+# Oracle · The Abyss
 
-**Version 3.6.0**
+**Version 4.0.0**
 
 **A turn-based tarot board game about fate, will, and the cost of choosing.**
 
 Draw a Fate card, pick two companions, and lead them through six acts of Greek tragedy. Every act ends with a question the gods will not answer for you.
 
-<img src="docs/screens/title.png" alt="Oracle · Eclipse title screen" width="100%">
+<img src="docs/screens/abyss-title.png" alt="The Abyss · Olympus above Tartarus" width="100%">
+
+Choose **Ascent** to continue the original six acts or **Descent** to follow the Titans into Tartarus. Each path keeps its own save. Eighteen new characters join the deck. Each has a companion portrait.
+
+### Vanguard · The Abyss limited edition
+
+Open **Card Skins → Vanguard** to equip all twelve. The first row draws power from the Titan engines under Tartarus. The second guards the skies above Olympus.
+
+<img src="public/skins/vanguard/charon.png" alt="charon" width="16%"><img src="public/skins/vanguard/persephone.png" alt="persephone" width="16%"><img src="public/skins/vanguard/asterius.png" alt="asterius" width="16%"><img src="public/skins/vanguard/atlas.png" alt="atlas" width="16%"><img src="public/skins/vanguard/pandora.png" alt="pandora" width="16%"><img src="public/skins/vanguard/cronus.png" alt="cronus" width="16%"><br>
+<img src="public/skins/vanguard/icarus.png" alt="icarus" width="16%"><img src="public/skins/vanguard/ariadne.png" alt="ariadne" width="16%"><img src="public/skins/vanguard/ajax.png" alt="ajax" width="16%"><img src="public/skins/vanguard/daedalus.png" alt="daedalus" width="16%"><img src="public/skins/vanguard/atalanta.png" alt="atalanta" width="16%"><img src="public/skins/vanguard/bellerophon.png" alt="bellerophon" width="16%"><br>
+
+### Rhapsody
+
+Nine performers take the stage. Look for the same empty chair at Orpheus’s midnight guitar solo and Eurydice’s morning recital.
+
+<img src="public/skins/rhapsody/helen.png" alt="helen" width="21%"><img src="public/skins/rhapsody/orpheus.png" alt="orpheus" width="21%"><img src="public/skins/rhapsody/echo.png" alt="echo" width="21%"><br>
+<img src="public/skins/rhapsody/apollo.png" alt="apollo" width="21%"><img src="public/skins/rhapsody/eurydice.png" alt="eurydice" width="21%"><img src="public/skins/rhapsody/dionysus.png" alt="dionysus" width="21%"><br>
+<img src="public/skins/rhapsody/jason.png" alt="jason" width="21%"><img src="public/skins/rhapsody/minos.png" alt="minos" width="21%"><img src="public/skins/rhapsody/antigone.png" alt="antigone" width="21%"><br>
+
+### Primordial
+
+Six ancient powers take the shape of the world they made.
+
+![Primordial](docs/screens/primordial.jpg)
+
+### Pentimento
+
+Six watercolour portraits place the survivors of Greek tragedy in a fading port city.
+
+![Pentimento](docs/screens/pentimento.jpg)
+
+### Afterimage · The Abyss
+
+Backrooms, Pearl, Men (2022), Enemy, Incendies and Apocalypse Now join the collection.
+
+![Afterimage additions](docs/screens/abyss-cinema.jpg)
+
+### The new cast
+
+![Eighteen new character cards](docs/screens/abyss-cast.jpg)
+
+In Descent, reading a forbidden verse grants two opening actions and two Thread. The ruler gains range three and one extra damage. After victory, inherit the power, release its keeper or give up maximum Will to strengthen your next recruit.
 
 ## Download
 
 [**Latest public release for Windows**](https://github.com/NoahIsARider/Oracle/releases/latest) is one portable executable. Download it, run it, keep it anywhere. No installer and no account.
 
 The same game runs in a browser through the Vite dev server. See [Running it](#running-it).
+
+## 3.0 · Eclipse
+
+<img src="docs/screens/title.png" alt="Oracle · Eclipse title screen" width="100%">
 
 ## New card collections
 
@@ -108,15 +153,19 @@ Open **Card Skins** and select **Kallisti** to equip Apollo in *The Black Ball*,
 
 When the screen goes dark, what stays with you?
 
-The [ICONS](https://github.com/NoahIsARider/ICONS) collaboration brings 180 films to all 49 characters. Open **Card Skins** from the title screen or Card Archive and select **Afterimage**. Select a portrait to compare it with the original and read the character’s vignette. **Equip Set** keeps your current Afterimage choices and fills the remaining slots. Search by character name to see alternate costumes for all 49 characters.
+The [ICONS](https://github.com/NoahIsARider/ICONS) collaboration brings 186 films to 55 characters. Open **Card Skins** from the title screen or Card Archive and select **Afterimage**. Select a portrait to compare it with the original and read the character’s vignette. **Equip Set** keeps your current Afterimage choices and fills the remaining slots. Search by character name to see alternate costumes for each character.
 
-<img src="docs/screens/cinema.jpg" alt="Afterimage, all 180 film portraits" width="100%">
+<img src="docs/screens/cinema.jpg" alt="Afterimage, the original 180 film portraits" width="100%">
 
 The latest portraits feature Hera in *Marie Antoinette* (2006), Patroclus in *Beautiful Evening, Beautiful Day*, Asterius in *Minotaur* (2026) and Zeus in *Dr. Strangelove*. Each Afterimage portrait carries the character’s name in gold beneath a different film scene.
 
+## 2.0 · Oracle
+
+<img src="docs/screens/oracle-title.png" alt="The original Oracle 2.0 title screen" width="100%">
+
 ## What 2.5 adds
 
-**Dreamcatcher** brings 108 film-inspired skins to all 49 character cards. Choose Dreamcatcher in Card Skins to read each character’s vignette, try on a skin, or equip the full set.
+**Dreamcatcher** brings 108 film-inspired skins to the original 49 character cards. Choose Dreamcatcher in Card Skins to read each character’s vignette, try on a skin, or equip the full set.
 
 <img src="docs/screens/dreamcatcher.jpg" alt="All 108 Dreamcatcher skins" width="100%">
 
@@ -242,7 +291,7 @@ The epilogue keeps a ledger of what you rewrote, what you accepted, how much Fav
 
 A reading that never touches your run. Hold one question in mind, draw three cards from the whole deck, major and minor, and get the past, the present and the possible. A card can arrive reversed, and a reversed card answers with its other voice.
 
-The **Ancient Echoes** switch sits under the question. On, the echo deck joins the draw; off, the reading draws from the hundred cards of the main deck alone (forty nine characters, twenty two classic arcana and twenty nine minor arcana). The switch is a preference, so it never touches a run or its save.
+The **Ancient Echoes** switch sits under the question. On, the echo deck joins the draw; off, the reading draws from the 118 cards of the main deck alone (67 characters, twenty two classic arcana and twenty nine minor arcana). The switch is a preference, so it never touches a run or its save.
 
 <img src="docs/screens/fortune-reading.png" alt="A three card reading with an Ancient Echo answering" width="100%">
 
@@ -250,7 +299,7 @@ A reading with one echo in it: two character cards and Cancer, an echo of the si
 
 ## The deck
 
-One hundred and twenty four cards in the archive: forty nine character cards drawn from epic and tragedy rather than from a generic fantasy cast, twenty two classic arcana from the old tarot deck, twenty nine minor arcana signs, and the twenty four Ancient Echoes of the DLC. Gods who govern things, mortals who were governed by them, the old deck that outlived them, the small cards that speak for the everyday, and the echoes that answer from before Olympus.
+The archive contains 142 cards, including 67 character cards drawn from epic and tragedy rather than from a generic fantasy cast, twenty two classic arcana from the old tarot deck, twenty nine minor arcana signs, and the twenty four Ancient Echoes of the DLC. Gods who govern things, mortals who were governed by them, the old deck that outlived them, the small cards that speak for the everyday, and the echoes that answer from before Olympus.
 
 <img src="docs/screens/deck.png" alt="The archive above the DLC: both casts and the minor arcana" width="100%">
 
@@ -289,7 +338,7 @@ The game keeps its own save in `localStorage`, so a run survives a reload and th
 
 ```
 src/
-  data.ts       49 character cards, 29 minor arcana, 22 classic arcana, 24 Ancient Echoes, four act scripts
+  data.ts       67 character cards, 29 minor arcana, 22 classic arcana, 24 Ancient Echoes, six Ascent acts
   game.ts       the whole rules engine as pure state transitions
   App.tsx       every screen: title, oracle reading, draft, board, archive, epilogue
   styles.css    the manuscript look, all of it

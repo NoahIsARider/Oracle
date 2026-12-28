@@ -33,6 +33,46 @@ for (const level of Object.keys(difficulties)) test(level + ' formation, reward 
   assert.equal(s.screen,'ending');
 });
 
+for (const difficulty of Object.keys(difficulties)) test('Descent through six gates · '+difficulty,()=>{
+  let s=g.createNewGame(difficulty,true);
+  for(const id of s.spread.slice(0,3)) s=g.chooseReadingCard(s,id);
+  s=g.beginReadingCircle(s);
+  for(let i=0;i<6;i++){
+    assert.equal(s.enemies[0].id,'abyss-'+i);
+    const before=s.actions;
+    s=g.restoreRun(JSON.parse(JSON.stringify(g.readSecret(s))));
+    assert.equal(g.readSecret(s).actions,before+2);
+    assert.equal(s.enemies[0].range,3);
+    assert.equal(s.allies.length,i+3);
+    s=g.enterBoard(s);
+    s=g.resolveStoryChoice({...s,screen:'choice'},['defiance','reckoning','mercy','defiance','mercy','rewrite'][i]);
+    if(i===5) break;
+    s=g.takeGift(s,s.offers[0]);
+    s=g.recruitCard(s,s.recruitOptions[0]);
+  }
+  assert.equal(s.heirs.length,2);
+  assert.equal(s.inherited,1);
+  assert.equal(s.endingTitle,'The Age of Heroes');
+});
+
+test('The six Pentimento companions retain their individual abilities',()=>{
+  function play(id) {
+    const base=start('Oracle');
+    const allies=[id,'apollo','athena','ares'].map((id,i)=>({id,cell:10+i}));
+    const enemy={...base.enemies[0],cell:5,hp:20,maxHp:20,ward:0};
+    return g.playSelectedCard({...base,allies,collection:allies.map(a=>a.id),
+      selectedCard:id,hand:[id],selectedTarget:enemy.id,enemies:[enemy],
+      will:5,maxWill:20,burden:2,thread:0,favor:0,ward:0});
+  }
+  assert.equal(play('jason').enemies[0].hp,14);
+  assert.equal(play('daedalus').thread,1);
+  assert.ok(play('minos').enemies[0].exposed && play('minos').enemies[0].stunned);
+  assert.equal(play('helen').burden,1);
+  assert.equal(play('clytemnestra').enemies[0].hp,12);
+  assert.equal(play('andromache').ward,2);
+  assert.equal(play('andromache').will,9);
+});
+
 test('every possible final recruit can play its card',()=>{
   for (const {id} of cards) {
     const collection=cards.map(c=>c.id).filter(x=>x!==id).slice(0,7);

@@ -1,4 +1,5 @@
-import { cardById, cards, chapters, type RoleCard } from './data';
+import { depths } from './abyss';
+import { cardById, cards, newcomers, chapters, type RoleCard } from './data';
 import { difficulties, gifts, reinforcements, type Difficulty, type Gift } from './run';
 
 export type Screen = 'title' | 'reading' | 'scene' | 'battle' | 'choice' | 'recruit' | 'ending' | 'archive' | 'fortune';
@@ -25,6 +26,11 @@ export interface BoardAlly {
 }
 
 export interface GameState {
+  descent?: boolean;
+  inherited?: number;
+  heirs?: string[];
+  bequest?: boolean;
+  secret?: boolean;
   difficulty: Difficulty;
   gifts: Gift[];
   offers: Gift[];
@@ -89,12 +95,12 @@ function nearestAlly(cell: number, allies: BoardAlly[]): BoardAlly | undefined {
   return [...allies].sort((a, b) => cellDistance(cell, a.cell) - cellDistance(cell, b.cell))[0];
 }
 
-export function createNewGame(difficulty: Difficulty = 'Oracle'): GameState {
+export function createNewGame(difficulty: Difficulty = 'Oracle', descent = false): GameState {
   const rareRoll = Math.random();
   const { will } = difficulties[difficulty];
   return {
     version: 3, difficulty, gifts: [], offers: [], rescued: false, cycled: false,
-    screen: 'reading', chapter: 0, spread: shuffled(cards.map((card) => card.id)).slice(0, 6), revealed: [],
+    descent, screen: 'reading', chapter: 0, spread: shuffled((descent ? newcomers : cards).map(card => card.id)).slice(0, 6), revealed: [],
     enemyOracle: shuffled(cards.map((card) => card.id))[0],
     draftStep: 'destiny', destiny: null, chosen: [], collection: [], recruitOptions: [],
     enemies: [], allies: [], hand: [], drawPile: [], discard: [], selectedCard: null,
@@ -179,7 +185,7 @@ function roundActions(difficulty: Difficulty, chapter: number) {
 }
 
 function beginChapter(state: GameState, chapterIndex: number, message: string): GameState {
-  const script = chapters[chapterIndex];
+  const script = (state.descent ? depths : chapters)[chapterIndex];
   const omen = oracleEffect(state.enemyOracle);
   const count = Number(chapterIndex > 0) + Number(state.difficulty === 'Nemesis');
   const reserve = shuffled([0, 1, 3, 4].filter(cell => !script.enemies.some(e => e.cell === cell)));
@@ -189,14 +195,14 @@ function beginChapter(state: GameState, chapterIndex: number, message: string): 
   const formation = [...script.enemies, ...extra];
   const allies = deployParty(state.collection, formation);
   const enemies: BoardEnemy[] = formation.map((enemy) => {
-    const hp = Math.round(enemy.hp * difficulties[state.difficulty].health);
+    const hp = Math.round(enemy.hp * difficulties[state.difficulty].health) + (enemy.id.startsWith("abyss-") ? 3 * (state.inherited ?? 0) : 0);
     return {
       ...enemy, hp, maxHp: hp, stunned: false, exposed: false, ward: omen.kind === 'aegis' ? 2 : 0,
       targetAlly: nearestAlly(enemy.cell, allies)?.id ?? null,
     };
   });
   const next: GameState = {
-    ...state, screen: 'scene', chapter: chapterIndex, enemies, allies, rescued: false, cycled: false,
+    ...state, secret: false, screen: 'scene', chapter: chapterIndex, enemies, allies, rescued: false, cycled: false,
     hand: [], drawPile: shuffled(state.collection), discard: [],
     selectedCard: null, selectedTarget: null, selectedAlly: null, moveMode: false,
     turn: 1, actions: roundActions(state.difficulty, chapterIndex) + Number(state.gifts.includes('laurel')),
@@ -281,7 +287,7 @@ export function selectBoardCell(state: GameState, cell: number): GameState {
 
 function closeEncounterIfWon(state: GameState): GameState {
   if (state.enemies.some((enemy) => enemy.hp > 0)) return state;
-  const chapter = chapters[state.chapter];
+  const chapter = (state.descent ? depths : chapters)[state.chapter];
   return {
     ...state, screen: 'choice', selectedCard: null, selectedTarget: null,
     log: [`The field falls silent. ${chapter.title} is yours to answer.`, ...state.log].slice(0, 5),
@@ -315,7 +321,7 @@ export function playSelectedCard(state: GameState): GameState {
   const deal = (amount: number) => {
     if (!target) return;
     const foe = enemies.find((enemy) => enemy.id === target.id)!;
-    const rawDamage = amount + (foe.exposed ? 2 : 0)
+    const rawDamage = amount + (state.inherited ?? 0) + (state.heirs?.includes(card.id) ? 4 : 0) + (foe.exposed ? 2 : 0)
       + (state.gifts.includes('ash') && card.effect === 'strike' && foe.hp < foe.maxHp ? 2 : 0)
       + (state.gifts.includes('thorn') && card.effect === 'bind' && (foe.exposed || foe.stunned) ? 2 : 0)
       + (state.gifts.includes('blood') && card.effect === 'rewrite' && state.thread > 0 ? 3 : 0)
@@ -336,7 +342,8 @@ export function playSelectedCard(state: GameState): GameState {
     case 'strike':
       {
       const wasExposed = Boolean(target?.exposed);
-      deal(card.power);
+      deal(card.power + (card.id === 'jason' && state.allies.length >= 4 ? 2 : 0)
+        + (card.id === 'clytemnestra' && state.will * 2 < state.maxWill ? 3 : 0));
       if (card.id === 'electra' && !wasExposed && target && target.hp > 0) enemies.find((enemy) => enemy.id === target.id)!.exposed = true;
       }
       break;
@@ -344,12 +351,14 @@ export function playSelectedCard(state: GameState): GameState {
       if (state.gifts.includes('seal')) thread += 1;
       if (supportAttack) deal(2);
       ward += card.power;
+      if (card.id === 'daedalus') thread++;
       if (card.id === 'hera') favor += 1;
       break;
     case 'mend':
       if (state.gifts.includes('flame')) ward += 2;
       if (supportAttack) deal(2);
       will = Math.min(state.maxWill, will + card.power);
+      if (card.id === 'andromache') ward += 2;
       if (card.id === 'persephone' && discard.length > 0) {
         const recoverIndex = discard.findIndex((id) => id !== card.id);
         if (recoverIndex >= 0) {
@@ -379,8 +388,8 @@ export function playSelectedCard(state: GameState): GameState {
         if (card.id === 'oedipus' && !wasExposed && target && target.hp > 0) enemies.find((enemy) => enemy.id === target.id)!.exposed = true;
         if (card.id === 'electra' && !wasExposed && target && target.hp > 0) enemies.find((enemy) => enemy.id === target.id)!.exposed = true;
       }
-      if (card.id === 'odysseus') burden = Math.max(0, burden - 1);
-      if (card.id === 'orpheus' && discard.length > 1) {
+      if (card.id === 'odysseus' || card.id === 'helen') burden = Math.max(0, burden - 1);
+      if ((card.id === 'orpheus' || card.id === 'mnemosyne') && discard.length > 1) {
         const recoverIndex = discard.findIndex((id) => id !== card.id);
         if (recoverIndex >= 0) hand.push(discard.splice(recoverIndex, 1)[0]);
       }
@@ -401,6 +410,7 @@ export function playSelectedCard(state: GameState): GameState {
         deal(card.power);
         const foe = enemies.find((enemy) => enemy.id === target.id)!;
         foe.stunned = true;
+        if (card.id === 'minos') foe.exposed = true;
       }
       break;
   }
@@ -535,6 +545,13 @@ export function endPlayerTurn(state: GameState): GameState {
   return closeEncounterIfWon(next);
 }
 
+export function readSecret(state: GameState): GameState {
+  if (!state.descent || state.screen !== 'scene' || state.secret) return state;
+  const enemies = state.enemies.map((enemy,i) => i ? enemy : {...enemy, range: 3, damage: enemy.damage+1});
+  return {...state, secret:true, enemies, actions:state.actions+2, thread:state.thread+2,
+    log:[depths[state.chapter].secret,...state.log]};
+}
+
 export function resolveStoryChoice(state: GameState, choice: 'mercy' | 'defiance' | 'reckoning' | 'rewrite' | 'accept'): GameState {
   let next = { ...state };
   if (choice === 'mercy') {
@@ -549,6 +566,20 @@ export function resolveStoryChoice(state: GameState, choice: 'mercy' | 'defiance
     next = { ...next, acceptances: next.acceptances + 2, favor: next.favor + 2 };
   }
 
+  if (state.descent) {
+    if (state.chapter === depths.length-1) {
+      const first = choice === 'rewrite'
+        ? 'In the morning a thousand ovens are warm. The first loaf is left on the step of a stranger.'
+        : 'Hector takes the first watch. At dawn a baker relieves him. Nobody kneels.';
+      const legacy = (state.inherited ?? 0) >= 3 ? 'The old throne follows you home. Tonight the village votes on who may sit there.' :
+        state.heirs?.length ? cardById(state.heirs[0]).name+' carries the first torch out of the dark.' : 'The bronze gate swings open in the wind.';
+      return {...next, screen:'ending', endingTitle:'The Age of Heroes', endingText:
+        'Zeus puts down the bolt. For the first time the sun rises without permission. '+first+' '+legacy};
+    }
+    if (choice === 'reckoning') next.inherited = (state.inherited ?? 0)+1;
+    if (choice === 'mercy') { next.maxWill += 4; next.will += 4; }
+    if (choice === 'defiance') { next.maxWill -= 3; next.bequest = true; }
+  }
   if (state.chapter === chapters.length - 1) {
     const ending = chooseEnding(next);
     return { ...next, screen: 'ending', endingTitle: ending.title, endingText: ending.text, log: [ending.title, ...next.log].slice(0, 5) };
@@ -573,7 +604,7 @@ export function recruitCard(state: GameState, id: string): GameState {
   const skin = rareSkinFor(id);
   const rareSkins = skin ? { ...state.rareSkins, [id]: skin } : state.rareSkins;
   const nextChapter = state.chapter + 1;
-  return beginChapter({ ...state, collection, rareSkins, recruitOptions: [] }, nextChapter, `${cardById(id).name} joins your reading. The next scene takes shape.`);
+  return beginChapter({ ...state, heirs:state.bequest ? [...(state.heirs ?? []),id] : state.heirs, bequest:false, collection, rareSkins, recruitOptions: [] }, nextChapter, `${cardById(id).name} joins your reading. The next scene takes shape.`);
 }
 
 function chooseEnding(state: GameState): { title: string; text: string } {

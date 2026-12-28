@@ -24,7 +24,15 @@ import vesper from './vesper.json';
 import palimpsest from './palimpsest.json';
 import deus from './deus.json';
 
+import pentimento from './pentimento.json';
+import primordial from './primordial.json';
+import vanguard from './vanguard.json';
+import rhapsody from './rhapsody.json';
 const themes: Record<string, string> = {
+  Vanguard: 'The Titans power the engines below. Above the clouds, their children learn to fly.',
+  Rhapsody: 'Nine stages. In two of them, a white lily rests on an empty chair.',
+  Pentimento: 'Six watercolours. Beneath each face, a life the city tried to paint over.',
+  Primordial: 'Before the first temples, the earth itself wore their faces.',
   'Anima Mundi': 'Feather, coral, velvet moss. The living world dresses its gods.',
   Vesper: 'The palace falls. Each guest wears what remains of a sacred relic.',
   Palimpsest: 'Above them, the old stories in pigment. Below, the same hands in silk.',
@@ -36,6 +44,10 @@ const themes: Record<string, string> = {
 };
 
 const collections = {
+  Vanguard: byCharacter(vanguard),
+  Rhapsody: byCharacter(rhapsody),
+  Pentimento: byCharacter(pentimento),
+  Primordial: byCharacter(primordial),
   'Mourning Star': byCharacter(newSets['Mourning Star']),
   'Mayfair': byCharacter(newSets['Mayfair']),
   'Hallowtide': byCharacter(newSets['Hallowtide']),
@@ -69,13 +81,12 @@ export function loadDream(): Wardrobe {
 export function Dream({ worn, change }: { worn: Wardrobe; change: (next: Wardrobe) => void }) {
   const [collection, select] = useState<keyof typeof collections>('Afterimage');
   const current: Skin[] = collections[collection];
-  // Eclipse reads as two rows: ivory and gold above, the burning city below.
-  const rows = collection === 'Eclipse'
-    ? [
-        { label: 'Reason', skins: current.filter(skin => 'aspect' in skin && skin.aspect === 'Reason') },
-        { label: 'Vengeance', skins: current.filter(skin => 'aspect' in skin && skin.aspect === 'Vengeance') },
-      ]
-    : [{ label: '', skins: current }];
+  const aspects = collection === 'Vanguard' ? ['Titan Depths', 'Sky Fleet']
+    : collection === 'Eclipse' ? ['Reason', 'Vengeance'] : [''];
+  const rows = aspects.map(label => ({
+    label,
+    skins: label ? current.filter(skin => 'aspect' in skin && skin.aspect === label) : current,
+  }));
   const [query, search] = useState('');
   const matches = (skin: Skin) => {
     const fields = [skin.film, lookup(skin.id).name];
@@ -124,7 +135,7 @@ export function Dream({ worn, change }: { worn: Wardrobe; change: (next: Wardrob
         <form method="dialog"><button>Back</button></form>
       </header>
       {themes[collection] && <div className="afterimage-credit theophany-credit">
-        <small>{signs.has(current[0].id) ? 'SIX ARCANA' : 'SIX PORTRAITS'}</small><h2>{collection}</h2>
+        <small>{signs.has(current[0].id) ? 'SIX ARCANA' : collection === 'Vanguard' ? 'THE ABYSS · LIMITED EDITION' : collection === 'Rhapsody' ? 'NINE PORTRAITS' : 'SIX PORTRAITS'}</small><h2>{collection}</h2>
         <p>{themes[collection]}</p>
       </div>}
       {collection === 'Phosphor' && <div className="afterimage-credit phosphor-credit">

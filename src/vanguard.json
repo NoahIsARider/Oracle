@@ -1,0 +1,86 @@
+[
+  {
+    "id": "charon",
+    "film": "Night Ferry",
+    "line": "The scanner counts every heartbeat. I still count the passengers.",
+    "image": "./skins/vanguard/charon.png",
+    "aspect": "Titan Depths"
+  },
+  {
+    "id": "persephone",
+    "film": "Seed Vault",
+    "line": "Six seeds kept the lights on all winter. I saved the seventh for the soil.",
+    "image": "./skins/vanguard/persephone.png",
+    "aspect": "Titan Depths"
+  },
+  {
+    "id": "asterius",
+    "film": "Breach",
+    "line": "I know how thick these walls are. I grew up listening through them.",
+    "image": "./skins/vanguard/asterius.png",
+    "aspect": "Titan Depths"
+  },
+  {
+    "id": "atlas",
+    "film": "Load Limit",
+    "line": "When I shift my weight, every star on your chart moves an inch.",
+    "image": "./skins/vanguard/atlas.png",
+    "aspect": "Titan Depths"
+  },
+  {
+    "id": "pandora",
+    "film": "Containment",
+    "line": "The last thing in the vessel is still asking for clearance.",
+    "image": "./skins/vanguard/pandora.png",
+    "aspect": "Titan Depths"
+  },
+  {
+    "id": "cronus",
+    "film": "The Last Second",
+    "line": "I stopped the clock the moment I heard my son take his first breath.",
+    "image": "./skins/vanguard/cronus.png",
+    "aspect": "Titan Depths"
+  },
+  {
+    "id": "icarus",
+    "film": "Ceiling Unknown",
+    "line": "The warning light came on. For a second I thought it was another sun.",
+    "image": "./skins/vanguard/icarus.png",
+    "aspect": "Sky Fleet"
+  },
+  {
+    "id": "ariadne",
+    "film": "Return Signal",
+    "line": "Follow the red line home. I’ll stay on the air until you see the harbour.",
+    "image": "./skins/vanguard/ariadne.png",
+    "aspect": "Sky Fleet"
+  },
+  {
+    "id": "ajax",
+    "film": "Breakwater",
+    "line": "I can hear them loading the last boat behind me. Take your time.",
+    "image": "./skins/vanguard/ajax.png",
+    "aspect": "Sky Fleet"
+  },
+  {
+    "id": "daedalus",
+    "film": "Flight Test",
+    "line": "I left the wing unfinished so he’d have to come back in the morning.",
+    "image": "./skins/vanguard/daedalus.png",
+    "aspect": "Sky Fleet"
+  },
+  {
+    "id": "atalanta",
+    "film": "Overdrive",
+    "line": "You’ll have to throw it faster. I caught the apple without breaking stride.",
+    "image": "./skins/vanguard/atalanta.png",
+    "aspect": "Sky Fleet"
+  },
+  {
+    "id": "bellerophon",
+    "film": "Cloudbreaker",
+    "line": "Above the last beacon I let go of the reins. He knew the way.",
+    "image": "./skins/vanguard/bellerophon.png",
+    "aspect": "Sky Fleet"
+  }
+]

@@ -11,7 +11,28 @@ export interface RoleCard {
   power: number;
 }
 
+export const newcomers: RoleCard[] = [
+  {"name":"Jason","id":"jason","epithet":"The Captain","fate":"A borrowed wind still has a price.","ability":"All Hands","effect":"strike","power":4,"description":"Deal 4 damage, plus 2 with at least four allies."},
+  {"name":"Daedalus","id":"daedalus","epithet":"The Maker","fate":"A door is a promise made by the architect.","ability":"Hidden Hinge","effect":"ward","power":3,"description":"Gain 3 Ward and 1 Thread."},
+  {"name":"Minos","id":"minos","epithet":"The Judge","fate":"The labyrinth had room for its maker.","ability":"Sentence","effect":"bind","power":2,"description":"Deal 2 damage, stun and expose the target."},
+  {"name":"Helen","id":"helen","epithet":"The Witness","fate":"No one asked what I saw from the wall.","ability":"Two Shores","effect":"insight","power":1,"description":"Gain 1 Favor and remove 1 Burden."},
+  {"name":"Clytemnestra","id":"clytemnestra","epithet":"The Waiting Queen","fate":"I kept the house exactly as he left it.","ability":"Homecoming","effect":"strike","power":5,"description":"Deal 5 damage, plus 3 below half Will."},
+  {"name":"Andromache","id":"andromache","epithet":"The Survivor","fate":"I know the weight of an empty helmet.","ability":"Last Embrace","effect":"mend","power":4,"description":"Restore 4 Will and gain 2 Ward."},
+  {"id":"cronus","name":"Cronus","epithet":"The Last Harvest","fate":"My father heard the same prophecy.","ability":"Sickle of Hours","effect":"bind","power":3,"description":"Deal 3 damage and stun."},
+  {"id":"rhea","name":"Rhea","epithet":"The Hidden Child","fate":"A stone once cried in my arms.","ability":"Swaddled Stone","effect":"ward","power":5,"description":"Gain 5 Ward."},
+  {"id":"prometheus","name":"Prometheus","epithet":"The Fire Thief","fate":"They counted the embers. They forgot the hands.","ability":"Stolen Flame","effect":"rewrite","power":8,"description":"Spend 1 Thread for 8 damage. Without it, deal 3 and gain 1 Burden."},
+  {"id":"atlas","name":"Atlas","epithet":"The Bearing Sky","fate":"Let me put it down for one dawn.","ability":"Firmament","effect":"ward","power":6,"description":"Gain 6 Ward."},
+  {"id":"gaia","name":"Gaia","epithet":"First Ground","fate":"Even the grave returns a seed.","ability":"Deep Roots","effect":"mend","power":5,"description":"Restore 5 Will."},
+  {"id":"mnemosyne","name":"Mnemosyne","epithet":"Mother of Memory","fate":"Name the dead before you count them.","ability":"Recall","effect":"insight","power":1,"description":"Recover a discarded card and gain 1 Favor."},
+  {"id":"perseus","name":"Perseus","epithet":"The Mirror","fate":"I survived by looking away.","ability":"Reflected Blade","effect":"strike","power":6,"description":"Deal 6 damage."},
+  {"id":"hector","name":"Hector","epithet":"The Tamer of Horses","fate":"My son knows me better without the helm.","ability":"City Wall","effect":"ward","power":5,"description":"Gain 5 Ward."},
+  {"id":"antigone","name":"Antigone","epithet":"The Sister","fate":"A handful of earth outranks a king.","ability":"Burial Rite","effect":"mend","power":5,"description":"Restore 5 Will."},
+  {"id":"pandora","name":"Pandora","epithet":"The Keeper","fate":"I heard one more breath under the lid.","ability":"Open the Jar","effect":"rewrite","power":9,"description":"Spend 1 Thread for 9 damage. Without it, deal 3 and gain 1 Burden."},
+  {"id":"atalanta","name":"Atalanta","epithet":"The Swift","fate":"I can hear the apple fall behind me.","ability":"Fleet Arrow","effect":"strike","power":5,"description":"Deal 5 damage."},
+  {"id":"bellerophon","name":"Bellerophon","epithet":"The Rider","fate":"The sky has no foothold.","ability":"Wingbeat","effect":"bind","power":3,"description":"Deal 3 damage and stun."},
+];
 export const cards: RoleCard[] = [
+  ...newcomers,
   { id: 'apollo', name: 'Apollo', epithet: 'The Clear Sight', fate: 'A truth revealed can still wound the one who sees it.', ability: 'Unclouded Sight', description: 'Read the enemy’s next intent. Draw a card and gain 1 Favor.', effect: 'insight', power: 1 },
   { id: 'athena', name: 'Athena', epithet: 'The Measured Hand', fate: 'Wisdom is the shape of a choice made before the blade falls.', ability: 'Aegis of Counsel', description: 'Raise a ward that absorbs 4 damage from the next enemy turn.', effect: 'ward', power: 4 },
   { id: 'aphrodite', name: 'Aphrodite', epithet: 'The Tender Bond', fate: 'Love binds as surely as law, and sometimes more gently.', ability: 'Golden Thread', description: 'Restore 4 Will and soften the burden carried by the party.', effect: 'mend', power: 4 },

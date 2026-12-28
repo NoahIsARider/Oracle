@@ -1,0 +1,56 @@
+[
+  {
+    "id": "helen",
+    "film": "Bubblegum Pop",
+    "line": "I blew a kiss to the front row. Every ship in the harbour sounded its horn.",
+    "image": "./skins/rhapsody/helen.png"
+  },
+  {
+    "id": "orpheus",
+    "film": "Blues Rock",
+    "line": "I keep eight bars open for the cello. The band knows to wait.",
+    "image": "./skins/rhapsody/orpheus.png"
+  },
+  {
+    "id": "echo",
+    "film": "Dream Pop",
+    "line": "I held the last note long enough to sing harmony with myself.",
+    "image": "./skins/rhapsody/echo.png"
+  },
+  {
+    "id": "apollo",
+    "film": "Jazz",
+    "line": "By the time I finished my solo, the sunlight had crossed the keys.",
+    "image": "./skins/rhapsody/apollo.png"
+  },
+  {
+    "id": "eurydice",
+    "film": "Chamber Music",
+    "line": "Eight bars of silence. Even here, I know where to come in.",
+    "image": "./skins/rhapsody/eurydice.png"
+  },
+  {
+    "id": "dionysus",
+    "film": "Disco",
+    "line": "Leave the mirror ball turning. There’s still one man dancing in his tie.",
+    "image": "./skins/rhapsody/dionysus.png"
+  },
+  {
+    "id": "jason",
+    "film": "Tropical House",
+    "line": "When the bass drops, a hundred strangers pull the same oar.",
+    "image": "./skins/rhapsody/jason.png"
+  },
+  {
+    "id": "minos",
+    "film": "Opera",
+    "line": "The court falls silent. For once I have to sing the sentence to myself.",
+    "image": "./skins/rhapsody/minos.png"
+  },
+  {
+    "id": "antigone",
+    "film": "Punk",
+    "line": "They struck my brother’s name from the bill. Now the whole room knows the chorus.",
+    "image": "./skins/rhapsody/antigone.png"
+  }
+]

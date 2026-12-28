@@ -1,0 +1,38 @@
+[
+  {
+    "id": "jason",
+    "film": "The Last Berth",
+    "line": "The men who brought me home are still waiting for their pay.",
+    "image": "./skins/pentimento/jason.png"
+  },
+  {
+    "id": "daedalus",
+    "film": "Load Bearing",
+    "line": "I left a little door in every wall. My son chose the roof.",
+    "image": "./skins/pentimento/daedalus.png"
+  },
+  {
+    "id": "minos",
+    "film": "The Tribunal",
+    "line": "I know the way out. That was never the question on trial.",
+    "image": "./skins/pentimento/minos.png"
+  },
+  {
+    "id": "helen",
+    "film": "Departure",
+    "line": "From the pier I could see the names of all the ships. None bore mine.",
+    "image": "./skins/pentimento/helen.png"
+  },
+  {
+    "id": "clytemnestra",
+    "film": "The Net",
+    "line": "I spent ten years mending the same net. He called it patience.",
+    "image": "./skins/pentimento/clytemnestra.png"
+  },
+  {
+    "id": "andromache",
+    "film": "Sunday Clothes",
+    "line": "I still turn the sleeves inside out to dry.",
+    "image": "./skins/pentimento/andromache.png"
+  }
+]

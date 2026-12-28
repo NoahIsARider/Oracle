@@ -1,0 +1,38 @@
+[
+  {
+    "id": "cronus",
+    "film": "The First Hour",
+    "line": "I made a circle of time so my children would come home.",
+    "image": "./skins/primordial/cronus.png"
+  },
+  {
+    "id": "rhea",
+    "film": "Mother of Mountains",
+    "line": "The first lullaby was the sound of stone against stone.",
+    "image": "./skins/primordial/rhea.png"
+  },
+  {
+    "id": "prometheus",
+    "film": "The Living Coal",
+    "line": "I opened a vein in the mountain. You called it fire.",
+    "image": "./skins/primordial/prometheus.png"
+  },
+  {
+    "id": "atlas",
+    "film": "The Vault",
+    "line": "When I breathe, the stars drift apart.",
+    "image": "./skins/primordial/atlas.png"
+  },
+  {
+    "id": "gaia",
+    "film": "The Green Veil",
+    "line": "Follow the river to the crease of my palm.",
+    "image": "./skins/primordial/gaia.png"
+  },
+  {
+    "id": "mnemosyne",
+    "film": "River of Names",
+    "line": "The first drop of rain still remembers where it fell.",
+    "image": "./skins/primordial/mnemosyne.png"
+  }
+]

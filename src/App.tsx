@@ -7,6 +7,26 @@ import {
   selectHandCard, shuffled, restoreRun, takeGift, cycleCard, type GameState,
 } from './game';
 
+import { depths } from './abyss';
+import { readSecret } from './game';
+let ambience: AudioContext | undefined;
+function soundGate(below:boolean) {
+  const ctx = ambience ??= new AudioContext();
+  if(ctx.state==='suspended') void ctx.resume();
+  const start = ctx.currentTime;
+  for (const hz of below ? [49,50,98,147] : [220,330,440,554,660]) {
+    const voice = ctx.createOscillator();
+    const envelope = ctx.createGain();
+    voice.frequency.setValueAtTime(hz,start);
+    voice.frequency.exponentialRampToValueAtTime(hz*(below?.75:1.003), start+2);
+    envelope.gain.setValueAtTime(0,start);
+    envelope.gain.linearRampToValueAtTime(below?.035:.012,start+.42);
+    envelope.gain.exponentialRampToValueAtTime(.0001,start+2);
+    voice.connect(envelope).connect(ctx.destination);
+    voice.start(start); voice.stop(start+2);
+  }
+}
+const BELOW = 'oracle.abyss.v1';
 const SAVE_KEY = 'oracle.the-thread-of-thebes.save.v1';
 // The Ancient Echoes are a DLC deck for the oracle reading. The switch is a
 // preference, never part of the run save, and it is on until it is turned off.
@@ -30,15 +50,16 @@ const bossIcons: Record<string, string> = {
   atropos: 'atropos', chorus: 'chorus',
 };
 function enemyImage(id: string, chapter: number) {
+  if (id.startsWith('abyss-')) return './enemies/'+id+'.png';
   const icon = chapter === 4 && id === 'vow' ? 'oath' : bossIcons[id];
   return icon ? `./icons/run/${icon}.png` : `./enemies/${id}.png`;
 }
 
 const publicAsset = (path: string) => `./${path}`;
 type FortuneCard = { id: string; name: string; label: string; image: string; upright: string; reversed: string; reversedDraw: boolean };
-const loadSaved = (): GameState | null => {
+const loadSaved = (below=false): GameState | null => {
   try {
-    const raw = localStorage.getItem(SAVE_KEY);
+    const raw = localStorage.getItem(below ? BELOW : SAVE_KEY);
     if (!raw) return null;
     const saved = JSON.parse(raw) as GameState & { version?: number };
     if ((saved.version ?? 1) < 2) {
@@ -61,6 +82,8 @@ function App() {
   const cardImage = (id: string) => worn[id] ?? original(id);
   const characterImage = (id: string, skins: Record<string,string>) => worn[id] ?? rare(id, skins);
   const [game, setGame] = useState<GameState>(() => returnToTitle());
+  const [down,setDown] = useState(false);
+  const [hasBelow,setBelow] = useState(() => Boolean(loadSaved(true)));
   const [hasSave, setHasSave] = useState(() => Boolean(loadSaved()));
   const [paused, setPaused] = useState(false);
   const [archiveReturn, setArchiveReturn] = useState<'title' | 'pause' | 'battle'>('title');
@@ -77,14 +100,15 @@ function App() {
     // the saved thread the title screen offers to continue.
     if (game.screen === 'fortune' || game.screen === 'archive') return;
     if (game.screen === 'title' && game.collection.length === 0) return;
-    localStorage.setItem(SAVE_KEY, JSON.stringify(game));
-    setHasSave(true);
+    localStorage.setItem(game.descent ? BELOW : SAVE_KEY, JSON.stringify(game));
+    if (game.descent) setBelow(true); else setHasSave(true);
   }, [game]);
 
-  const chapter = chapters[Math.min(game.chapter, chapters.length - 1)];
+  const chapter = (game.descent ? depths : chapters)[Math.min(game.chapter, chapters.length - 1)];
   const archiveCardCount = cards.length + minorArcana.length + classicArcana.length + ancientEchoes.length;
   const standardBackdrop = `backgrounds/${['thebes-gate-board.png', 'corinth-board.png', 'knossos-labyrinth.png', 'olympus.png', 'troy.png', 'delphi-inner-board.png'][game.chapter]}`;
-  const backdropPath = game.screen === 'title' ? 'backgrounds/eclipse-title.png'
+  const backdropPath = game.screen === 'title' ? 'backgrounds/abyss.png'
+    : game.descent && !['fortune','archive'].includes(game.screen) ? `backgrounds/depth-${game.chapter}.jpg`
     : game.screen === 'fortune'
     ? 'backgrounds/oracle-title-poster-mucha.png'
     : game.rareBackground && ['scene', 'battle'].includes(game.screen) ? `backgrounds/${game.rareBackground}` : standardBackdrop;
@@ -158,7 +182,7 @@ function App() {
   const chosenCardNames = useMemo(() => game.chosen.map((id) => cardById(id).name), [game.chosen]);
 
   return (
-    <div className={`game-root screen-${game.screen} chapter-${game.chapter}`}>
+    <div className={`game-root ${game.descent?'below':''} screen-${game.screen} chapter-${game.chapter}`}>
       <div className="world-backdrop" style={{ backgroundImage: `url("${publicAsset(backdropPath)}")` }} />
       <div className="world-vignette" />
       {(game.screen === 'title' || game.screen === 'archive') && <Dream worn={worn} change={change} />}
@@ -166,13 +190,15 @@ function App() {
       {game.screen === 'title' && (
         <section className="title-screen">
           <div className="title-copy">
-            <div className="title-mark">ECLIPSE <span>✦ 3.6.0</span></div>
+            <div className="title-mark">THE ABYSS <span>✦ 4.0.0</span></div>
             <h1>ORACLE</h1>
-            <p className="title-subtitle">The Thread of Thebes</p>
+            <p className="title-subtitle">The Age of Gods Draws to a Close</p>
             <div className="title-actions">
-              <button className="primary-action" onClick={begin}><span>Enter the Sanctuary</span><b>↗</b></button>
+              <button className="primary-action" onClick={() => {soundGate(false);setDown(false);begin()}}><span>Ascent · Olympus</span><b>↑</b></button>
+              <button className="primary-action deep" onClick={() => {soundGate(true);setDown(true);begin()}}><span>Descent · Tartarus</span><b>↓</b></button>
+              {hasBelow && <button className="quiet-action" onClick={() => {const save=loadSaved(true);if(save)setGame(save)}}>Continue Descent <span>↓</span></button>}
               <button className="quiet-action" onClick={openFortune}>Ask the Oracle <span>✦</span></button>
-              {hasSave && <button className="quiet-action" onClick={continueJourney}>Continue the Thread <span>→</span></button>}
+              {hasSave && <button className="quiet-action" onClick={continueJourney}>Continue Ascent <span>→</span></button>}
               <button className="quiet-action" onClick={() => openArchive('title')}>The Card Archive <span>⌘</span></button>
             </div>
           </div>
@@ -202,12 +228,12 @@ function App() {
 
       {choosing && <div className="modal-backdrop">
         <section className="run-pick" role="dialog" aria-label="Choose difficulty">
-          <div className="screen-kicker">SIX ACTS · ONE THREAD</div>
+          <div className="screen-kicker">{down?'DESCENT':'ASCENT'} · SIX ACTS</div>
           <h1>Choose your trial</h1>
           <div className="run-options">
             {(Object.keys(difficulties) as Difficulty[]).map(key => {
               const level = difficulties[key];
-              return <button key={key} onClick={() => { setChoosing(false); setGame(createNewGame(key)); }}>
+              return <button key={key} onClick={() => { setChoosing(false); setGame(createNewGame(key,down)); }}>
                 <img className="run-icon" src={`./icons/run/${key}.png`} alt="" /><b>{key}</b>
                 <span>{level.will} Will · +{level.recovery} between acts</span>
                 <p>{level.description}</p>
@@ -220,7 +246,7 @@ function App() {
 
       {game.screen === 'reading' && (
         <section className="reading-screen">
-          <div className="screen-kicker">The Delphic Sanctuary</div>
+          <div className="screen-kicker">{game.descent?'The Bronze Threshold':'The Delphic Sanctuary'}</div>
           <h1>{game.draftStep === 'destiny' ? 'Choose Your Fate' : 'Choose Two Companions'}</h1>
           <p className="screen-intro">
             {game.draftStep === 'destiny'
@@ -258,8 +284,9 @@ function App() {
             <p className="interlude-subtitle">{chapter.subtitle}</p>
             <p className="interlude-story">{chapter.opening}</p>
             <div className="interlude-objective">{chapter.objective}</div>
+            {game.descent && <div className="abyss-note">{game.secret ? depths[game.chapter].secret : <button className="quiet-action" onKeyDown={e=>e.stopPropagation()} onClick={e=>{e.stopPropagation(); update(readSecret)}}>Read the forbidden verse · +2 opening actions, +2 Thread · Boss gains range 3 and +1 damage</button>}</div>}
             <div className="encounter-note">{game.enemies.map(e =>
-              <span key={e.id}><img src={enemyImage(e.id,game.chapter)} alt="" />{e.name}{e.range === 2 ? ' · R2' : ''}</span>
+              <span key={e.id}><img src={enemyImage(e.id,game.chapter)} alt="" />{e.name}{(e.range ?? 1)>1 ? ' · R'+e.range : ''}</span>
             )}</div>
           </div>
         </section>
@@ -353,11 +380,11 @@ function App() {
 
       {game.screen === 'choice' && (
         <section className="story-choice-screen">
-          <div className="choice-art"><img src={cardImage(['oedipus', 'medea', 'ariadne', 'athena', 'cassandra', 'persephone'][Math.min(game.chapter, chapters.length - 1)])} alt="" /></div>
+          <div className="choice-art"><img src={cardImage(game.descent ? depths[game.chapter].portrait : ['oedipus', 'medea', 'ariadne', 'athena', 'cassandra', 'persephone'][Math.min(game.chapter, chapters.length - 1)])} alt="" /></div>
           <div className="choice-copy">
             <div className="screen-kicker">THE FIELD IS QUIET <i>✦</i> ACT {act} COMPLETE</div>
             <h1>{chapter.choiceTitle}</h1>
-            <p>{chapter.opening}</p>
+            <p>{game.descent ? chapter.subtitle : chapter.opening}</p>
             <div className="choice-options">{storyChoices.map((choice) => <button key={choice.kind} className="choice-option" onClick={() => update((state) => resolveStoryChoice(state, choice.kind as 'mercy' | 'defiance' | 'reckoning' | 'rewrite' | 'accept'))}><span className="choice-sigil">✦</span><span><b>{choice.title}</b><small>{choice.text}</small></span><i>→</i></button>)}</div>
           </div>
         </section>
@@ -367,7 +394,7 @@ function App() {
         <section className="run-pick">
           <div className="screen-kicker">ACT {act} · {game.difficulty} · {game.will}/{game.maxWill} WILL</div>
           <h1>Choose a blessing</h1>
-          <p>Keep one gift for the rest of this reading. Then recruit a companion.</p>
+          <p>{game.bequest ? 'Your recruit inherits +4 damage. Choose a gift first.' : 'Keep one gift for this reading. Then recruit a companion.'}</p>
           <div className="run-options">
             {game.offers.map(id => <button key={id} onClick={() => update(state => takeGift(state,id))}>
               <img className="run-icon" src={`./icons/run/${id}.png`} alt="" /><b>{gifts[id][0]}</b><p>{gifts[id][1]}</p>
