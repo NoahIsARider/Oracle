@@ -1,6 +1,6 @@
 # Oracle · The Abyss
 
-**Version 4.0.0**
+**Version 4.1.0**
 
 **A turn-based tarot board game about fate, will, and the cost of choosing.**
 
@@ -9,6 +9,26 @@ Draw a Fate card, pick two companions, and lead them through six acts of Greek t
 <img src="docs/screens/abyss-title.png" alt="The Abyss · Olympus above Tartarus" width="100%">
 
 Choose **Ascent** to continue the original six acts or **Descent** to follow the Titans into Tartarus. Each path keeps its own save. Eighteen new characters join the deck. Each has a companion portrait.
+
+### Four collections · 24 portraits
+
+Open **Card Skins → Character** to compare every portrait of one hero across collections. Search by series or title, equip a portrait or restore the original.
+
+**Opus**
+
+<img src="public/skins/opus/clytemnestra.png" alt="clytemnestra · Judith I" width="16%"><img src="public/skins/opus/electra.png" alt="electra · Madame X" width="16%"><img src="public/skins/opus/hypnos.png" alt="hypnos · Flaming June" width="16%"><img src="public/skins/opus/medusa.png" alt="medusa · Medusa" width="16%"><img src="public/skins/opus/mnemosyne.png" alt="mnemosyne · Mnemosyne" width="16%"><img src="public/skins/opus/patroclus.png" alt="patroclus · The Fallen Angel" width="16%">
+
+**Apocrypha**
+
+<img src="public/skins/apocrypha/chaos.png" alt="chaos · Before the First Word" width="16%"><img src="public/skins/apocrypha/eris.png" alt="eris · The Wedding Gospel" width="16%"><img src="public/skins/apocrypha/hecate.png" alt="hecate · The Order of Silence" width="16%"><img src="public/skins/apocrypha/medea.png" alt="medea · The Black Fleet" width="16%"><img src="public/skins/apocrypha/oedipus.png" alt="oedipus · The Witness" width="16%"><img src="public/skins/apocrypha/scylla.png" alt="scylla · Our Lady of the Strait" width="16%">
+
+**Eden**
+
+<img src="public/skins/eden/hector.png" alt="hector · The Quiet Gate" width="16%"><img src="public/skins/eden/prometheus.png" alt="prometheus · The Last Ember" width="16%"><img src="public/skins/eden/andromache.png" alt="andromache · The First Morning" width="16%"><img src="public/skins/eden/perseus.png" alt="perseus · The Mirror Road" width="16%"><img src="public/skins/eden/odysseus.png" alt="odysseus · Beyond Ithaca" width="16%"><img src="public/skins/eden/theseus.png" alt="theseus · A Thread at Dusk" width="16%">
+
+**Wunderkammer**
+
+<img src="public/skins/wunderkammer/circe.png" alt="circe · The Perfumer" width="16%"><img src="public/skins/wunderkammer/hephaestus.png" alt="hephaestus · The Metalsmith" width="16%"><img src="public/skins/wunderkammer/penelope.png" alt="penelope · The Couturière" width="16%"><img src="public/skins/wunderkammer/megaera.png" alt="megaera · The Equestrian" width="16%"><img src="public/skins/wunderkammer/nyx.png" alt="nyx · The Astronomer" width="16%"><img src="public/skins/wunderkammer/heracles.png" alt="heracles · The Heavyweight" width="16%">
 
 ### Vanguard · The Abyss limited edition
 

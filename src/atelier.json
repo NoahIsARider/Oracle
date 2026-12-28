@@ -1,0 +1,160 @@
+{
+  "Apocrypha": [
+    {
+      "id": "oedipus",
+      "film": "The Witness",
+      "line": "I covered my eyes. The next morning every line in my palms could see.",
+      "image": "./skins/apocrypha/oedipus.png"
+    },
+    {
+      "id": "hecate",
+      "film": "The Order of Silence",
+      "line": "At the fork, all three roads took a vow. Only the dogs still speak.",
+      "image": "./skins/apocrypha/hecate.png"
+    },
+    {
+      "id": "scylla",
+      "film": "Our Lady of the Strait",
+      "line": "For every ship that passes safely, someone comes down to light a candle.",
+      "image": "./skins/apocrypha/scylla.png"
+    },
+    {
+      "id": "medea",
+      "film": "The Black Fleet",
+      "line": "I poured the sea back into the cup. Two little coats still hung by the door.",
+      "image": "./skins/apocrypha/medea.png"
+    },
+    {
+      "id": "chaos",
+      "film": "Before the First Word",
+      "line": "I pulled one thread loose. A thousand years of prayer came undone.",
+      "image": "./skins/apocrypha/chaos.png"
+    },
+    {
+      "id": "eris",
+      "film": "The Wedding Gospel",
+      "line": "I never said a word. The apple read the vows.",
+      "image": "./skins/apocrypha/eris.png"
+    }
+  ],
+  "Wunderkammer": [
+    {
+      "id": "circe",
+      "film": "The Perfumer",
+      "line": "Try it on your wrist. The last note is whatever you keep hidden.",
+      "image": "./skins/wunderkammer/circe.png"
+    },
+    {
+      "id": "hephaestus",
+      "film": "The Metalsmith",
+      "line": "I left the hammer marks in the lapel. That is where I signed it.",
+      "image": "./skins/wunderkammer/hephaestus.png"
+    },
+    {
+      "id": "penelope",
+      "film": "The Couturière",
+      "line": "Pull the blue thread and the whole collection becomes tomorrow’s work.",
+      "image": "./skins/wunderkammer/penelope.png"
+    },
+    {
+      "id": "megaera",
+      "film": "The Equestrian",
+      "line": "The whip stays in my hand. They remember the sound.",
+      "image": "./skins/wunderkammer/megaera.png"
+    },
+    {
+      "id": "nyx",
+      "film": "The Astronomer",
+      "line": "It took the light a thousand years to reach the hem.",
+      "image": "./skins/wunderkammer/nyx.png"
+    },
+    {
+      "id": "heracles",
+      "film": "The Heavyweight",
+      "line": "Twelve rounds. My father still calls it practice.",
+      "image": "./skins/wunderkammer/heracles.png"
+    }
+  ],
+  "Opus": [
+    {
+      "id": "clytemnestra",
+      "film": "Judith I",
+      "line": "He noticed the gold. He never noticed how heavy it was.",
+      "author": "Gustav Klimt",
+      "image": "./skins/opus/clytemnestra.png"
+    },
+    {
+      "id": "electra",
+      "film": "Madame X",
+      "line": "They asked me to take off my mourning clothes. I had the silk made up in black.",
+      "author": "John Singer Sargent",
+      "image": "./skins/opus/electra.png"
+    },
+    {
+      "id": "hypnos",
+      "film": "Flaming June",
+      "line": "I closed my eyes for a moment. The whole afternoon came to rest beside me.",
+      "author": "Frederic Leighton",
+      "image": "./skins/opus/hypnos.png"
+    },
+    {
+      "id": "medusa",
+      "film": "Medusa",
+      "line": "That hand on the rim is the first to touch me without turning away.",
+      "author": "Caravaggio",
+      "image": "./skins/opus/medusa.png"
+    },
+    {
+      "id": "mnemosyne",
+      "film": "Mnemosyne",
+      "line": "Hold the cup steady. I can still see his face in the light.",
+      "author": "Dante Gabriel Rossetti",
+      "image": "./skins/opus/mnemosyne.png"
+    },
+    {
+      "id": "patroclus",
+      "film": "The Fallen Angel",
+      "line": "I wore his armour into battle. Let this one tear be mine.",
+      "author": "Alexandre Cabanel",
+      "image": "./skins/opus/patroclus.png"
+    }
+  ],
+  "Eden": [
+    {
+      "id": "hector",
+      "film": "The Quiet Gate",
+      "line": "For the first time, I stood at the gate and let everyone through.",
+      "image": "./skins/eden/hector.png"
+    },
+    {
+      "id": "prometheus",
+      "film": "The Last Ember",
+      "line": "Look down the mountain. Every light is a fire I no longer have to carry.",
+      "image": "./skins/eden/prometheus.png"
+    },
+    {
+      "id": "andromache",
+      "film": "The First Morning",
+      "line": "He slept through the fall of the gods. When he wakes, I’ll tell him where we’re going.",
+      "image": "./skins/eden/andromache.png"
+    },
+    {
+      "id": "perseus",
+      "film": "The Mirror Road",
+      "line": "I turned the shield towards the last light and counted the families behind me.",
+      "image": "./skins/eden/perseus.png"
+    },
+    {
+      "id": "odysseus",
+      "film": "Beyond Ithaca",
+      "line": "I know the way home. Tonight I’ll follow the smallest sail.",
+      "image": "./skins/eden/odysseus.png"
+    },
+    {
+      "id": "theseus",
+      "film": "A Thread at Dusk",
+      "line": "Keep hold of the thread until the last child is out. Then let it go.",
+      "image": "./skins/eden/theseus.png"
+    }
+  ]
+}

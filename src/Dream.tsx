@@ -26,9 +26,14 @@ import deus from './deus.json';
 
 import pentimento from './pentimento.json';
 import primordial from './primordial.json';
+import atelier from './atelier.json';
 import vanguard from './vanguard.json';
 import rhapsody from './rhapsody.json';
 const themes: Record<string, string> = {
+  Opus: 'Six paintings, six lives caught in the instant before the story changes.',
+  Eden: 'The gods are gone. At dawn and dusk, the living write the first lines of a new epic.',
+  Apocrypha: 'Six forbidden gospels survived in the margins of a single prayer book.',
+  Wunderkammer: 'Six trades, six silhouettes. A private showing after the museum closes.',
   Vanguard: 'The Titans power the engines below. Above the clouds, their children learn to fly.',
   Rhapsody: 'Nine stages. In two of them, a white lily rests on an empty chair.',
   Pentimento: 'Six watercolours. Beneath each face, a life the city tried to paint over.',
@@ -44,6 +49,10 @@ const themes: Record<string, string> = {
 };
 
 const collections = {
+  Opus: atelier.Opus,
+  Eden: atelier.Eden,
+  Apocrypha: byCharacter(atelier.Apocrypha),
+  Wunderkammer: atelier.Wunderkammer,
   Vanguard: byCharacter(vanguard),
   Rhapsody: byCharacter(rhapsody),
   Pentimento: byCharacter(pentimento),
@@ -69,6 +78,18 @@ const skins: Skin[] = Object.values(collections).flat();
 
 const collectionNames = Object.keys(collections) as (keyof typeof collections)[];
 
+const seriesOf = new Map<Skin, string>();
+const portraits = new Map<string, Skin[]>();
+for (const title of collectionNames) {
+  for (const skin of collections[title]) {
+    seriesOf.set(skin, title);
+    if (signs.has(skin.id)) continue;
+    if (!portraits.has(skin.id)) portraits.set(skin.id, []);
+    portraits.get(skin.id)!.push(skin);
+  }
+}
+const characters = [...portraits.keys()].sort((a,b) => lookup(a).name.localeCompare(lookup(b).name, 'en'));
+
 type Wardrobe = Record<string, string>;
 const key = 'oracle.dream.v1';
 export function loadDream(): Wardrobe {
@@ -80,8 +101,9 @@ export function loadDream(): Wardrobe {
 
 export function Dream({ worn, change }: { worn: Wardrobe; change: (next: Wardrobe) => void }) {
   const [collection, select] = useState<keyof typeof collections>('Afterimage');
-  const current: Skin[] = collections[collection];
-  const aspects = collection === 'Vanguard' ? ['Titan Depths', 'Sky Fleet']
+  const [hero, setHero] = useState('');
+  const current: Skin[] = hero ? portraits.get(hero)! : collections[collection];
+  const aspects = hero ? [''] : collection === 'Vanguard' ? ['Titan Depths', 'Sky Fleet']
     : collection === 'Eclipse' ? ['Reason', 'Vengeance'] : [''];
   const rows = aspects.map(label => ({
     label,
@@ -90,6 +112,7 @@ export function Dream({ worn, change }: { worn: Wardrobe; change: (next: Wardrob
   const [query, search] = useState('');
   const matches = (skin: Skin) => {
     const fields = [skin.film, lookup(skin.id).name];
+    if (hero) fields.push(seriesOf.get(skin)!);
     if ('author' in skin) fields.push(skin.author);
     const normalize = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').replaceAll('’', "'").toLowerCase();
     return normalize(fields.join(' ')).includes(normalize(query.trim()));
@@ -116,24 +139,38 @@ export function Dream({ worn, change }: { worn: Wardrobe; change: (next: Wardrob
     <button className="dream-open" onClick={() => document.querySelector<HTMLDialogElement>('#dream')?.showModal()}>✧ CARD SKINS</button>
     <dialog id="dream" onClose={() => { show(null); search(''); }}>
       <header>
-        <button className="series-trigger" popoverTarget="series">✧　{collection}　▾</button>
+        <button className="series-trigger" popoverTarget="series">✧　{hero ? 'Series' : collection}　▾</button>
+        <button className="hero-trigger" popoverTarget="characters">♙　{hero ? lookup(hero).name : 'Character'}　▾</button>
+        <div id="characters" popover="auto">
+          <h3>Gods &amp; Heroes</h3>
+          {characters.map(id => <button key={id} aria-pressed={hero === id} onClick={e => {
+            setHero(id); search('');
+            document.getElementById('characters')?.hidePopover();
+            e.currentTarget.closest('dialog')?.scrollTo(0,0);
+          }}>{lookup(id).name}<span>{portraits.get(id)!.length}</span></button>)}
+        </div>
         <div id="series" popover="auto">
           {[false,true].map(divination => <section key={String(divination)}>
             <h3>{divination ? 'Divination' : 'Gods & Heroes'}</h3>
             {collectionNames.filter(k => signs.has(collections[k][0].id) === divination).map(k =>
-              <button key={k} aria-pressed={collection === k} onClick={e => {
-                select(k); search('');
+              <button key={k} aria-pressed={!hero && collection === k} onClick={e => {
+                setHero(''); select(k); search('');
                 document.getElementById('series')?.hidePopover();
                 e.currentTarget.closest('dialog')?.scrollTo(0,0);
               }}>{k}<span>{collections[k].length}</span></button>)}
           </section>)}
         </div>
         <strong>{current.length} skins · {current.filter(f => worn[f.id] === f.image).length}/{new Set(current.map(f => f.id)).size} equipped</strong>
-        <input value={query} placeholder={signs.has(current[0].id) ? 'Title or card' : collection in themes ? 'Title or character' : collection === 'Theophany' ? 'Deity or character' : collection === 'Phosphor' ? 'Series or character' : collection === 'Evergreen' ? 'Book, author or character' : collection === 'Eclipse' ? 'Title or character' : 'Film or character'} onChange={e => search(e.target.value)} />
-        <button onClick={equipSet}>Equip Set</button>
+        <input value={query} placeholder={hero ? 'Series or title' : signs.has(current[0].id) ? 'Title or card' : collection in themes ? 'Title or character' : collection === 'Theophany' ? 'Deity or character' : collection === 'Phosphor' ? 'Series or character' : collection === 'Evergreen' ? 'Book, author or character' : collection === 'Eclipse' ? 'Title or character' : 'Film or character'} onChange={e => search(e.target.value)} />
+        {hero ? <button disabled={!worn[hero]} onClick={() => {
+          const next = {...worn}; delete next[hero]; equip(next);
+        }}>Restore Original</button> : <button onClick={equipSet}>Equip Set</button>}
         <button onClick={() => equip({})}>Reset All Skins</button>
         <form method="dialog"><button>Back</button></form>
       </header>
+      {hero ? <div className="afterimage-credit theophany-credit">
+        <small>ALL SERIES</small><h2>{lookup(hero).name}</h2>
+      </div> : <>
       {themes[collection] && <div className="afterimage-credit theophany-credit">
         <small>{signs.has(current[0].id) ? 'SIX ARCANA' : collection === 'Vanguard' ? 'THE ABYSS · LIMITED EDITION' : collection === 'Rhapsody' ? 'NINE PORTRAITS' : 'SIX PORTRAITS'}</small><h2>{collection}</h2>
         <p>{themes[collection]}</p>
@@ -168,14 +205,16 @@ export function Dream({ worn, change }: { worn: Wardrobe; change: (next: Wardrob
           <p>Three award-winning portraits from Afterimage and Dreamcatcher.</p>
         </div>
       )}
+      </>}
+      {!current.some(matches) && <p role="status">No matching skins.</p>}
       {rows.map(row => (
         <section key={row.label || collection} className="dream-row">
           {row.label && <h3 className="dream-row-title">{row.label}</h3>}
-          <div className={collection === 'Kallisti' ? 'dream-grid kallisti-grid' : collection === 'Eclipse' || collection === 'Theophany' || collection in themes || collection === 'Phosphor' ? 'dream-grid eclipse-grid' : 'dream-grid'}>
+          <div className={hero ? 'dream-grid eclipse-grid' : collection === 'Kallisti' ? 'dream-grid kallisti-grid' : collection === 'Eclipse' || collection === 'Theophany' || collection in themes || collection === 'Phosphor' ? 'dream-grid eclipse-grid' : 'dream-grid'}>
             {row.skins.filter(matches).map(f =>
               <article key={f.image}>
                 <button onClick={() => show(f)}><img loading="lazy" src={f.image} alt={lookup(f.id).name} />
-                  <small>{lookup(f.id).name}</small>{f.film}
+                  <small>{hero ? seriesOf.get(f) : lookup(f.id).name}</small>{f.film}
                   {'author' in f && <em className="book-author">{f.author}</em>}</button>
                 <button aria-pressed={worn[f.id] === f.image} onClick={() => toggle(f)}>{worn[f.id] === f.image ? '✓ Equipped' : 'Equip'}</button>
               </article>)}
@@ -191,7 +230,7 @@ export function Dream({ worn, change }: { worn: Wardrobe; change: (next: Wardrob
         {'author' in preview && <em className="book-author">{preview.author}</em>}
         <p>{preview.line}</p>
         <button onClick={e => { e.stopPropagation(); toggle(preview); }}>{worn[preview.id] === preview.image ? 'Remove' : 'Equip'}</button>
-        <button>Back to Collection</button>
+        <button>{hero ? 'Back to Character' : 'Back to Collection'}</button>
       </div>}
     </dialog>
   </>;
