@@ -45,7 +45,33 @@ Backrooms, Pearl, Men (2022), Enemy, Incendies and Apocalypse Now join the colle
 
 ![Eighteen new character cards](docs/screens/abyss-cast.jpg)
 
+### Descent · Six battlefields
+
 In Descent, reading a forbidden verse grants two opening actions and two Thread. The ruler gains range three and one extra damage. After victory, inherit the power, release its keeper or give up maximum Will to strengthen your next recruit.
+
+#### I · The Bronze Gate
+
+<img src="docs/screens/abyss-act1.jpg" alt="Descent battle in TARTARUS" width="100%">
+
+#### II · The Forgotten Sea
+
+<img src="docs/screens/abyss-act2.jpg" alt="Descent battle in THE OUTER RIVER" width="100%">
+
+#### III · The First Fire
+
+<img src="docs/screens/abyss-act3.jpg" alt="Descent battle in THE CAUCASUS BELOW" width="100%">
+
+#### IV · The Weight of Heaven
+
+<img src="docs/screens/abyss-act4.jpg" alt="Descent battle in WESTERN PILLARS" width="100%">
+
+#### V · The Devouring Father
+
+<img src="docs/screens/abyss-act5.jpg" alt="Descent battle in THE HALL OF HOURS" width="100%">
+
+#### VI · The Last God
+
+<img src="docs/screens/abyss-act6.jpg" alt="Descent battle in BENEATH THE THRONE" width="100%">
 
 ## Download
 
