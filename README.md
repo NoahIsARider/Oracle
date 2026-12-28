@@ -21,9 +21,7 @@ Open **Card Skins → Vanguard** to equip all twelve. The first row draws power 
 
 Nine performers take the stage. Look for the same empty chair at Orpheus’s midnight guitar solo and Eurydice’s morning recital.
 
-<img src="public/skins/rhapsody/helen.png" alt="helen" width="21%"><img src="public/skins/rhapsody/orpheus.png" alt="orpheus" width="21%"><img src="public/skins/rhapsody/echo.png" alt="echo" width="21%"><br>
-<img src="public/skins/rhapsody/apollo.png" alt="apollo" width="21%"><img src="public/skins/rhapsody/eurydice.png" alt="eurydice" width="21%"><img src="public/skins/rhapsody/dionysus.png" alt="dionysus" width="21%"><br>
-<img src="public/skins/rhapsody/jason.png" alt="jason" width="21%"><img src="public/skins/rhapsody/minos.png" alt="minos" width="21%"><img src="public/skins/rhapsody/antigone.png" alt="antigone" width="21%"><br>
+<img src="public/skins/rhapsody/helen.png" alt="helen" width="11%"><img src="public/skins/rhapsody/orpheus.png" alt="orpheus" width="11%"><img src="public/skins/rhapsody/echo.png" alt="echo" width="11%"><img src="public/skins/rhapsody/apollo.png" alt="apollo" width="11%"><img src="public/skins/rhapsody/eurydice.png" alt="eurydice" width="11%"><img src="public/skins/rhapsody/dionysus.png" alt="dionysus" width="11%"><img src="public/skins/rhapsody/jason.png" alt="jason" width="11%"><img src="public/skins/rhapsody/minos.png" alt="minos" width="11%"><img src="public/skins/rhapsody/antigone.png" alt="antigone" width="11%">
 
 ### Primordial
 
