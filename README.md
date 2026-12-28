@@ -1,6 +1,6 @@
 # Oracle · The Abyss
 
-**Version 4.1.1**
+**Version 4.2.0**
 
 **A turn-based tarot board game about fate, will, and the cost of choosing.**
 
@@ -9,6 +9,14 @@ Draw a Fate card, pick two companions, and lead them through six acts of Greek t
 <img src="docs/screens/abyss-title.png" alt="The Abyss · Olympus above Tartarus" width="100%">
 
 Choose **Ascent** to continue the original six acts or **Descent** to follow the Titans into Tartarus. Each path keeps its own save. Eighteen new characters join the deck. Each has a companion portrait.
+
+### MUSE · 18 covers
+
+Open **Card Skins → MUSE** to explore three issues, each with six covers and six original lines. Equip a single portrait or the complete set.
+
+<img src="public/skins/muse/hera.png" alt="hera · Iridescence" width="16%"><img src="public/skins/muse/athena.png" alt="athena · The Cut" width="16%"><img src="public/skins/muse/medusa.png" alt="medusa · Eye Contact" width="16%"><img src="public/skins/muse/artemis.png" alt="artemis · Silver Arc" width="16%"><img src="public/skins/muse/persephone.png" alt="persephone · Two Seasons" width="16%"><img src="public/skins/muse/cassandra.png" alt="cassandra · Double Exposure" width="16%"><br>
+<img src="public/skins/muse/heracles.png" alt="heracles · Lionheart" width="16%"><img src="public/skins/muse/hermes.png" alt="hermes · In Transit" width="16%"><img src="public/skins/muse/hades.png" alt="hades · Last Light" width="16%"><img src="public/skins/muse/achilles.png" alt="achilles · Red Leather" width="16%"><img src="public/skins/muse/patroclus.png" alt="patroclus · Close Knit" width="16%"><img src="public/skins/muse/dionysus.png" alt="dionysus · After Hours" width="16%"><br>
+<img src="public/skins/muse/helen.png" alt="helen · Mother of Pearl" width="16%"><img src="public/skins/muse/jason.png" alt="jason · Golden Fleece" width="16%"><img src="public/skins/muse/antigone.png" alt="antigone · One White Flower" width="16%"><img src="public/skins/muse/atalanta.png" alt="atalanta · Starting Line" width="16%"><img src="public/skins/muse/bellerophon.png" alt="bellerophon · Updraft" width="16%"><img src="public/skins/muse/atlas.png" alt="atlas · The Bearing Sky" width="16%">
 
 ### Four collections · 24 portraits
 

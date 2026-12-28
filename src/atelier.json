@@ -1,4 +1,114 @@
 {
+  "MUSE": [
+    {
+      "id": "hera",
+      "film": "Iridescence",
+      "line": "I gave the peacock a hundred eyes. I kept the one that sees through him.",
+      "image": "./skins/muse/hera.png"
+    },
+    {
+      "id": "athena",
+      "film": "The Cut",
+      "line": "I moved my chair an inch. From here I can see the whole board.",
+      "image": "./skins/muse/athena.png"
+    },
+    {
+      "id": "medusa",
+      "film": "Eye Contact",
+      "line": "Hold still. I want to remember the first man who looked me in the eye.",
+      "image": "./skins/muse/medusa.png"
+    },
+    {
+      "id": "artemis",
+      "film": "Silver Arc",
+      "line": "A breath before I let go, the moon and my bow were the same shape.",
+      "image": "./skins/muse/artemis.png"
+    },
+    {
+      "id": "persephone",
+      "film": "Two Seasons",
+      "line": "Mother, I chose the lining myself. You can only see it when I turn.",
+      "image": "./skins/muse/persephone.png"
+    },
+    {
+      "id": "cassandra",
+      "film": "Double Exposure",
+      "line": "The woman in the glass has already seen the fire. I still have time to wake the city.",
+      "image": "./skins/muse/cassandra.png"
+    },
+    {
+      "id": "heracles",
+      "film": "Lionheart",
+      "line": "Come closer. The soft side of the lion is on the inside.",
+      "image": "./skins/muse/heracles.png"
+    },
+    {
+      "id": "hermes",
+      "film": "In Transit",
+      "line": "I could have made it in a heartbeat. You smiled, so I took the long way.",
+      "image": "./skins/muse/hermes.png"
+    },
+    {
+      "id": "hades",
+      "film": "Last Light",
+      "line": "I keep a little daylight between the doors until I hear her footsteps.",
+      "image": "./skins/muse/hades.png"
+    },
+    {
+      "id": "achilles",
+      "film": "Red Leather",
+      "line": "They promised me a name that would last forever. I liked the way you said it better.",
+      "image": "./skins/muse/achilles.png"
+    },
+    {
+      "id": "patroclus",
+      "film": "Close Knit",
+      "line": "I knew him by the sound of his armor. I loved him best when he took it off.",
+      "image": "./skins/muse/patroclus.png"
+    },
+    {
+      "id": "dionysus",
+      "film": "After Hours",
+      "line": "The music stopped an hour ago. Whose pulse are we dancing to?",
+      "image": "./skins/muse/dionysus.png"
+    },
+    {
+      "id": "helen",
+      "film": "Mother of Pearl",
+      "line": "They counted every sail. Did anyone see which way I was looking?",
+      "image": "./skins/muse/helen.png"
+    },
+    {
+      "id": "jason",
+      "film": "Golden Fleece",
+      "line": "I brought the fleece home. For years I woke to the sound of oars.",
+      "image": "./skins/muse/jason.png"
+    },
+    {
+      "id": "antigone",
+      "film": "One White Flower",
+      "line": "The king had the last word. I had a handful of earth.",
+      "image": "./skins/muse/antigone.png"
+    },
+    {
+      "id": "atalanta",
+      "film": "Starting Line",
+      "line": "This time I wore the gold. Let him try to catch me.",
+      "image": "./skins/muse/atalanta.png"
+    },
+    {
+      "id": "bellerophon",
+      "film": "Updraft",
+      "line": "For one glorious moment I forgot which of us had wings.",
+      "image": "./skins/muse/bellerophon.png"
+    },
+    {
+      "id": "atlas",
+      "film": "The Bearing Sky",
+      "line": "When I shift my weight, sailors correct their course.",
+      "image": "./skins/muse/atlas.png"
+    }
+  ],
   "Apocrypha": [
     {
       "id": "oedipus",

@@ -30,6 +30,7 @@ import atelier from './atelier.json';
 import vanguard from './vanguard.json';
 import rhapsody from './rhapsody.json';
 const themes: Record<string, string> = {
+  MUSE: 'Three issues. Eighteen portraits. A myth caught in the light.',
   Opus: 'Six paintings, six lives caught in the instant before the story changes.',
   Eden: 'The gods are gone. At dawn and dusk, the living write the first lines of a new epic.',
   Apocrypha: 'Six forbidden gospels survived in the margins of a single prayer book.',
@@ -49,6 +50,7 @@ const themes: Record<string, string> = {
 };
 
 const collections = {
+  MUSE: atelier.MUSE,
   Opus: atelier.Opus,
   Eden: atelier.Eden,
   Apocrypha: byCharacter(atelier.Apocrypha),
@@ -172,7 +174,7 @@ export function Dream({ worn, change }: { worn: Wardrobe; change: (next: Wardrob
         <small>ALL SERIES</small><h2>{lookup(hero).name}</h2>
       </div> : <>
       {themes[collection] && <div className="afterimage-credit theophany-credit">
-        <small>{signs.has(current[0].id) ? 'SIX ARCANA' : collection === 'Vanguard' ? 'THE ABYSS · LIMITED EDITION' : collection === 'Rhapsody' ? 'NINE PORTRAITS' : 'SIX PORTRAITS'}</small><h2>{collection}</h2>
+        <small>{signs.has(current[0].id) ? 'SIX ARCANA' : collection === 'Vanguard' ? 'THE ABYSS · LIMITED EDITION' : collection === 'MUSE' ? 'EIGHTEEN PORTRAITS' : collection === 'Rhapsody' ? 'NINE PORTRAITS' : 'SIX PORTRAITS'}</small><h2>{collection}</h2>
         <p>{themes[collection]}</p>
       </div>}
       {collection === 'Phosphor' && <div className="afterimage-credit phosphor-credit">
