@@ -32,10 +32,10 @@ Open **Card Skins → Character** to compare every portrait of one hero across c
 
 ### Vanguard · The Abyss limited edition
 
-Open **Card Skins → Vanguard** to equip all twelve. The first row draws power from the Titan engines under Tartarus. The second guards the skies above Olympus.
+Open **Card Skins → Vanguard** to equip all twelve. The first row guards the skies above Olympus. The second draws power from the Titan engines under Tartarus.
 
-<img src="public/skins/vanguard/charon.png" alt="charon" width="16%"><img src="public/skins/vanguard/persephone.png" alt="persephone" width="16%"><img src="public/skins/vanguard/asterius.png" alt="asterius" width="16%"><img src="public/skins/vanguard/atlas.png" alt="atlas" width="16%"><img src="public/skins/vanguard/pandora.png" alt="pandora" width="16%"><img src="public/skins/vanguard/cronus.png" alt="cronus" width="16%"><br>
 <img src="public/skins/vanguard/icarus.png" alt="icarus" width="16%"><img src="public/skins/vanguard/ariadne.png" alt="ariadne" width="16%"><img src="public/skins/vanguard/ajax.png" alt="ajax" width="16%"><img src="public/skins/vanguard/daedalus.png" alt="daedalus" width="16%"><img src="public/skins/vanguard/atalanta.png" alt="atalanta" width="16%"><img src="public/skins/vanguard/bellerophon.png" alt="bellerophon" width="16%"><br>
+<img src="public/skins/vanguard/charon.png" alt="charon" width="16%"><img src="public/skins/vanguard/persephone.png" alt="persephone" width="16%"><img src="public/skins/vanguard/asterius.png" alt="asterius" width="16%"><img src="public/skins/vanguard/atlas.png" alt="atlas" width="16%"><img src="public/skins/vanguard/pandora.png" alt="pandora" width="16%"><img src="public/skins/vanguard/cronus.png" alt="cronus" width="16%"><br>
 
 ### Rhapsody
 
