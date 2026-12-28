@@ -1,0 +1,154 @@
+{
+  "Mourning Star": [
+    {
+      "id": "achilles",
+      "image": "./skins/mourningstar/achilles.png",
+      "film": "Last Light",
+      "line": "The arrow arrived long ago. My light is still on its way."
+    },
+    {
+      "id": "aphrodite",
+      "image": "./skins/mourningstar/aphrodite.png",
+      "film": "Venus Rising",
+      "line": "Even here, the tides turn when I pass."
+    },
+    {
+      "id": "cassandra",
+      "image": "./skins/mourningstar/cassandra.png",
+      "film": "Unheard Signal",
+      "line": "By the time they see the star go dark, the city will be ash."
+    },
+    {
+      "id": "melinoe",
+      "image": "./skins/mourningstar/melinoe.png",
+      "film": "Binary Night",
+      "line": "One half of me rises while the other haunts the earth."
+    },
+    {
+      "id": "nemesis",
+      "image": "./skins/mourningstar/nemesis.png",
+      "film": "Equal Orbit",
+      "line": "I gave the falling star its weight back."
+    },
+    {
+      "id": "zagreus",
+      "image": "./skins/mourningstar/zagreus.png",
+      "film": "Return",
+      "line": "Every orbit brings me home against my will."
+    }
+  ],
+  "Mayfair": [
+    {
+      "id": "ace-swords",
+      "image": "./skins/mayfair/ace-swords.png",
+      "film": "First Cut",
+      "line": "One clean stroke, and the road lay open."
+    },
+    {
+      "id": "king-pentacles",
+      "image": "./skins/mayfair/king-pentacles.png",
+      "film": "The Orchard",
+      "line": "I count my fortune in the trees that outlive me."
+    },
+    {
+      "id": "knight-cups",
+      "image": "./skins/mayfair/knight-cups.png",
+      "film": "A Messenger",
+      "line": "I rode all night without spilling a word."
+    },
+    {
+      "id": "queen-wands",
+      "image": "./skins/mayfair/queen-wands.png",
+      "film": "The Sun Garden",
+      "line": "Even the shadows turn to face her."
+    },
+    {
+      "id": "two-cups",
+      "image": "./skins/mayfair/two-cups.png",
+      "film": "A Promise",
+      "line": "We drank to the same future."
+    },
+    {
+      "id": "two-swords",
+      "image": "./skins/mayfair/two-swords.png",
+      "film": "Still Water",
+      "line": "For one breath, neither choice was lost."
+    }
+  ],
+  "Hallowtide": [
+    {
+      "id": "ace-wands",
+      "image": "./skins/hallowtide/ace-wands.png",
+      "film": "The Puppeteer",
+      "line": "The theatre was empty when the strings began to move."
+    },
+    {
+      "id": "page-cups",
+      "image": "./skins/hallowtide/page-cups.png",
+      "film": "A Whisper",
+      "line": "The fish told me where the ceiling used to be."
+    },
+    {
+      "id": "three-cups",
+      "image": "./skins/hallowtide/three-cups.png",
+      "film": "Midnight Toast",
+      "line": "We raised three cups. A fourth voice answered."
+    },
+    {
+      "id": "three-swords",
+      "image": "./skins/hallowtide/three-swords.png",
+      "film": "Loose Thread",
+      "line": "I pulled a thread and found your profile."
+    },
+    {
+      "id": "three-wands",
+      "image": "./skins/hallowtide/three-wands.png",
+      "film": "The Crossing",
+      "line": "The ship came back without the wind."
+    },
+    {
+      "id": "two-pentacles",
+      "image": "./skins/hallowtide/two-pentacles.png",
+      "film": "The Juggler",
+      "line": "If I stop, both will fall."
+    }
+  ],
+  "Chroma": [
+    {
+      "id": "high-priestess",
+      "image": "./skins/chroma/high-priestess.png",
+      "film": "The Seal",
+      "line": "The last page bound my lips."
+    },
+    {
+      "id": "lovers",
+      "image": "./skins/chroma/lovers.png",
+      "film": "The Leap",
+      "line": "We let go of the ground together."
+    },
+    {
+      "id": "strength",
+      "image": "./skins/chroma/strength.png",
+      "film": "A Quiet Roar",
+      "line": "I rested my brow against the roar."
+    },
+    {
+      "id": "death",
+      "image": "./skins/chroma/death.png",
+      "film": "White Wings",
+      "line": "What the blade missed took wing."
+    },
+    {
+      "id": "tower",
+      "image": "./skins/chroma/tower.png",
+      "film": "The Rupture",
+      "line": "The sky entered through a hairline crack."
+    },
+    {
+      "id": "star",
+      "image": "./skins/chroma/star.png",
+      "film": "The Spring",
+      "line": "I poured until the sky appeared below."
+    }
+  ]
+}

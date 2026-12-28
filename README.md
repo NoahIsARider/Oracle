@@ -1,6 +1,6 @@
 # Oracle · Eclipse
 
-**Version 3.5.0**
+**Version 3.6.0**
 
 **A turn-based tarot board game about fate, will, and the cost of choosing.**
 
@@ -13,6 +13,34 @@ Draw a Fate card, pick two companions, and lead them through six acts of Greek t
 [**Latest public release for Windows**](https://github.com/NoahIsARider/Oracle/releases/latest) is one portable executable. Download it, run it, keep it anywhere. No installer and no account.
 
 The same game runs in a browser through the Vite dev server. See [Running it](#running-it).
+
+## New card collections
+
+Open **Card Skins** and expand the collection name. Choose a portrait or a divination card to compare it with the original. **Equip Set** applies the current collection. Divination skins appear in readings and the archive.
+
+### Mourning Star
+
+The gods have gone ahead of their light.
+
+![Mourning Star](docs/screens/mourningstar.jpg)
+
+### Mayfair
+
+Six stories from the first days of May.
+
+![Mayfair](docs/screens/mayfair.jpg)
+
+### Hallowtide
+
+A Halloween edition. Six tales best read after dark.
+
+![Hallowtide](docs/screens/hallowtide.jpg)
+
+### Chroma
+
+Six classic arcana in vermilion and ultramarine.
+
+![Chroma](docs/screens/chroma.jpg)
 
 ## Deus Ex Machina
 

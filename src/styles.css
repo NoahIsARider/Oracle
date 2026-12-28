@@ -692,3 +692,14 @@ html, body, #root { min-width: 800px; min-height: 600px; }
 .book-author { display:block; color:#ddc497; font-size:.9em; margin-top:.25em; }
 .eclipse-grid { grid-template-columns:repeat(6,minmax(0,1fr)); }
 .dream-row-title { margin:.8rem 1rem 0; text-align:center; font:400 clamp(1rem,1.5vw,1.5rem) Georgia,serif; letter-spacing:.22em; text-transform:uppercase; color:#f4e5c6; }
+
+*::-webkit-scrollbar {width:10px;height:10px}
+*::-webkit-scrollbar-track,*::-webkit-scrollbar-corner {background:#161319}
+*::-webkit-scrollbar-thumb {background:linear-gradient(90deg,#896437,#ecc687,#956e40);border:2px solid #161319;border-radius:9px}
+*::-webkit-scrollbar-button {display:none}
+#dream .series-trigger {anchor-name:--series-trigger;min-width:14rem;border:1px solid #c2995c;background:linear-gradient(#332b28,#17151c);color:#ffe1a0}
+#series {position:fixed;position-anchor:--series-trigger;inset:auto;top:anchor(bottom);left:anchor(left);margin:5px 0 0;width:min(23rem,84vw);max-height:65vh;overflow:auto;padding:12px;background:radial-gradient(ellipse at top,#393028,#13131e 70%);color:#edca85;border:3px double #ac894e;box-shadow:0 18px 48px #000c}
+#series h3 {font:small-caps 1.15rem Georgia;text-align:center;letter-spacing:.12em;margin:.45rem}
+#series h3::before,#series h3::after {content:" ✧ "}
+#dream #series button {display:flex;justify-content:space-between;width:100%;padding:.4rem .9rem;border:0;border-bottom:1px solid #a889502e}
+#series span {opacity:.7;font-size:.9em}

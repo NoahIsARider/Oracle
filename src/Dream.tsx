@@ -1,5 +1,8 @@
 import { useState } from 'react';
-import { cardById } from './data';
+import { cardById, minorArcana, classicArcana } from './data';
+import newSets from './newSets.json';
+const signs = new Map([...minorArcana, ...classicArcana].map(c => [c.id, c]));
+const lookup = (id: string) => signs.get(id) ?? cardById(id);
 
 import { cardImage as original } from './game';
 import theophany from './theophany.json';
@@ -13,7 +16,7 @@ import kallisti from './kallisti.json';
 
 // Keep each character's first skin as the default for Equip Set.
 function byCharacter<T extends { id: string }>(skins: T[]) {
-  return [...skins].sort((a, b) => cardById(a.id).name.localeCompare(cardById(b.id).name, 'en'));
+  return [...skins].sort((a, b) => lookup(a.id).name.localeCompare(lookup(b.id).name, 'en'));
 }
 
 import anima from './anima.json';
@@ -25,10 +28,18 @@ const themes: Record<string, string> = {
   'Anima Mundi': 'Feather, coral, velvet moss. The living world dresses its gods.',
   Vesper: 'The palace falls. Each guest wears what remains of a sacred relic.',
   Palimpsest: 'Above them, the old stories in pigment. Below, the same hands in silk.',
+  'Mourning Star': "The gods have gone ahead of their light.",
+  'Mayfair': "Six stories from the first days of May.",
+  'Hallowtide': "A Halloween edition. Six tales best read after dark.",
+  'Chroma': "Six classic arcana in vermilion and ultramarine.",
   'Deus Ex Machina': 'The gods were dead. For centuries, the machines received our prayers in silence. Then we offered flesh, and the statues drew breath.',
 };
 
 const collections = {
+  'Mourning Star': byCharacter(newSets['Mourning Star']),
+  'Mayfair': byCharacter(newSets['Mayfair']),
+  'Hallowtide': byCharacter(newSets['Hallowtide']),
+  'Chroma': byCharacter(newSets['Chroma']),
   Dreamcatcher: byCharacter(dream),
   Afterimage: byCharacter(cinema),
   Kallisti: byCharacter(kallisti),
@@ -67,7 +78,7 @@ export function Dream({ worn, change }: { worn: Wardrobe; change: (next: Wardrob
     : [{ label: '', skins: current }];
   const [query, search] = useState('');
   const matches = (skin: Skin) => {
-    const fields = [skin.film, cardById(skin.id).name];
+    const fields = [skin.film, lookup(skin.id).name];
     if ('author' in skin) fields.push(skin.author);
     const normalize = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').replaceAll('’', "'").toLowerCase();
     return normalize(fields.join(' ')).includes(normalize(query.trim()));
@@ -94,17 +105,26 @@ export function Dream({ worn, change }: { worn: Wardrobe; change: (next: Wardrob
     <button className="dream-open" onClick={() => document.querySelector<HTMLDialogElement>('#dream')?.showModal()}>✧ CARD SKINS</button>
     <dialog id="dream" onClose={() => { show(null); search(''); }}>
       <header>
-        {collectionNames.map(key =>
-          <button key={key} aria-pressed={collection === key}
-            onClick={() => { select(key); search(''); }}>{key}</button>)}
+        <button className="series-trigger" popoverTarget="series">✧　{collection}　▾</button>
+        <div id="series" popover="auto">
+          {[false,true].map(divination => <section key={String(divination)}>
+            <h3>{divination ? 'Divination' : 'Gods & Heroes'}</h3>
+            {collectionNames.filter(k => signs.has(collections[k][0].id) === divination).map(k =>
+              <button key={k} aria-pressed={collection === k} onClick={e => {
+                select(k); search('');
+                document.getElementById('series')?.hidePopover();
+                e.currentTarget.closest('dialog')?.scrollTo(0,0);
+              }}>{k}<span>{collections[k].length}</span></button>)}
+          </section>)}
+        </div>
         <strong>{current.length} skins · {current.filter(f => worn[f.id] === f.image).length}/{new Set(current.map(f => f.id)).size} equipped</strong>
-        <input value={query} placeholder={collection in themes ? 'Title or character' : collection === 'Theophany' ? 'Deity or character' : collection === 'Phosphor' ? 'Series or character' : collection === 'Evergreen' ? 'Book, author or character' : collection === 'Eclipse' ? 'Title or character' : 'Film or character'} onChange={e => search(e.target.value)} />
+        <input value={query} placeholder={signs.has(current[0].id) ? 'Title or card' : collection in themes ? 'Title or character' : collection === 'Theophany' ? 'Deity or character' : collection === 'Phosphor' ? 'Series or character' : collection === 'Evergreen' ? 'Book, author or character' : collection === 'Eclipse' ? 'Title or character' : 'Film or character'} onChange={e => search(e.target.value)} />
         <button onClick={equipSet}>Equip Set</button>
         <button onClick={() => equip({})}>Reset All Skins</button>
         <form method="dialog"><button>Back</button></form>
       </header>
       {themes[collection] && <div className="afterimage-credit theophany-credit">
-        <small>SIX PORTRAITS</small><h2>{collection}</h2>
+        <small>{signs.has(current[0].id) ? 'SIX ARCANA' : 'SIX PORTRAITS'}</small><h2>{collection}</h2>
         <p>{themes[collection]}</p>
       </div>}
       {collection === 'Phosphor' && <div className="afterimage-credit phosphor-credit">
@@ -143,8 +163,8 @@ export function Dream({ worn, change }: { worn: Wardrobe; change: (next: Wardrob
           <div className={collection === 'Kallisti' ? 'dream-grid kallisti-grid' : collection === 'Eclipse' || collection === 'Theophany' || collection in themes || collection === 'Phosphor' ? 'dream-grid eclipse-grid' : 'dream-grid'}>
             {row.skins.filter(matches).map(f =>
               <article key={f.image}>
-                <button onClick={() => show(f)}><img loading="lazy" src={f.image} alt={cardById(f.id).name} />
-                  <small>{cardById(f.id).name}</small>{f.film}
+                <button onClick={() => show(f)}><img loading="lazy" src={f.image} alt={lookup(f.id).name} />
+                  <small>{lookup(f.id).name}</small>{f.film}
                   {'author' in f && <em className="book-author">{f.author}</em>}</button>
                 <button aria-pressed={worn[f.id] === f.image} onClick={() => toggle(f)}>{worn[f.id] === f.image ? '✓ Equipped' : 'Equip'}</button>
               </article>)}
@@ -153,10 +173,10 @@ export function Dream({ worn, change }: { worn: Wardrobe; change: (next: Wardrob
       ))}
       {preview && <div className="dream-preview" onClick={() => show(null)}>
         <div className="dream-pair">
-          <img src={original(preview.id)} alt={cardById(preview.id).name + ' · Original'} />
+          <img src={signs.get(preview.id)?.image ?? original(preview.id)} alt={lookup(preview.id).name + ' · Original'} />
           <img src={preview.image} alt={preview.film} />
         </div>
-        <strong>{cardById(preview.id).name} · {preview.film}</strong>
+        <strong>{lookup(preview.id).name} · {preview.film}</strong>
         {'author' in preview && <em className="book-author">{preview.author}</em>}
         <p>{preview.line}</p>
         <button onClick={e => { e.stopPropagation(); toggle(preview); }}>{worn[preview.id] === preview.image ? 'Remove' : 'Equip'}</button>
