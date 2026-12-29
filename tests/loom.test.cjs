@@ -130,3 +130,14 @@ test('24 different guardians, 31 shop heroes, 12 starters',()=>{
  assert(guardians.every(id=>l.all.includes(id)))
  assert.equal(l.all.filter(id=>!l.route(id)&&!l.starters.includes(id)).length,31)
 })
+
+test('achievement claims persist, require progress and pay once',()=>{
+ const b=l.fresh()
+ assert.equal(l.claim(b,'Witch'),b)
+ b.paths[0].wins=1
+ const paid=l.claim(b,'Witch')
+ assert.equal(paid.pearls,10)
+ const restored=JSON.parse(JSON.stringify(paid))
+ assert.equal(l.claim(restored,'Witch'),restored)
+ assert.equal(l.claim(restored,'above'),restored)
+})

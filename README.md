@@ -28,6 +28,12 @@ Choose any of four difficulties. Each guardian grants one specific hero on first
 
 Two consecutive duplicates guarantee a missing portrait on the next draw while any remain. No timers or daily caps. In Story, watch for alternate objectives such as holding the three marked altars or escorting the first hero.
 
+### Achievements
+
+Open **The Loom → Achievements** to check twelve milestones. Claim moon pearls once per milestone. Career and collection milestones use existing progress. Story milestones register when you reach a successful ending in this version.
+
+![Achievements](docs/screens/achievements5.jpg)
+
 ## The Abyss · 4.2.0
 
 **A turn-based tarot board game about fate, will, and the cost of choosing.**

@@ -116,6 +116,8 @@ function App() {
     if (game.screen === 'title' && game.collection.length === 0) return;
     const stamp=(game.journeyId??'old')+'-'+game.chapter
     const side=game.descent?'below':'above'
+    if(game.screen==='ending'&&game.endingTitle!=='The Thread Breaks'&&!book.endings?.includes(side))
+      commit({...book,endings:[...(book.endings??[]),side]})
     if(game.screen==='choice'&&book.paid?.[side]!==stamp)
       commit({...book,pearls:book.pearls+15,paid:{...book.paid,[side]:stamp}})
     localStorage.setItem(scoped(game.descent ? BELOW : SAVE_KEY), JSON.stringify(game));

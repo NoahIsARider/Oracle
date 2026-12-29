@@ -20,7 +20,7 @@ export type Trial={
  stores:number[], power:number, rerolls:number, ended:string, last:string, tier:number
 }
 export type Book={
- display?:number[], light?:number, duplicates?:number, pearls:number, paid?:Record<string,string>, version:1, gold:number, owned:string[], deck:string[], skins:string[], stars:string[],
+ display?:number[], light?:number, claimed?:string[], endings?:string[], duplicates?:number, pearls:number, paid?:Record<string,string>, version:1, gold:number, owned:string[], deck:string[], skins:string[], stars:string[],
  paths:{xp:number,wins:number,perfect:number,trial?:Trial}[]
 }
 export function fresh(full=false):Book{
@@ -242,3 +242,21 @@ function finish(next:Book,i:number,won:boolean,perfect:boolean){
  return next
 }
 
+
+export function milestones(b:Book){
+ const wins=b.paths.reduce((sum,p)=>sum+p.wins,0)
+ return [
+ ...paths.map(([name],i)=>({id:name,title:name,icon:i*4+3,goal:1,count:b.paths[i].wins,label:'victory',reward:10})),
+ {id:'trials',title:'The Long Road',icon:13,goal:24,count:wins,label:'trial wins',reward:50},
+ {id:'perfect',title:'Without a Flaw',icon:7,goal:1,count:b.paths.reduce((s,p)=>s+p.perfect,0),label:'perfect win',reward:20},
+ {id:'heroes',title:'Full Circle',icon:16,goal:all.length,count:b.owned.length,label:'heroes',reward:100},
+ {id:'portrait',title:'The Curator',icon:26,goal:12,count:b.skins.length,label:'portraits',reward:35},
+ {id:'above',title:'Beyond Olympus',icon:24,goal:1,count:Number(b.endings?.includes('above')??false),label:'Ascent ending',reward:50},
+ {id:'below',title:'Out of Darkness',icon:25,goal:1,count:Number(b.endings?.includes('below')??false),label:'Descent ending',reward:50}
+ ]
+}
+export function claim(b:Book,id:string):Book{
+ const item=milestones(b).find(m=>m.id===id)
+ if(!item||item.count<item.goal||b.claimed?.includes(id))return b
+ return {...b,pearls:b.pearls+item.reward,claimed:[...(b.claimed??[]),id]}
+}

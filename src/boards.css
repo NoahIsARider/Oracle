@@ -21,3 +21,13 @@
 .passage>i{position:absolute;transition:left .5s}
 .board3>div:nth-child(2),.board2>div:last-child{font-size:1.65em}
 .board5>div{min-height:8cqw;background:repeating-linear-gradient(transparent 0 1em,#ba9b6288 1em calc(1em + 1px))}
+
+.accolades{display:grid;grid-template-columns:repeat(4,1fr);gap:1vw;width:min(90%,1100px);margin:auto}
+.loom .accolades button{display:grid;grid-template-columns:35% 65%;align-items:center;gap:.4em 0;background:linear-gradient(130deg,#09142cf5,#352431fa);padding:1em .4em;border:3px double #b49a60;color:#ffe2a5;font-size:clamp(14px,1.2vw,21px);min-height:18vh}
+.loom .accolades button:disabled{opacity:1}
+.accolades button:disabled .artifact{filter:saturate(.55)}
+.accolades .artifact{grid-row:1/4;width:90%;margin:auto}
+.accolades progress{width:85%;accent-color:#d6ac63;height:.6em;margin:auto}
+.accolades button div{grid-column:1/-1}
+.loom .accolades button:enabled{background:#59331f;box-shadow:0 0 14px #ffe09477}
+@media(max-width:850px){.accolades{grid-template-columns:repeat(2,1fr)}}

@@ -2,7 +2,7 @@ import {Artifact} from './Artifact'
 import {Coin,Icon,Pearl} from './Sigil';
 import {useState,useEffect,useRef} from 'react'
 import {cards,cardById} from './data'
-import {talents,paths,arts,estates,arenas,art,aim,rounds,rival,strength,rhyme,blow,start,play,boons,events,coins,moons,rune,route,toggleDeck,type Book,type Trial} from './loom'
+import {talents,paths,arts,estates,arenas,art,aim,rounds,rival,strength,rhyme,blow,start,play,claim,milestones,boons,events,coins,moons,rune,route,toggleDeck,type Book,type Trial} from './loom'
 
 import './loom.css'
 
@@ -39,6 +39,8 @@ export function Loom({book:b,commit,image,close}:Props){
  const p=b.paths[page],t=p?.trial,path=paths[page]
  const [level,setLevel]=useState(0)
  const tier=t&&!t.ended?t.tier:level
+ const goals=milestones(b)
+ const ready=goals.filter(m=>m.count>=m.goal&&!b.claimed?.includes(m.id)).length
  const guardian=path?.[4].split(' ')[tier]
  const prize=guardian&&!b.owned.includes(guardian)?guardian:null
  const go=(i:number)=>{show(i);dialog.current?.scrollTo(0,0)}
@@ -52,10 +54,15 @@ export function Loom({book:b,commit,image,close}:Props){
  return <dialog className={t&&!t.ended?"loom in-trial":"loom"} data-path={page} ref={dialog} onCancel={close}>
  <header><button onClick={()=>page===-1?close():go(-1)}>← {page===-1?'Title':'Paths'}</button>
  <strong><Coin n={b.gold}/>　<Pearl n={b.pearls}/></strong>
+ <button onClick={()=>go(9)}>Achievements{ready?' · '+ready:''}</button>
  <button aria-pressed={page===6} onClick={()=>go(6)}>Tarot pack · {b.deck.length}</button>
  <button onClick={close}>Close</button></header>
  <main key={page}>{path&&<div className="echo-wall"><Vista i={page}/></div>}
- {page===-1?<><small>ORACLE　/　THE LOOM OF STARS</small>
+ {page===9?<><small>THE LOOM　·　{goals.filter(m=>m.count>=m.goal).length} / {goals.length}</small><h1>Achievements</h1>
+ <div className="accolades">{goals.map(m=><button key={m.id} disabled={m.count<m.goal||b.claimed?.includes(m.id)} onClick={()=>commit(claim(b,m.id))}>
+ <Artifact id={m.icon}/><b>{m.title}</b><span>{Math.min(m.goal,m.count)} / {m.goal} {m.label}</span>
+ <progress max={m.goal} value={m.count}/><div>{b.claimed?.includes(m.id)?'✓ Claimed':<>{m.count>=m.goal?'Claim ':''}<Pearl n={m.reward}/></>}</div>
+ </button>)}</div></>:page===-1?<><small>ORACLE　/　THE LOOM OF STARS</small>
  <h1>Six paths, one destiny</h1>
  <p>Play your tarot pack to challenge a guardian. Keep unplayed cards. Each difficulty unlocks a different hero. Replay for stardust and pearls. All paths share one collection.</p>
  <div className="paths">{paths.map(([name,title],i)=>{
