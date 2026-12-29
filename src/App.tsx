@@ -1,3 +1,9 @@
+import {Bazaar} from './Bazaar'
+import {Pearl} from './Sigil'
+import {Coin,Icon} from './Sigil';
+import { Loom } from './LoomView';
+import {prior,scoped,readBook,saveBook,testing} from './profile';
+import {buy,type Book} from './loom';
 import { difficulties, gifts, type Difficulty } from './run';
 import { Fragment, useEffect, useMemo, useState, type FormEvent } from 'react';
 import { ancientEchoes, cards, chapters, cardById, classicArcana, echoHouse, echoHouses, minorArcana, type ClassicArcana, type EchoCard, type RoleCard } from './data';
@@ -59,7 +65,7 @@ const publicAsset = (path: string) => `./${path}`;
 type FortuneCard = { id: string; name: string; label: string; image: string; upright: string; reversed: string; reversedDraw: boolean };
 const loadSaved = (below=false): GameState | null => {
   try {
-    const raw = localStorage.getItem(below ? BELOW : SAVE_KEY);
+    const raw = prior(below ? BELOW : SAVE_KEY);
     if (!raw) return null;
     const saved = JSON.parse(raw) as GameState & { version?: number };
     if ((saved.version ?? 1) < 2) {
@@ -78,10 +84,18 @@ const loadSaved = (below=false): GameState | null => {
 import { Dream, loadDream } from './Dream';
 
 function App() {
+  const [book,setBook]=useState(readBook);
+  const [loom,openLoom]=useState(false);
+  const [panel,show]=useState("")
+  function commit(next:Book){
+    try {saveBook(next); setBook(next); return true}
+    catch {alert('Unable to save. Free some storage and try again.'); return false}
+  }
   const [worn, change] = useState(loadDream);
   const cardImage = (id: string) => worn[id] ?? original(id);
   const characterImage = (id: string, skins: Record<string,string>) => worn[id] ?? rare(id, skins);
   const [game, setGame] = useState<GameState>(() => returnToTitle());
+  const [choosing, setChoosing] = useState(false);
   const [down,setDown] = useState(false);
   const [hasBelow,setBelow] = useState(() => Boolean(loadSaved(true)));
   const [hasSave, setHasSave] = useState(() => Boolean(loadSaved()));
@@ -100,14 +114,18 @@ function App() {
     // the saved thread the title screen offers to continue.
     if (game.screen === 'fortune' || game.screen === 'archive') return;
     if (game.screen === 'title' && game.collection.length === 0) return;
-    localStorage.setItem(game.descent ? BELOW : SAVE_KEY, JSON.stringify(game));
+    const stamp=(game.journeyId??'old')+'-'+game.chapter
+    const side=game.descent?'below':'above'
+    if(game.screen==='choice'&&book.paid?.[side]!==stamp)
+      commit({...book,pearls:book.pearls+15,paid:{...book.paid,[side]:stamp}})
+    localStorage.setItem(scoped(game.descent ? BELOW : SAVE_KEY), JSON.stringify(game));
     if (game.descent) setBelow(true); else setHasSave(true);
   }, [game]);
 
   const chapter = (game.descent ? depths : chapters)[Math.min(game.chapter, chapters.length - 1)];
   const archiveCardCount = cards.length + minorArcana.length + classicArcana.length + ancientEchoes.length;
   const standardBackdrop = `backgrounds/${['thebes-gate-board.png', 'corinth-board.png', 'knossos-labyrinth.png', 'olympus.png', 'troy.png', 'delphi-inner-board.png'][game.chapter]}`;
-  const backdropPath = game.screen === 'title' ? 'backgrounds/abyss.png'
+  const backdropPath = game.screen === 'title' ? choosing && down ? 'backgrounds/abyss.png' : 'loom/title.png'
     : game.descent && !['fortune','archive'].includes(game.screen) ? `backgrounds/depth-${game.chapter}.jpg`
     : game.screen === 'fortune'
     ? 'backgrounds/oracle-title-poster-mucha.png'
@@ -148,7 +166,7 @@ function App() {
 
   const update = (fn: (state: GameState) => GameState) => setGame((state) => fn(state));
   const act = ['I', 'II', 'III', 'IV', 'V', 'VI'][game.chapter];
-  const [choosing, setChoosing] = useState(false);
+
   const begin = () => { setPaused(false); setChoosing(true); };
   const openFortune = () => { setFortuneQuestion(''); setFortuneDraw(null); setGame((state) => ({ ...state, screen: 'fortune' })); };
   const toggleEchoDeck = () => { const next = !echoDeck; saveEchoDeck(next); setEchoDeck(next); };
@@ -185,21 +203,45 @@ function App() {
     <div className={`game-root ${game.descent?'below':''} screen-${game.screen} chapter-${game.chapter}`}>
       <div className="world-backdrop" style={{ backgroundImage: `url("${publicAsset(backdropPath)}")` }} />
       <div className="world-vignette" />
-      {(game.screen === 'title' || game.screen === 'archive') && <Dream worn={worn} change={change} />}
+      {panel&&<div className={'baz '+panel} role="dialog" aria-modal="true" onKeyDown={e=>{if(e.key==='Escape')show('')}}>
+       <button autoFocus onClick={()=>show('')}>← Title</button> <strong><Coin n={book.gold}/>　<Pearl n={book.pearls}/></strong>
+       {panel==='shop'?<Bazaar b={book} commit={commit} image={original}/>: [false,true].map(d=>{
+         const saved=(d?hasBelow:hasSave)?loadSaved(d):null
+         const i=saved?.chapter??0
+         const places=d?depths:chapters
+         // Each waypoint stores x, y and the incoming cubic Bézier controls.
+         const stops=d?[
+           [55,56,''],[69,64,'62 57 61 66'],[60,74,'81 61 71 73'],
+           [39,67,'47 76 55 65'],[30,81,'20 69 44 76'],[14,89,'23 86 17 78']
+         ] as const:[
+           [39,46,''],[32,35,'50 40 22 42'],[53,33,'39 28 46 40'],
+           [65,23,'58 27 56 20'],[74,31,'76 24 63 35'],[82,11,'87 26 71 18']
+         ] as const
+         const trail=stops.map(([x,y,c])=>(c?'C'+c+' ':'M')+x+' '+y).join(' ')
+         return <Fragment key={Number(d)}>
+         <svg viewBox="0 0 100 100" preserveAspectRatio="none" style={{position:"absolute",inset:0,width:"100%",height:"100%",pointerEvents:"none"}}><path d={trail} fill="none" stroke="#ffdf9f" strokeWidth=".52" opacity=".76"/><path d={trail} fill="none" stroke="#702710" strokeWidth=".29" strokeLinecap="round" strokeDasharray=".55 .55"/></svg>
+         {places.map((place,j)=><button className="stop" style={{left:stops[j][0]+'%',top:stops[j][1]+'%'}} key={j} disabled={j!==i} title={place.place} onClick={()=>{
+           show('');if(saved){if(d)setGame(saved);else continueJourney()}else{soundGate(d);setDown(d);begin()}
+         }}>{j===i?(saved?'Resume · ':'')+(d?'Descent':'Ascent')+' · '+place.place.split(' · ')[0]:j+1}</button>)}
+         {saved&&<button style={{position:'absolute',right:'3%',bottom:d?'5%':'13%'}} onClick={()=>{show('');soundGate(d);setDown(d);begin()}}>New {d?'Descent':'Ascent'}</button>}
+         </Fragment>
+       })}
+      </div>}{loom && <Loom book={book} commit={commit} image={cardImage} close={()=>openLoom(false)}/>}
+      {(game.screen === 'title' || game.screen === 'archive') && <Dream worn={worn} change={change} gold={book.pearls} owns={image=>testing||book.skins.includes(image)} purchase={image=>{const next=buy(book,image,true);return next!==book&&commit(next)}} />}
 
       {game.screen === 'title' && (
         <section className="title-screen">
           <div className="title-copy">
-            <div className="title-mark">THE ABYSS <span>✦ 4.0.0</span></div>
-            <h1>ORACLE</h1>
-            <p className="title-subtitle">The Age of Gods Draws to a Close</p>
+            <div className="purse"><Coin n={book.gold}/> <Pearl n={book.pearls}/></div>
+            <h1>ORACLE</h1><div className="title-mark">THE LOOM OF STARS</div>
+            
             <div className="title-actions">
-              <button className="primary-action" onClick={() => {soundGate(false);setDown(false);begin()}}><span>Ascent · Olympus</span><b>↑</b></button>
-              <button className="primary-action deep" onClick={() => {soundGate(true);setDown(true);begin()}}><span>Descent · Tartarus</span><b>↓</b></button>
-              {hasBelow && <button className="quiet-action" onClick={() => {const save=loadSaved(true);if(save)setGame(save)}}>Continue Descent <span>↓</span></button>}
-              <button className="quiet-action" onClick={openFortune}>Ask the Oracle <span>✦</span></button>
-              {hasSave && <button className="quiet-action" onClick={continueJourney}>Continue Ascent <span>→</span></button>}
-              <button className="quiet-action" onClick={() => openArchive('title')}>The Card Archive <span>⌘</span></button>
+              <button className="primary-action loom-entry" onClick={()=>openLoom(true)}><Icon name="loom"/><span>The Loom</span></button>
+              <button className="primary-action" onClick={()=>show('map')}><Icon name="up"/> Story</button>
+              <button className="primary-action deep" onClick={()=>show('shop')}><Icon name="star"/> Merchant</button>
+              <button className="quiet-action" onClick={openFortune}><Icon name="eye"/>Divination</button>
+
+              <button className="quiet-action" onClick={() => openArchive('title')}><Icon name="scroll"/>Archive</button>
             </div>
           </div>
         </section>
@@ -233,7 +275,7 @@ function App() {
           <div className="run-options">
             {(Object.keys(difficulties) as Difficulty[]).map(key => {
               const level = difficulties[key];
-              return <button key={key} onClick={() => { setChoosing(false); setGame(createNewGame(key,down)); }}>
+              return <button key={key} onClick={() => { setChoosing(false); setGame(createNewGame(key,down,book.deck,book.stars)); }}>
                 <img className="run-icon" src={`./icons/run/${key}.png`} alt="" /><b>{key}</b>
                 <span>{level.will} Will · +{level.recovery} between acts</span>
                 <p>{level.description}</p>
@@ -349,7 +391,7 @@ function App() {
                     const card = cardById(id);
                     return <button key={id} className={`hand-card ${game.selectedCard === id ? 'hand-card-selected' : ''}`} onClick={() => update((state) => selectHandCard(state, id))} title={`${card.ability}: ${card.description}`}>
                       <img src={characterImage(id, game.rareSkins)} alt={`${card.name} tarot card`} />
-                      <span className="hand-card-type">{card.ability}</span>
+                      <span className="hand-card-type">{game.stars?.includes(id)&&!game.invoked?.includes(id)?'★ ':''}{card.ability}</span>
                     </button>;
                   })}
                 </div>
@@ -358,7 +400,7 @@ function App() {
                 <div className="selected-action-copy">
                   <span className="action-category">{selectedCard ? selectedCard.epithet : 'Your move'}</span>
                   <strong>{selectedCard ? selectedCard.ability : 'Choose a card'}</strong>
-                  {selectedCard && <p>{selectedCardOutOfRange ? `Move ${selectedCard.name} within ${cardRange(selectedCard)} spaces of a foe.` : `${selectedCard.description}${cardNeedsTarget(selectedCard) ? ` · Range ${cardRange(selectedCard)}` : ` · Target a foe to add 2 damage (range ${cardRange(selectedCard)})`}`}</p>}
+                  {selectedCard && <p>{selectedCardOutOfRange ? `Move ${selectedCard.name} within ${cardRange(selectedCard)} spaces of a foe.` : `${selectedCard.description}${game.stars?.includes(selectedCard.id)&&!game.invoked?.includes(selectedCard.id)?' · Star: +1 Ward':''}${cardNeedsTarget(selectedCard) ? ` · Range ${cardRange(selectedCard)}` : ` · Target a foe to add 2 damage (range ${cardRange(selectedCard)})`}`}</p>}
                 </div>
                 <button className="play-card-button" disabled={!selectedCard || game.actions < 1 || selectedCardOutOfRange} onClick={() => update(playSelectedCard)}><span>Play Card</span><b>↗</b></button>
                 <button className="end-turn-button" onClick={() => update(endPlayerTurn)}><span>End Turn</span><small>↵</small></button>
@@ -381,7 +423,7 @@ function App() {
       {game.screen === 'choice' && (
         <section className="story-choice-screen">
           <div className="choice-art"><img src={cardImage(game.descent ? depths[game.chapter].portrait : ['oedipus', 'medea', 'ariadne', 'athena', 'cassandra', 'persephone'][Math.min(game.chapter, chapters.length - 1)])} alt="" /></div>
-          <div className="choice-copy">
+          <div className="choice-copy"><Pearl n={15}/> · Act reward
             <div className="screen-kicker">THE FIELD IS QUIET <i>✦</i> ACT {act} COMPLETE</div>
             <h1>{chapter.choiceTitle}</h1>
             <p>{game.descent ? chapter.subtitle : chapter.opening}</p>

@@ -26,6 +26,9 @@ export interface BoardAlly {
 }
 
 export interface GameState {
+  pool?: string[];
+  stars?: string[];
+  invoked?: string[];
   descent?: boolean;
   inherited?: number;
   heirs?: string[];
@@ -37,6 +40,7 @@ export interface GameState {
   rescued: boolean;
   cycled: boolean;
   version: number;
+  journeyId?:string;
   screen: Screen;
   chapter: number;
   spread: string[];
@@ -95,12 +99,12 @@ function nearestAlly(cell: number, allies: BoardAlly[]): BoardAlly | undefined {
   return [...allies].sort((a, b) => cellDistance(cell, a.cell) - cellDistance(cell, b.cell))[0];
 }
 
-export function createNewGame(difficulty: Difficulty = 'Oracle', descent = false): GameState {
+export function createNewGame(difficulty: Difficulty = 'Oracle', descent = false, pool?: string[], stars?: string[]): GameState {
   const rareRoll = Math.random();
   const { will } = difficulties[difficulty];
   return {
     version: 3, difficulty, gifts: [], offers: [], rescued: false, cycled: false,
-    descent, screen: 'reading', chapter: 0, spread: shuffled((descent ? newcomers : cards).map(card => card.id)).slice(0, 6), revealed: [],
+    journeyId:Math.random().toString(36).slice(2), descent, pool, stars, screen: 'reading', chapter: 0, spread: shuffled(pool ?? (descent ? newcomers : cards).map(card => card.id)).slice(0, 6), revealed: [],
     enemyOracle: shuffled(cards.map((card) => card.id))[0],
     draftStep: 'destiny', destiny: null, chosen: [], collection: [], recruitOptions: [],
     enemies: [], allies: [], hand: [], drawPile: [], discard: [], selectedCard: null,
@@ -134,7 +138,7 @@ export function beginReadingCircle(state: GameState): GameState {
   const collection = [...state.chosen];
   const rareSkins = { ...state.rareSkins };
   for (const id of collection) {
-    const skin = rareSkinFor(id);
+    const skin = state.pool ? null : rareSkinFor(id);
     if (skin) rareSkins[id] = skin;
   }
   return beginChapter({ ...state, collection, rareSkins }, 0, 'The reading binds three lives to yours. Their names will change the shape of the board.');
@@ -206,7 +210,7 @@ function beginChapter(state: GameState, chapterIndex: number, message: string): 
     hand: [], drawPile: shuffled(state.collection), discard: [],
     selectedCard: null, selectedTarget: null, selectedAlly: null, moveMode: false,
     turn: 1, actions: roundActions(state.difficulty, chapterIndex) + Number(state.gifts.includes('laurel')),
-    ward: state.gifts.includes('scales') ? 4 : 0,
+    invoked: [], ward: state.gifts.includes('scales') ? 4 : 0,
     thread: state.thread + (state.gifts.includes('spindle') ? 2 : 0),
     log: [message, script.opening],
   };
@@ -415,6 +419,12 @@ export function playSelectedCard(state: GameState): GameState {
       break;
   }
 
+  const invoked = [...(state.invoked ?? [])];
+  if (state.stars?.includes(card.id) && !invoked.includes(card.id)) {
+    invoked.push(card.id);
+    ward += 1;
+    message += ' Star blessing: +1 Ward.';
+  }
   if (card.effect === 'insight' && target && state.gifts.includes('owl')) target.exposed = true;
   if (card.id === 'ares') burden += 1;
   if (card.id === 'ajax') ward += 2;
@@ -427,7 +437,7 @@ export function playSelectedCard(state: GameState): GameState {
   if (card.id === 'cassandra' && target) enemies.find((enemy) => enemy.id === target.id)!.stunned = true;
 
   const next = drawIntoHand({
-    ...state, enemies, will, ward, thread, favor, burden, discard, hand, drawPile,
+    ...state, invoked, enemies, will, ward, thread, favor, burden, discard, hand, drawPile,
     actions: state.actions - 1, selectedCard: null, selectedTarget: null, selectedAlly: null,
     log: [message, ...state.log].slice(0, 5),
   });
@@ -584,7 +594,7 @@ export function resolveStoryChoice(state: GameState, choice: 'mercy' | 'defiance
     const ending = chooseEnding(next);
     return { ...next, screen: 'ending', endingTitle: ending.title, endingText: ending.text, log: [ending.title, ...next.log].slice(0, 5) };
   }
-  const available = cards.map((card) => card.id).filter((id) => !next.collection.includes(id));
+  const available = (next.pool ?? cards.map((card) => card.id)).filter((id) => !next.collection.includes(id));
   return {
     ...next, screen: 'recruit', recruitOptions: shuffled(available).slice(0, 3),
     offers: shuffled((Object.keys(gifts) as Gift[]).filter(id => !next.gifts.includes(id))).slice(0, 3),
@@ -601,7 +611,7 @@ export function takeGift(state: GameState, gift: Gift): GameState {
 export function recruitCard(state: GameState, id: string): GameState {
   if (state.screen !== 'recruit' || state.offers.length || !state.recruitOptions.includes(id)) return state;
   const collection = [...state.collection, id];
-  const skin = rareSkinFor(id);
+  const skin = state.pool ? null : rareSkinFor(id);
   const rareSkins = skin ? { ...state.rareSkins, [id]: skin } : state.rareSkins;
   const nextChapter = state.chapter + 1;
   return beginChapter({ ...state, heirs:state.bequest ? [...(state.heirs ?? []),id] : state.heirs, bequest:false, collection, rareSkins, recruitOptions: [] }, nextChapter, `${cardById(id).name} joins your reading. The next scene takes shape.`);

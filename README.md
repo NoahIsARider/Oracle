@@ -1,6 +1,16 @@
-# Oracle · The Abyss
+# Oracle · The Loom of Stars
 
-**Version 4.2.0**
+**Version 5.0.0**
+
+![The Loom of Stars](docs/screens/loom5.jpg)
+
+Start with twelve heroes. In **The Loom**, play six tarot trials on a single local profile. Defeat guardians to collect 24 path heroes and earn stardust for the Merchant. Keep at least ten cards in your pack. New campaigns use your current pack.
+
+Open **Story** and select a marked location to ascend or descend. Each cleared act grants 15 moon pearls. Buy a portrait for 35 pearls or draw from the exclusive pool for 50. Duplicates automatically return 20. Progress stays on this device.
+
+![Story map](docs/screens/atlas5.jpg)
+
+## The Abyss · 4.2.0
 
 **A turn-based tarot board game about fate, will, and the cost of choosing.**
 

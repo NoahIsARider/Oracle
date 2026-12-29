@@ -1,8 +1,11 @@
+import {Pearl as Coin} from './Sigil';
+import { scoped,prior } from './profile';
+import {costume} from './loom';
 import { useState } from 'react';
 import { cardById, minorArcana, classicArcana } from './data';
 import newSets from './newSets.json';
 const signs = new Map([...minorArcana, ...classicArcana].map(c => [c.id, c]));
-const lookup = (id: string) => signs.get(id) ?? cardById(id);
+export const lookup = (id: string) => signs.get(id) ?? cardById(id);
 
 import { cardImage as original } from './game';
 import theophany from './theophany.json';
@@ -29,7 +32,12 @@ import primordial from './primordial.json';
 import atelier from './atelier.json';
 import vanguard from './vanguard.json';
 import rhapsody from './rhapsody.json';
+const relics = ['apollo','athena','hades','medea','hermes','cassandra'].map(id=>{
+ const future=['apollo','hades','hermes'].includes(id)
+ return {id,film:future?'Neon Oracle':'Ash Sanctuary',line:cardById(id).fate,image:'./skins/'+id+'-'+(future?'cyberpunk':'wasteland')+'.png'}
+})
 const themes: Record<string, string> = {
+  Relics: 'Six rare portraits from the arcade and the ash sanctuary.',
   MUSE: 'Three issues. Eighteen portraits. A myth caught in the light.',
   Opus: 'Six paintings, six lives caught in the instant before the story changes.',
   Eden: 'The gods are gone. At dawn and dusk, the living write the first lines of a new epic.',
@@ -51,6 +59,7 @@ const themes: Record<string, string> = {
 
 const collections = {
   MUSE: atelier.MUSE,
+  Relics: byCharacter(relics),
   Opus: atelier.Opus,
   Eden: atelier.Eden,
   Apocrypha: byCharacter(atelier.Apocrypha),
@@ -76,11 +85,11 @@ const collections = {
   'Deus Ex Machina': byCharacter(deus),
 };
 type Skin = (typeof collections)[keyof typeof collections][number];
-const skins: Skin[] = Object.values(collections).flat();
+export const skins: Skin[] = Object.values(collections).flat();
 
 const collectionNames = Object.keys(collections) as (keyof typeof collections)[];
 
-const seriesOf = new Map<Skin, string>();
+export const seriesOf = new Map<Skin, string>();
 const portraits = new Map<string, Skin[]>();
 for (const title of collectionNames) {
   for (const skin of collections[title]) {
@@ -90,18 +99,19 @@ for (const title of collectionNames) {
     portraits.get(skin.id)!.push(skin);
   }
 }
+export const exclusive=(f:Skin)=>["MUSE","Kallisti","Vanguard","Eclipse","Anima Mundi","Mourning Star"].includes(seriesOf.get(f)!)
 const characters = [...portraits.keys()].sort((a,b) => lookup(a).name.localeCompare(lookup(b).name, 'en'));
 
 type Wardrobe = Record<string, string>;
 const key = 'oracle.dream.v1';
 export function loadDream(): Wardrobe {
   try {
-    const saved = JSON.parse(localStorage.getItem(key) || '{}');
+    const saved = JSON.parse(prior(key) || '{}');
     return Object.fromEntries(skins.filter(f => saved[f.id] === f.image).map(f => [f.id, f.image]));
   } catch { return {}; }
 }
 
-export function Dream({ worn, change }: { worn: Wardrobe; change: (next: Wardrobe) => void }) {
+export function Dream({ worn, change, gold, owns, purchase }: { gold:number; owns:(image:string)=>boolean; purchase:(image:string)=>boolean; worn: Wardrobe; change: (next: Wardrobe) => void }) {
   const [collection, select] = useState<keyof typeof collections>('Afterimage');
   const [hero, setHero] = useState('');
   const current: Skin[] = hero ? portraits.get(hero)! : collections[collection];
@@ -122,16 +132,17 @@ export function Dream({ worn, change }: { worn: Wardrobe; change: (next: Wardrob
   const [preview, show] = useState<Skin | null>(null);
   function equip(next: Wardrobe) {
     change(next);
-    localStorage.setItem(key, JSON.stringify(next));
+    localStorage.setItem(scoped(key), JSON.stringify(next));
   }
   function equipSet() {
     const next: Wardrobe = {};
     for (const { id, image } of current) {
-      if (!next[id] || worn[id] === image) next[id] = image;
+      if (owns(image) && (!next[id] || worn[id] === image)) next[id] = image;
     }
     equip({ ...worn, ...next });
   }
   function toggle({id, image}: Skin) {
+    if(!owns(image) && (skins.some(f=>f.image===image&&exclusive(f)) || !purchase(image)))return;
     const next = {...worn};
     if (next[id] === image) delete next[id];
     else next[id] = image;
@@ -162,11 +173,11 @@ export function Dream({ worn, change }: { worn: Wardrobe; change: (next: Wardrob
               }}>{k}<span>{collections[k].length}</span></button>)}
           </section>)}
         </div>
-        <strong>{current.length} skins · {current.filter(f => worn[f.id] === f.image).length}/{new Set(current.map(f => f.id)).size} equipped</strong>
+        <strong><Coin n={gold}/> · {current.length} skins · {current.filter(f => worn[f.id] === f.image).length}/{new Set(current.map(f => f.id)).size} equipped</strong>
         <input value={query} placeholder={hero ? 'Series or title' : signs.has(current[0].id) ? 'Title or card' : collection in themes ? 'Title or character' : collection === 'Theophany' ? 'Deity or character' : collection === 'Phosphor' ? 'Series or character' : collection === 'Evergreen' ? 'Book, author or character' : collection === 'Eclipse' ? 'Title or character' : 'Film or character'} onChange={e => search(e.target.value)} />
         {hero ? <button disabled={!worn[hero]} onClick={() => {
           const next = {...worn}; delete next[hero]; equip(next);
-        }}>Restore Original</button> : <button onClick={equipSet}>Equip Set</button>}
+        }}>Restore Original</button> : <button disabled={!current.some(f=>owns(f.image))} onClick={equipSet}>Equip Owned</button>}
         <button onClick={() => equip({})}>Reset All Skins</button>
         <form method="dialog"><button>Back</button></form>
       </header>
@@ -218,7 +229,7 @@ export function Dream({ worn, change }: { worn: Wardrobe; change: (next: Wardrob
                 <button onClick={() => show(f)}><img loading="lazy" src={f.image} alt={lookup(f.id).name} />
                   <small>{hero ? seriesOf.get(f) : lookup(f.id).name}</small>{f.film}
                   {'author' in f && <em className="book-author">{f.author}</em>}</button>
-                <button aria-pressed={worn[f.id] === f.image} onClick={() => toggle(f)}>{worn[f.id] === f.image ? '✓ Equipped' : 'Equip'}</button>
+                <button aria-pressed={worn[f.id] === f.image} disabled={!owns(f.image)&&(exclusive(f)||gold<costume)} onClick={() => toggle(f)}>{!owns(f.image)?exclusive(f)?"Merchant · Draw":<>Buy &amp; equip <Coin n={costume}/></>:worn[f.id] === f.image ? '✓ Equipped' : 'Equip'}</button>
               </article>)}
           </div>
         </section>
@@ -231,7 +242,7 @@ export function Dream({ worn, change }: { worn: Wardrobe; change: (next: Wardrob
         <strong>{lookup(preview.id).name} · {preview.film}</strong>
         {'author' in preview && <em className="book-author">{preview.author}</em>}
         <p>{preview.line}</p>
-        <button onClick={e => { e.stopPropagation(); toggle(preview); }}>{worn[preview.id] === preview.image ? 'Remove' : 'Equip'}</button>
+        <button disabled={!owns(preview.image)&&(exclusive(preview)||gold<costume)} onClick={e => { e.stopPropagation(); toggle(preview); }}>{!owns(preview.image)?exclusive(preview)?"Merchant · Draw":<>Buy &amp; equip <Coin n={costume}/> / {gold}</>:worn[preview.id] === preview.image ? 'Remove' : 'Equip'}</button>
         <button>{hero ? 'Back to Character' : 'Back to Collection'}</button>
       </div>}
     </dialog>
