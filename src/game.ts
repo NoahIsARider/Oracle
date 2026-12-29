@@ -281,16 +281,22 @@ export function selectBoardCell(state: GameState, cell: number): GameState {
   const enemy = state.enemies.find((item) => item.cell === cell && item.hp > 0);
   if (enemy) return { ...state, selectedTarget: enemy.id, selectedAlly: null, moveMode: false };
   if (!state.moveMode || !mover || state.actions < 1 || cell < 0 || cell >= 20 || cellDistance(mover.cell, cell) !== 1) return state;
-  return {
+  return closeEncounterIfWon({
     ...state,
     allies: state.allies.map(item => item === mover ? { ...item, cell } : item === ally ? { ...item, cell: mover.cell } : item),
     actions: state.actions - 1, selectedAlly: null, moveMode: false,
     log: [`${cardById(mover.id).name} takes a careful step.`, ...state.log].slice(0, 5),
-  };
+  });
 }
 
 function closeEncounterIfWon(state: GameState): GameState {
-  if (state.enemies.some((enemy) => enemy.hp > 0)) return state;
+  const occupied=(cell:number)=>state.allies.some(a=>a.cell===cell)
+  const objective=state.screen==='battle'&&(
+    (state.chapter===1&&state.turn>=6)||
+    (state.chapter===2&&[6,8,12].every(occupied))||
+    (state.chapter===3&&state.allies[0]?.cell===2)||
+    (state.chapter===4&&state.turn>=5&&state.enemies.every(e=>e.hp>0)))
+  if (!objective&&state.enemies.some((enemy) => enemy.hp > 0)) return state;
   const chapter = (state.descent ? depths : chapters)[state.chapter];
   return {
     ...state, screen: 'choice', selectedCard: null, selectedTarget: null,

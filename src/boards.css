@@ -1,0 +1,23 @@
+.artifact{display:inline-block;width:3em;aspect-ratio:1;background-size:400% 400%;vertical-align:middle;border-radius:50%;box-shadow:0 0 0 1px #d5ad63,0 3px 8px #100717}
+.loom .blessing button .artifact{width:2.35em;margin-right:1em}
+.loom .field-art{display:flex;align-items:center;gap:.6em;justify-content:center;font-size:1cqw}
+.field-art i{display:block;margin:.45em auto}
+.field-art .spent{opacity:.45}
+.field-art .ready{filter:drop-shadow(0 0 6px gold)}
+.baz.shop button,.baz.shop input,.baz.shop strong{border-radius:0;border:1px solid #caa463}
+.baz.shop nav button{min-width:8em}
+.baz.shop button[aria-pressed=true],.baz.shop button:enabled:hover{background:linear-gradient(110deg,#eddcb0,#bd9b60);color:#261222}
+.screen-title .title-actions button.primary-action:after{content:none}
+
+.visual-board{position:absolute;left:50%;top:32%;transform:translate(-50%,-50%);width:26cqw;font-size:1.16cqw;text-align:center;background:linear-gradient(120deg,#191324eb,#08132ae6);border:3px double #cba46a;padding:1cqw;color:#ffe2a1;box-shadow:0 8px 30px #0009}
+.visual-board>div{display:flex;justify-content:space-evenly;align-items:center;margin:.6em auto;gap:.3em}
+.visual-board .artifact{width:3.4em;margin:.5em auto}
+.visual-board .versus .artifact,.board2 .artifact,.board5>.artifact{width:6em}
+.visual-board .focus-gold{filter:drop-shadow(0 0 .45em gold);color:white}
+.visual-board .sigil{width:1.6em;height:1.6em}
+.visual-board meter{width:5em}
+.loom .visual-board img{width:3.1cqw}
+.visual-board .passage{position:relative;background:linear-gradient(#0d2133,#1c6175);justify-content:end;border-bottom:2px solid #aad8dc}
+.passage>i{position:absolute;transition:left .5s}
+.board3>div:nth-child(2),.board2>div:last-child{font-size:1.65em}
+.board5>div{min-height:8cqw;background:repeating-linear-gradient(transparent 0 1em,#ba9b6288 1em calc(1em + 1px))}

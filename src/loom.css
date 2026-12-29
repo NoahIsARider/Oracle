@@ -148,3 +148,9 @@ dialog.loom:not([data-path="0"]) .tabletop :is(.folio,.ledger){background:radial
 
 .loom-plan{position:absolute;left:4%;top:66%;width:17%;text-align:center;font-size:1.15cqw;color:#ffe8b6;background:#100d21df;padding:.7em;border-block:1px solid #ac8748}
 .loom-plan button{display:block;margin:.65em auto 0}
+
+.loom .blessing{position:absolute;inset:0;z-index:50;background:#090714dc;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1cqw;color:#ffdd99;font-size:1.6cqw}
+.loom .blessing button{min-width:26cqw;padding:.6em;background:linear-gradient(110deg,#3f2843,#15142a);border:1px solid #cda65b}
+.loom .blessing button:hover{background:#74472d}
+.loom .intro nav{display:flex;flex-wrap:wrap;gap:.4em;margin:.5em auto}
+.loom .intro nav button[aria-pressed=true]{background:#dbbc80;color:#221625}

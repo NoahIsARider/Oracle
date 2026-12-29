@@ -2,9 +2,9 @@ import {cards,cardById} from './data'
 import {shuffled} from './game'
 
 export const paths = [
- ['Witch','The Sixfold Seal','Hecate','New art +2. Repeat +1 only after a change. Mirror the opposite rune for +1. Six unique arts master the seal.','hecate circe medea eris'],
+ ['Witch','The Sixfold Seal','Hecate','New art +2. Repeat +1 only after a change. Use the current seal bonus. Six unique arts master the seal.','hecate circe medea eris'],
  ['Champion','The Four Crowns','Ares','Two fighters per bout. Counter +2. Bank 2 power after your opener for the next bout. Win three including Olympia.','ares achilles heracles ajax'],
- ['Oracle','The Veiled Dawn','Apollo','Omens come in pairs. If the first truth is left, the second is right, and vice versa. Correct +3, wrong 0, abstain +1.','apollo cassandra mnemosyne oedipus'],
+ ['Oracle','The Veiled Dawn','Apollo','Omens come in pairs. Use the paired rule to deduce the second truth. Correct +3, wrong 0, abstain +1.','apollo cassandra mnemosyne oedipus'],
  ['Voyager','The Wine-Dark Sea','Poseidon','Sail 2, fair wind 3. Storms cost 2 hull unless matched. Off-wind Ward or Mend repairs instead. Sprint once for 2 hull.','poseidon odysseus scylla charon'],
  ['Sovereign','The Last Assembly','Hera','Crisis costs 2, or 1 on a counter. Your estate gains 2. Keep all three alive. Transfer 2 once if the gap reaches 3.','hera athena minos rhea'],
  ['Bard','The Unfinished Epic','Orpheus','Each verse +1, new hero +1. Rhyme +2 or change art +1. Close with the opening art for +3.','orpheus eurydice echo dionysus']
@@ -16,11 +16,11 @@ export const starters='jason daedalus antigone bellerophon helen pandora artemis
 export const all=cards.map(c=>c.id)
 export const price=60, costume=35
 export type Trial={
- reserve?:number, linked?:boolean, prize?:string, awakened?:string, trophies?:boolean[], invoked?:boolean, boss?:{hp:number,turn:number,perfect:boolean,used:string[]}, hand:string[], played:string[], signs:number[], answers:number[], score:number,
+ variant?:number, offers?:number[], boon?:number, reserve?:number, linked?:boolean, prize?:string, awakened?:string, trophies?:boolean[], invoked?:boolean, boss?:{hp:number,turn:number,perfect:boolean,used:string[]}, hand:string[], played:string[], signs:number[], answers:number[], score:number,
  stores:number[], power:number, rerolls:number, ended:string, last:string, tier:number
 }
 export type Book={
- pearls:number, paid?:Record<string,string>, version:1, gold:number, owned:string[], deck:string[], skins:string[], stars:string[],
+ display?:number[], light?:number, duplicates?:number, pearls:number, paid?:Record<string,string>, version:1, gold:number, owned:string[], deck:string[], skins:string[], stars:string[],
  paths:{xp:number,wins:number,perfect:number,trial?:Trial}[]
 }
 export function fresh(full=false):Book{
@@ -47,22 +47,45 @@ export function deal(pool:string[],skip:string[]=[]){
  return [...out,...choices.filter(x=>!out.includes(x))].slice(0,4)
 }
 export const art=(id:string)=>arts.indexOf(cardById(id).effect)
-export const aim=(i:number,t:Trial)=>[10,3,12,13,16,17][i]+(i===1?0:i===0?Math.min(2,t.tier):t.tier)
+export const aim=(i:number,t:Trial)=>[10,3,12,13,16,17][i]-Number(t.boon===4&&i!==1)+(i===1?0:i===0?Math.min(2,t.tier):t.tier)
 export const rounds=(i:number)=>i===1?8:6
-export const rival=(t:Trial)=>[6,7,8,9][Math.floor(t.played.length/2)]+Math.min(1,t.tier)
+export const rival=(t:Trial)=>[6,7,8,9][Math.floor(t.played.length/2)]+Math.min(1,t.tier)-Number(t.boon===4)-Number((t.variant===0&&t.played.length<2)||(t.variant===1&&t.played.length>=6))
 export const rhyme=(id:string)=>(art(id)+1+cardById(id).power%5)%6
 export const strength=(id:string)=>Math.min(4,2+Math.floor(cardById(id).power/3))
-export function start(b:Book,i:number):Book{
+export const coins=[30,50,80,120], moons=[5,10,15,25]
+export const boons=['Two extra redraws','Guardian starts −2','Perfect bonus +15 extra','One extra opening card','Target −1 / rivals −1','One extra guardian play']
+export const events=[
+ ['Opposite runes +1','Adjacent matching runes +2','Bind and rewrite +1'],
+ ['Opening bout −1','Final bout −1','Different partners +1'],
+ ['Opposite truths','Identical truth sides','Opposite truths · extra vision'],
+ ['Calm sailing +1','Storm sailing +1','Repairs also sail 1'],
+ ['Army relief','People relief','Faith relief'],
+ ['Opening art repeats +1','New voices +1','Perfect rhymes +1']
+]
+export function drawSkin(b:Book,pool:string[],studio=false){
+ const missing=pool.filter(x=>!b.skins.includes(x))
+ if(b.pearls<50||!pool.length)return
+ const bag=!studio&&missing.length&&(b.duplicates??0)>=2?missing:pool
+ const image=bag[Math.floor(Math.random()*bag.length)]
+ const duplicate=studio||b.skins.includes(image)
+ return {image,duplicate,next:{...b,pearls:b.pearls-(duplicate?30:50),duplicates:duplicate?Math.min(2,(b.duplicates??0)+1):0,skins:duplicate?b.skins:[...b.skins,image]}}
+}
+export function start(b:Book,i:number,tier=0):Book{
+ if(!Number.isInteger(tier)||tier<0||tier>3)return b
+ const variant=shuffled([0,1,2].filter(x=>x!==b.paths[i].trial?.variant))[0]
  const p=b.paths[i]
  if(p.trial&&!p.trial.ended)return b
  const next=structuredClone(b)
  const signs=Array.from({length:8},()=>Math.floor(Math.random()*6))
  const answers=signs.map(()=>Math.floor(Math.random()*2))
  // Paired omens always resolve on opposite sides.
- if(i===2)for(let j=0;j<6;j+=2)answers[j+1]=1-answers[j]
- next.paths[i].trial={linked:i===2,hand:deal(b.deck),played:[],signs,answers,
+ if(i===2)for(let j=0;j<6;j+=2)answers[j+1]=variant===1?answers[j]:1-answers[j]
+ next.paths[i].trial={variant,offers:shuffled([0,1,2,3,4,5]).slice(0,3),linked:i===2,hand:deal(b.deck),played:[],signs,answers,
  score:i===4?15:0,stores:i===4?[5,5,5]:[5,2,0],power:0,rerolls:1+Number(i===0&&p.perfect>0)+Number(p.xp>=12)+Number(p.xp>=36),
- ended:'',last:'',tier:Math.min(3,Math.floor(p.wins/2))}
+ ended:'',last:'',tier}
+ const t=next.paths[i].trial!
+ if(i===2&&variant===2)t.stores[1]++
+ if(i===4){t.stores[variant]+=2;t.score+=2}
  return next
 }
 export function blow(t:Trial,id:string){
@@ -87,12 +110,21 @@ function refill(deck:string[],t:Trial,id:string){
 export function rune(t:Trial,a:number){
  const played=t.played.map(art),n=played.length
  const opposite=n>=3&&a===(played[n-3]+3)%6
- return (played.includes(a)?Number(played[n-1]!==a):2)+Number(opposite)
+ if(t.variant===1&&played[n-1]===a)return 2
+ return (played.includes(a)?Number(played[n-1]!==a):2)+Number(opposite&&!t.variant)+Number(t.variant===2&&(a===3||a===5))
 }
 export function play(b:Book,i:number,id:string):Book{
  const old=b.paths[i]?.trial
  if(!old||old.ended)return b
  const next=structuredClone(b),p=next.paths[i],t=p.trial!,n=t.played.length,s=t.signs[n]
+ if(id.startsWith('boon:')){
+   const k=Number(id.slice(5))
+   if(n||t.boon!==undefined||!t.offers?.includes(k))return b
+   t.boon=k
+   if(k===0)t.rerolls+=2
+   if(k===3)t.hand.push(deal(b.deck,t.hand)[0])
+   return next
+ }
  if(!t.boss&&id==='reserve'&&i===1&&t.power>=2&&n%2===1&&!t.reserve&&n<7){
    t.power-=2;t.reserve=2;return next
  }
@@ -135,7 +167,7 @@ export function play(b:Book,i:number,id:string):Book{
    const g=t.boss,hit=blow(t,id)
    g.hp=Math.max(0,g.hp-hit);g.used.push(id);g.turn++
    t.last=cardById(id).name+' broke '+hit+' resolve.'
-   if(g.hp===0||g.turn===3)return finish(next,i,g.hp===0,g.perfect)
+   if(g.hp===0||g.turn===3+Number(t.boon===5))return finish(next,i,g.hp===0,g.perfect)
    refill(next.deck,t,id);return next
  }
  const a=art(id),match=a===s,prev=t.played.map(art),before=t.score
@@ -148,6 +180,7 @@ export function play(b:Book,i:number,id:string):Book{
  case 1:{
    t.power+=strength(id)+(match?2:0)
    if(n%2){
+     if(t.variant===2&&prev[n-1]!==a)t.power++
      const win=t.power>=rival(t)
      t.last=arenas[Math.floor(n/2)]+' · '+t.power+' vs '+rival(t)+(win?' · Wreath':' · Lost')
      t.trophies=[...(t.trophies??[]),win];t.score+=Number(win);t.power=t.reserve??0;t.reserve=0;t.stores[2]=Number(win)
@@ -161,8 +194,8 @@ export function play(b:Book,i:number,id:string):Book{
    break
  }
  case 3:
-   if(!match&&(a===1||a===2)){t.stores[0]=Math.min(5,t.stores[0]+2);t.last='Repairs · no passage'}
-   else {t.score+=match?3:2;if(!match&&t.answers[n])t.stores[0]-=2}
+   if(!match&&(a===1||a===2)){t.stores[0]=Math.min(5,t.stores[0]+2);if(t.variant===2)t.score++;t.last=t.variant===2?'Repairs · +1':'Repairs · no passage'}
+   else {t.score+=(match?3:2)+Number(t.variant===t.answers[n]);if(!match&&t.answers[n])t.stores[0]-=2}
    break
  case 4:
    t.stores[s%3]-=match?1:2;t.stores[a%3]+=2
@@ -170,6 +203,7 @@ export function play(b:Book,i:number,id:string):Book{
    break
  case 5:
    t.score+=1+Number(!t.played.includes(id))+(n===0?0:a===rhyme(t.played[n-1])?2:Number(prev[n-1]!==a))
+   if((t.variant===0&&a===prev[0])||(t.variant===1&&!t.played.includes(id))||(t.variant===2&&n&&a===rhyme(t.played[n-1])))t.score++
    if(n===5&&a===prev[0])t.score+=3
  }
  t.played.push(id)
@@ -185,20 +219,21 @@ export function play(b:Book,i:number,id:string):Book{
 }
 function guard(next:Book,i:number,perfect:boolean){
  const t=next.paths[i].trial!
- t.boss={hp:10+t.tier-Number(perfect),turn:0,used:[],perfect}
+ t.boss={hp:10+t.tier-Number(perfect)-2*Number(t.boon===1),turn:0,used:[],perfect}
  t.hand=deal(next.deck)
  return next
 }
 function finish(next:Book,i:number,won:boolean,perfect:boolean){
  const p=next.paths[i], t=p.trial!
- const xp=won?6:t.boss?2:0, gold=won?30+10*t.tier+(perfect?15:0):0
+ const xp=won?6:t.boss?2:0, gold=won?coins[t.tier]+(perfect?(t.boon===2?30:15):0):0
  next.gold+=gold;p.xp+=xp
  const rewards=[won?'Victory':'Trial lost','+'+gold+' ✷','+'+xp+' ❧']
  if(won){
    p.wins++
+   next.pearls+=moons[t.tier];rewards.push("+"+moons[t.tier]+" pearls")
    if(perfect){p.perfect++;rewards.push(i===1?'Grand Slam':i===0?'Spell learned · Sixfold Seal':'Flawless')}
    const pool=[...paths[i][4].split(' '),...shuffled(all)]
-   const prize=pool.slice(0,4).find(x=>!next.owned.includes(x))
+   const prize=next.owned.includes(pool[t.tier])?undefined:pool[t.tier]
    if(prize){t.prize=prize;next.owned.push(prize);next.deck.push(prize);rewards.push('New · '+cardById(prize).name)}
    const star=[...(t.boss?.used??[]),...t.played,...pool].find(x=>next.owned.includes(x)&&!next.stars.includes(x))
    if(star){t.awakened=star;next.stars.push(star);rewards.push('★ '+cardById(star).name)}

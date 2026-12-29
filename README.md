@@ -10,6 +10,24 @@ Open **Story** and select a marked location to ascend or descend. Each cleared a
 
 ![Story map](docs/screens/atlas5.jpg)
 
+### Six paths · endless trials
+
+Choose any of four difficulties. Each guardian grants one specific hero on first victory. Replay for 30–120 stardust and 5–25 pearls, with extra stardust for perfect trials. Choose one of three blessings. The opening rule changes between runs. Held cards carry over between turns.
+
+![Paths](docs/screens/paths5.jpg)
+
+| Witch · Mirror runes | Champion · Bank power | Oracle · Deduce pairs |
+|---|---|---|
+| ![](docs/screens/trial05.jpg) | ![](docs/screens/trial15.jpg) | ![](docs/screens/trial25.jpg) |
+| Voyager · Read the tides | Sovereign · Balance estates | Bard · Chain rhymes |
+| ![](docs/screens/trial35.jpg) | ![](docs/screens/trial45.jpg) | ![](docs/screens/trial55.jpg) |
+
+| Blessings | Merchant |
+|---|---|
+| ![](docs/screens/boon5.jpg) | ![](docs/screens/market5.jpg) |
+
+Two consecutive duplicates guarantee a missing portrait on the next draw while any remain. No timers or daily caps. In Story, watch for alternate objectives such as holding the three marked altars or escorting the first hero.
+
 ## The Abyss · 4.2.0
 
 **A turn-based tarot board game about fate, will, and the cost of choosing.**

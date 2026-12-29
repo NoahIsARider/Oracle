@@ -1,6 +1,6 @@
 import {Bazaar} from './Bazaar'
 import {Pearl} from './Sigil'
-import {Coin,Icon} from './Sigil';
+import {Coin} from './Sigil';
 import { Loom } from './LoomView';
 import {prior,scoped,readBook,saveBook,testing} from './profile';
 import {buy,type Book} from './loom';
@@ -236,12 +236,12 @@ function App() {
             <h1>ORACLE</h1><div className="title-mark">THE LOOM OF STARS</div>
             
             <div className="title-actions">
-              <button className="primary-action loom-entry" onClick={()=>openLoom(true)}><Icon name="loom"/><span>The Loom</span></button>
-              <button className="primary-action" onClick={()=>show('map')}><Icon name="up"/> Story</button>
-              <button className="primary-action deep" onClick={()=>show('shop')}><Icon name="star"/> Merchant</button>
-              <button className="quiet-action" onClick={openFortune}><Icon name="eye"/>Divination</button>
+              <button className="primary-action loom-entry" onClick={()=>openLoom(true)}><span>The Loom</span><b>→</b></button>
+              <button className="primary-action" onClick={()=>show('map')}><span>Story · Atlas</span><b>↗</b></button>
+              <button className="primary-action deep" onClick={()=>show('shop')}><span>Merchant</span><b>↘</b></button>
+              <button className="primary-action deep" onClick={openFortune}><span>Divination</span><b>→</b></button>
 
-              <button className="quiet-action" onClick={() => openArchive('title')}><Icon name="scroll"/>Archive</button>
+              <button className="primary-action deep" onClick={() => openArchive('title')}><span>Archive</span><b>→</b></button>
             </div>
           </div>
         </section>
@@ -351,7 +351,7 @@ function App() {
                     const enemy = game.enemies.find((unit) => unit.cell === cell && unit.hp > 0);
                     const terrain = [6, 8, 11, 13].includes(cell) ? 'terrain-stone' : '';
                     return (
-                      <button key={cell} role="gridcell" className={`board-cell ${terrain} ${ally ? 'has-ally' : ''} ${enemy ? 'has-enemy' : ''} ${ally && game.selectedAlly === ally.id ? 'selected-unit' : ''} ${enemy && game.selectedTarget === enemy.id ? 'targeted' : ''} ${game.moveMode && canMoveTo(cell) ? 'move-possible' : ''}`} onClick={() => update((state) => selectBoardCell(state, cell))}>
+                      <button key={cell} role="gridcell" className={`board-cell ${(game.chapter===2&&[6,8,12].includes(cell)||game.chapter===3&&cell===2)?"altar":""} ${terrain} ${ally ? 'has-ally' : ''} ${enemy ? 'has-enemy' : ''} ${ally && game.selectedAlly === ally.id ? 'selected-unit' : ''} ${enemy && game.selectedTarget === enemy.id ? 'targeted' : ''} ${game.moveMode && canMoveTo(cell) ? 'move-possible' : ''}`} onClick={() => update((state) => selectBoardCell(state, cell))}>
                         {ally && <span className={`unit-token ally-token ${game.enemies.some((foe) => foe.hp > 0 && !foe.stunned && enemyTargetId(foe) === ally.id && enemyWillStrike(foe)) ? 'ally-threatened' : ''}`} title={cardById(ally.id).name}><img src={characterImage(ally.id, game.rareSkins)} alt={cardById(ally.id).name} /><b>{cardById(ally.id).name}</b>{game.enemies.some((foe) => foe.hp > 0 && !foe.stunned && enemyTargetId(foe) === ally.id) && <small>MARKED</small>}</span>}
                         {enemy && <span className={`unit-token enemy-token ${enemyWillStrike(enemy) ? 'enemy-striking' : ''}`} title={`${enemy.name}: ${enemyIntent(enemy)}. ${enemy.hp} HP${enemy.ward > 0 ? `, ${enemy.ward} Ward` : ''}. Move the marked ally out of reach to dodge.`}><img src={enemyImage(enemy.id, game.chapter)} alt={enemy.name} /><b>{enemy.name}</b><small className="enemy-intent">{enemyIntent(enemy)}</small><em className="enemy-vitals">{enemy.hp} HP{enemy.ward > 0 ? ` · ${enemy.ward} WARD` : ''}</em></span>}
                         {!ally && !enemy && <span className="cell-mark">{terrain ? '✦' : ''}</span>}
@@ -361,7 +361,7 @@ function App() {
                 </div>
               </div>
               <div className="board-hint">
-                {game.actions === 0 ? 'End your turn · foes advance or strike now' : game.moveMode ? 'Step or swap with an adjacent ally · 1 action' : selectedCardOutOfRange ? `Move ${selectedCard?.name} within ${selectedCard ? cardRange(selectedCard) : 0} spaces of a foe` : selectedTarget ? `${selectedTarget.name} · ${selectedTarget.hp} HP · play a card` : game.enemies.some(e => e.id === 'chorus' && e.hp > 0) ? 'Stun or defeat the Chorus to stop it shielding Atropos (+3 Ward)' : 'Choose a foe, then play a card · move its ally into range'}
+                {['','Hold through turn 5 or clear · ','Hold all 3 gold altars or clear · ','Escort '+cardById(game.allies[0]?.id??'jason').name+' to gold or clear · ','Spare all through turn 4 or clear · ',''][game.chapter]}{game.actions === 0 ? 'End your turn · foes advance or strike now' : game.moveMode ? 'Step or swap with an adjacent ally · 1 action' : selectedCardOutOfRange ? `Move ${selectedCard?.name} within ${selectedCard ? cardRange(selectedCard) : 0} spaces of a foe` : selectedTarget ? `${selectedTarget.name} · ${selectedTarget.hp} HP · play a card` : game.enemies.some(e => e.id === 'chorus' && e.hp > 0) ? 'Stun or defeat the Chorus to stop it shielding Atropos (+3 Ward)' : 'Choose a foe, then play a card · move its ally into range'}
               </div>
               {game.log[0] && <div className={`battle-event ${willWasHit ? 'event-damage' : ''}`} aria-live="polite">{game.log.slice(0, 3).join('  ·  ')}</div>}
             </div>

@@ -79,6 +79,7 @@ test('awakening applies on first valid use only',()=>{
 
 test('holding cards across turns and failing grants no currency',()=>{
  let b=l.start(l.fresh(),0)
+ b.paths[0].trial.variant=0
  const [first,...held]=b.paths[0].trial.hand
  b=l.play(b,0,first)
  assert.deepEqual(b.paths[0].trial.hand.slice(0,3),held)
@@ -99,8 +100,8 @@ test('mirror, bank and paired omens',()=>{
  b=l.play(l.play(b,1,'jason'),1,'reserve')
  assert.equal(l.play(b,1,'reserve'),b)
  assert.equal(l.play(b,1,'daedalus').paths[1].trial.power,2)
- const answers=l.start(b,2).paths[2].trial.answers
- for(let k=0;k<6;k+=2)assert.equal(answers[k]+answers[k+1],1)
+ const {answers,variant}=l.start(b,2).paths[2].trial
+ for(let k=0;k<6;k+=2)assert.equal(answers[k+1],variant===1?answers[k]:1-answers[k])
 })
 test('sprint and treasury transfer cannot be repeated',()=>{
  let b=l.play(l.start(l.fresh(),3),3,'sail')
@@ -112,4 +113,20 @@ test('sprint and treasury transfer cannot be repeated',()=>{
  b=l.play(b,4,'exchange')
  assert.deepEqual(b.paths[4].trial.stores,[7,3,5])
  assert.equal(l.play(b,4,'exchange'),b)
+})
+
+test('duplicate protection and no unaffordable draw',()=>{
+ const b=l.fresh()
+ assert.equal(l.drawSkin(b,['a']),undefined)
+ b.skins=['a']; b.duplicates=2;b.pearls=50
+ const result=l.drawSkin(b,['a','b'])
+ assert.equal(result.image,'b')
+ assert.equal(result.next.pearls,0)
+ assert.equal(result.next.duplicates,0)
+})
+test('24 different guardians, 31 shop heroes, 12 starters',()=>{
+ const guardians=l.paths.flatMap(p=>p[4].split(' '))
+ assert.equal(new Set([...guardians,...l.starters]).size,36)
+ assert(guardians.every(id=>l.all.includes(id)))
+ assert.equal(l.all.filter(id=>!l.route(id)&&!l.starters.includes(id)).length,31)
 })
