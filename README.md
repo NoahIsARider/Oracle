@@ -8,7 +8,7 @@ Start with twelve heroes. In **The Loom**, play six tarot trials on a single loc
 
 Open **Story**, follow the red thread on the parchment map and click the diamond on either route to start or resume at the saved location. Both routes advance in order. Resetting one leaves the other intact. Each cleared act grants 15 moon pearls. Buy a portrait for 35 pearls or draw from the exclusive pool for 50. Duplicates automatically return 20. Progress stays on this device.
 
-![Story map](docs/screens/atlas5.jpg)
+![Story map](docs/screens/atlas-red-thread.jpg)
 
 ### Six paths · endless trials
 
