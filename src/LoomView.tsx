@@ -1,3 +1,4 @@
+import {cover} from './covers'
 import {Artifact} from './Artifact'
 import {Coin,Icon,Pearl} from './Sigil';
 import {useState,useEffect,useRef} from 'react'
@@ -121,7 +122,7 @@ export function Loom({book:b,commit,image,close}:Props){
  <section>
  {t.offers&&t.boon===undefined&&!t.played.length&&<div className="blessing"><h2>{events[page][t.variant??0]}</h2>Choose a blessing{t.offers.map(k=><button key={k} onClick={()=>step("boon:"+k)}><Artifact id={[13,4,24,3,9,7][k]}/>{boons[k]}</button>)}</div>}
  <div inert={!!t.offers&&t.boon===undefined&&!t.played.length} className="hand-loom" key={t.played.length+(t.boss?.turn??0)+":"+t.rerolls} data-count={t.hand.length}>{t.hand.map((id,j)=><button title={cardById(id).name+" · "+hint(page,t,id)} style={{rotate:(j-(t.hand.length-1)/2)*5+"deg",marginTop:Math.abs(j-(t.hand.length-1)/2)*1.6+"cqw"}} key={id} onClick={()=>step(id)}>
- <img src={image(id)} alt={cardById(id).name}/><b>{cardById(id).name}</b><small><Icon name={cardById(id).effect}/>{cardById(id).effect}</small><span>{hint(page,t,id)}</span></button>)}</div>
+ <img src={cover(image(id),t.editions?.[id])} alt={cardById(id).name}/><b>{cardById(id).name}</b><small><Icon name={cardById(id).effect}/>{cardById(id).effect}</small><span>{hint(page,t,id)}</span></button>)}</div>
  {!t.boss&&<Plan i={page} t={t} step={step}/>}
  <nav>{!t.boss&&p.xp>=6&&<button disabled={t.invoked||(page===5&&!t.played.length)||(page===2&&(t.answers[t.played.length]>=2||!!(t.linked&&t.played.length%2)))||(page===0&&!b.deck.some(x=>![...t.played,...t.hand].map(art).includes(art(x))))} title={talents[page][1]} onClick={()=>step('talent')}>{talents[page][0]}</button>}<button className="redraw" title="Redraw hand" aria-label="Redraw hand" disabled={!t.rerolls} onClick={()=>step('shuffle')}><Icon name="redraw"/>{t.rerolls}</button>
  {page===2&&!t.boss&&<button disabled={!!(t.linked&&t.played.length%2)||!t.stores[1]||t.answers[t.played.length]>=2} onClick={()=>step('vision')}>Reveal · {t.stores[1]}</button>}</nav>

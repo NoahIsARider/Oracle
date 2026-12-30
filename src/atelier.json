@@ -143,6 +143,78 @@
       "film": "Afterimage",
       "line": "Selene takes the night shift. We pass each other in the glass.",
       "image": "./skins/muse/helios.png"
+    },
+    {
+      "id": "orpheus",
+      "film": "Three Forms",
+      "line": "Three encores. Every time, I looked for you in the front row.",
+      "image": "./skins/muse/orpheus.png"
+    },
+    {
+      "id": "aphrodite",
+      "film": "Three Forms",
+      "line": "I kept all three proofs. Paris can wait.",
+      "image": "./skins/muse/aphrodite.png"
+    },
+    {
+      "id": "zagreus",
+      "film": "Three Forms",
+      "line": "Mother says I have her eyes. Depends on the light.",
+      "image": "./skins/muse/zagreus.png"
+    },
+    {
+      "id": "calypso",
+      "film": "After Dark",
+      "line": "I kept the pool lit for seven summers.",
+      "image": "./skins/muse/calypso.png"
+    },
+    {
+      "id": "pan",
+      "film": "After Dark",
+      "line": "The last train left. Shall we dance?",
+      "image": "./skins/muse/pan.png"
+    },
+    {
+      "id": "hestia",
+      "film": "After Dark",
+      "line": "I always leave one light on for the walk home.",
+      "image": "./skins/muse/hestia.png"
+    },
+    {
+      "id": "aeneas",
+      "film": "Noir",
+      "line": "My father knew the road. I had the shoulders.",
+      "image": "./skins/muse/aeneas.png"
+    },
+    {
+      "id": "demeter",
+      "film": "Noir",
+      "line": "I wear the harvest close to my heart through winter.",
+      "image": "./skins/muse/demeter.png"
+    },
+    {
+      "id": "priam",
+      "film": "Noir",
+      "line": "The ring still fits. The city is gone.",
+      "image": "./skins/muse/priam.png"
+    },
+    {
+      "id": "echo",
+      "film": "New Romantics",
+      "line": "I heard my name twice. The second time was me.",
+      "image": "./skins/muse/echo.png"
+    },
+    {
+      "id": "oceanus",
+      "film": "New Romantics",
+      "line": "Every pearl remembers a different shore.",
+      "image": "./skins/muse/oceanus.png"
+    },
+    {
+      "id": "chiron",
+      "film": "New Romantics",
+      "line": "Stand still, Achilles. Let me straighten your collar.",
+      "image": "./skins/muse/chiron.png"
     }
   ],
   "Apocrypha": [

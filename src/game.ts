@@ -1,3 +1,4 @@
+import {advance,type Editions} from './covers'
 import { depths } from './abyss';
 import { cardById, cards, newcomers, chapters, type RoleCard } from './data';
 import { difficulties, gifts, reinforcements, type Difficulty, type Gift } from './run';
@@ -29,6 +30,7 @@ export interface GameState {
   pool?: string[];
   stars?: string[];
   invoked?: string[];
+  editions?: Editions;
   descent?: boolean;
   inherited?: number;
   heirs?: string[];
@@ -476,6 +478,7 @@ export function playSelectedCard(state: GameState): GameState {
 
   const next = drawIntoHand({
     ...state, invoked, enemies, will, ward, thread, favor, burden, discard, hand, drawPile,
+    editions:advance(state.editions,[card.id]),
     actions: state.actions - 1, selectedCard: null, selectedTarget: null, selectedAlly: null,
     log: [message, ...state.log].slice(0, 5),
   });

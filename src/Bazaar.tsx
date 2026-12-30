@@ -1,5 +1,6 @@
 import {useState} from 'react'
-import {skins,seriesOf,exclusive,lookup} from './Dream'
+import {skins,seriesOf,exclusive,lookup,grade} from './Dream'
+import {rotating} from './covers'
 import {Coin,Pearl} from './Sigil'
 import {merchantHeroes as heroes,drawSkin,price,costume,buy,type Book} from './loom'
 import {testing} from './profile'
@@ -31,6 +32,7 @@ export function Bazaar({b,commit,image}:{b:Book,commit:(next:Book)=>boolean,imag
  const owned=testing||(tab?b.skins.includes(x.image):b.owned.includes(x.id))
  return <article key={x.image} className={result===x.image?'won':''}><img src={x.image} title={'film' in x?String(x.film):lookup(x.id).name}/>
  {tab?lookup(x.id).name+' · ':''}{x.series}
+ {!!tab&&grade(x.series)&&<small>{grade(x.series)}{rotating(x.image)?' · 3 forms':''}</small>}
  {tab!==2&&<button disabled={owned||(tab?b.pearls<costume:b.gold<price)} onClick={()=>commit(buy(b,tab?x.image:x.id,!!tab))}>{owned?'Owned':tab?<Pearl n={costume}/>:<Coin n={price}/>}</button>}</article>
  })}</div>
  <footer>{tab===2&&result&&receipt} <button disabled={!page} onClick={()=>P(page-1)}>‹</button> {page+1} / {pages} <button disabled={page+1>=pages} onClick={()=>P(page+1)}>›</button>

@@ -1,3 +1,4 @@
+import {cover,rotating,issues} from './covers'
 import {Pearl as Coin} from './Sigil';
 import { scoped,prior } from './profile';
 import {costume} from './loom';
@@ -44,7 +45,7 @@ const themes: Record<string, string> = {
   'Blue Blood': 'Nobility lies in the command of oneself.',
   Bestiarium: 'A field guide to six impossible creatures and the people they chose.',
   Lacrimosa: 'Six transmissions from a future of brass, magnetic tape and distant stars.',
-  MUSE: 'Four issues. Twenty-four portraits. A myth caught in the light.',
+  MUSE: 'Five issues · 42 covers. Orpheus, Aphrodite and Zagreus change covers in Story and on the six paths.',
   Opus: 'Six paintings, six lives caught in the instant before the story changes.',
   Eden: 'The gods are gone. At dawn and dusk, the living write the first lines of a new epic.',
   Apocrypha: 'Six forbidden gospels survived in the margins of a single prayer book.',
@@ -98,7 +99,30 @@ const collections = {
 type Skin = (typeof collections)[keyof typeof collections][number];
 export const skins: Skin[] = Object.values(collections).flat();
 
+const museTitles = ['L’ALLURE', 'FIN DE SIÈCLE', ...issues.map(name => name.toUpperCase())]
+const millennium = new Set(['thetis','ismene','pasiphae','deianira','pylades','helios'])
+const museRows: {label:string; phase:number; skins:Skin[]}[] = museTitles.map((title, index) => ({
+  label: `MUSE ${['I','II','III','IV','V'][index]} · ${title}`,
+  phase: Math.max(0, index - 2),
+  skins: atelier.MUSE.filter(skin => {
+    if (rotating(skin.image)) return index >= 2
+    const theme = issues.indexOf(skin.film)
+    return index === (theme >= 0 ? theme + 2 : millennium.has(skin.id) ? 1 : 0)
+  }),
+}))
+function issueName(skin: Skin, phase: number) {
+  if (seriesOf.get(skin) !== 'MUSE') return ''
+  return museRows.find(row => row.phase === phase && row.skins.some(item => item === skin))?.label
+}
+
 const collectionNames = Object.keys(collections) as (keyof typeof collections)[];
+const grades:Record<string,string[]>={
+ Divine:['MUSE','Blue Blood','Metamorphosis','Anima Mundi','Wunderkammer'],
+ Chosen:['Lacrimosa','Bestiarium','Grand Tour','Eden','Apocrypha','Vanguard','Mourning Star','Deus Ex Machina','Vesper','Palimpsest','Kallisti'],
+ Favored:['Opus','Rhapsody','Primordial','Pentimento','Afterimage','Phosphor','Theophany','Eclipse'],
+ Mortal:['Evergreen','Dreamcatcher','Relics']
+}
+export const grade=(series:string)=>Object.keys(grades).find(k=>grades[k].includes(series))
 
 export const seriesOf = new Map<Skin, string>();
 const portraits = new Map<string, Skin[]>();
@@ -128,19 +152,27 @@ export function Dream({ worn, change, gold, owns, purchase }: { gold:number; own
   const current: Skin[] = hero ? portraits.get(hero)! : collections[collection];
   const aspects = hero ? [''] : collection === 'Blue Blood' ? ['MEMENTO MORI','WILDLIFE'] : collection === 'Vanguard' ? ['Titan Depths', 'Sky Fleet']
     : collection === 'Eclipse' ? ['Reason', 'Vengeance'] : [''];
-  const rows = aspects.map(label => ({
+  const rows = !hero && collection === 'MUSE' ? museRows : aspects.map(label => ({
     label,
+    phase: 0,
     skins: label ? current.filter(skin => 'aspect' in skin && skin.aspect === label) : current,
   }));
   const [query, search] = useState('');
-  const matches = (skin: Skin) => {
-    const fields = [skin.film, lookup(skin.id).name];
+  const matches = (skin: Skin, label: string) => {
+    const issue = label || issueName(skin, 0) || ''
+    const fields = [skin.film, lookup(skin.id).name, issue];
+    if (issue === museRows[1].label) fields.push('Y2K')
+    if (hero && rotating(skin.image)) fields.push(...issues)
     if (hero) fields.push(seriesOf.get(skin)!);
     if ('author' in skin) fields.push(skin.author);
     const normalize = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').replaceAll('’', "'").toLowerCase();
     return normalize(fields.join(' ')).includes(normalize(query.trim()));
   };
+  const visibleRows = rows.map(row => ({
+    ...row, skins: row.skins.filter(skin => matches(skin, row.label)),
+  })).filter(row => row.skins.length)
   const [preview, show] = useState<Skin | null>(null);
+  const [phase,setPhase]=useState(0)
   function equip(next: Wardrobe) {
     change(next);
     localStorage.setItem(scoped(key), JSON.stringify(next));
@@ -230,15 +262,16 @@ export function Dream({ worn, change, gold, owns, purchase }: { gold:number; own
         </div>
       )}
       </>}
-      {!current.some(matches) && <p role="status">No matching skins.</p>}
-      {rows.map(row => (
+      {!visibleRows.length && <p role="status">No matching skins.</p>}
+      {visibleRows.map(row => (
         <section key={row.label || collection} className="dream-row">
           {row.label && <h3 className="dream-row-title">{row.label}</h3>}
           <div className={hero ? 'dream-grid eclipse-grid' : collection === 'Kallisti' ? 'dream-grid kallisti-grid' : collection === 'Eclipse' || collection === 'Theophany' || collection in themes || collection === 'Phosphor' ? 'dream-grid eclipse-grid' : 'dream-grid'}>
-            {row.skins.filter(matches).map(f =>
+            {row.skins.map(f =>
               <article key={f.image}>
-                <button onClick={() => show(f)}><img loading="lazy" src={f.image} alt={lookup(f.id).name} />
+                <button onClick={() => {setPhase(row.phase);show(f)}}><img loading="lazy" src={cover(f.image,row.phase)} alt={lookup(f.id).name} />
                   <small>{hero ? seriesOf.get(f) : lookup(f.id).name}</small>{f.film}
+                  {grade(seriesOf.get(f)!) && <em className="book-author">{grade(seriesOf.get(f)!)}</em>}
                   {'author' in f && <em className="book-author">{f.author}</em>}</button>
                 <button aria-pressed={worn[f.id] === f.image} disabled={!owns(f.image)&&(exclusive(f)||gold<costume)} onClick={() => toggle(f)}>{!owns(f.image)?exclusive(f)?"Merchant · Draw":<>Buy &amp; equip <Coin n={costume}/></>:worn[f.id] === f.image ? '✓ Equipped' : 'Equip'}</button>
               </article>)}
@@ -248,9 +281,10 @@ export function Dream({ worn, change, gold, owns, purchase }: { gold:number; own
       {preview && <div className="dream-preview" onClick={() => show(null)}>
         <div className="dream-pair">
           <img src={signs.get(preview.id)?.image ?? original(preview.id)} alt={lookup(preview.id).name + ' · Original'} />
-          <img src={preview.image} alt={preview.film} />
+          <img src={cover(preview.image,phase)} alt={preview.film} />
         </div>
-        <strong>{lookup(preview.id).name} · {preview.film}</strong>
+        <strong>{[grade(seriesOf.get(preview)!),lookup(preview.id).name,issueName(preview,phase),issues.includes(preview.film) && seriesOf.get(preview)==='MUSE' ? '' : preview.film].filter(Boolean).join(' · ')}</strong>
+        {rotating(preview.image)&&<div onClick={e=>e.stopPropagation()}>{issues.map((name,i)=><button key={name} aria-pressed={phase===i} onClick={()=>setPhase(i)}>{phase===i?'◆ ':''}{name}</button>)}</div>}
         {'author' in preview && <em className="book-author">{preview.author}</em>}
         <p>{preview.line}</p>
         <button disabled={!owns(preview.image)&&(exclusive(preview)||gold<costume)} onClick={e => { e.stopPropagation(); toggle(preview); }}>{!owns(preview.image)?exclusive(preview)?"Merchant · Draw":<>Buy &amp; equip <Coin n={costume}/> / {gold}</>:worn[preview.id] === preview.image ? 'Remove' : 'Equip'}</button>

@@ -1,5 +1,6 @@
 import {cards,cardById} from './data'
 import {shuffled} from './game'
+import {advance,type Editions} from './covers'
 
 export const paths = [
  ['Witch','The Sixfold Seal','Hecate','New art +2. Repeat +1 only after a change. Use the current seal bonus. Six unique arts master the seal.','hecate circe medea eris'],
@@ -16,6 +17,7 @@ export const starters='jason daedalus antigone bellerophon helen pandora artemis
 export const all=cards.map(c=>c.id)
 export const price=60, costume=35
 export type Trial={
+ editions?:Editions
  variant?:number, offers?:number[], boon?:number, reserve?:number, linked?:boolean, prize?:string, awakened?:string, trophies?:boolean[], invoked?:boolean, boss?:{hp:number,turn:number,perfect:boolean,used:string[]}, hand:string[], played:string[], signs:number[], answers:number[], score:number,
  stores:number[], power:number, rerolls:number, ended:string, last:string, tier:number
 }
@@ -99,6 +101,7 @@ export function start(b:Book,i:number,tier=0):Book{
  score:i===4?15:0,stores:i===4?[5,5,5]:[5,2,0],power:0,rerolls:1+Number(i===0&&p.perfect>0)+Number(p.xp>=12)+Number(p.xp>=36),
  ended:'',last:'',tier}
  const t=next.paths[i].trial!
+ t.editions=advance(p.trial?.editions,t.hand,0)
  if(i===2&&variant===2)t.stores[1]++
  if(i===4){t.stores[variant]+=2;t.score+=2}
  return next
@@ -129,6 +132,15 @@ export function rune(t:Trial,a:number){
  return (played.includes(a)?Number(played[n-1]!==a):2)+Number(opposite&&!t.variant)+Number(t.variant===2&&(a===3||a===5))
 }
 export function play(b:Book,i:number,id:string):Book{
+ const next=resolvePlay(b,i,id)
+ const old=b.paths[i]?.trial,t=next.paths[i]?.trial
+ if(next!==b&&old&&t&&!t.ended){
+   const redealt=id==='shuffle'||(!old.boss&&!!t.boss)
+   t.editions=advance(old.editions,t.hand.filter(x=>redealt||!old.hand.includes(x)),0)
+ }
+ return next
+}
+function resolvePlay(b:Book,i:number,id:string):Book{
  const old=b.paths[i]?.trial
  if(!old||old.ended)return b
  const next=structuredClone(b),p=next.paths[i],t=p.trial!,n=t.played.length,s=t.signs[n]

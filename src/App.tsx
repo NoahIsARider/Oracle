@@ -1,3 +1,4 @@
+import {cover} from './covers'
 import {Bazaar} from './Bazaar'
 import {Pearl} from './Sigil'
 import {Coin} from './Sigil';
@@ -93,7 +94,7 @@ function App() {
   }
   const [worn, change] = useState(loadDream);
   const cardImage = (id: string) => worn[id] ?? original(id);
-  const characterImage = (id: string, skins: Record<string,string>) => worn[id] ?? rare(id, skins);
+  const characterImage = (id: string, skins: Record<string,string>) => cover(worn[id] ?? rare(id, skins),game.editions?.[id]);
   const [game, setGame] = useState<GameState>(() => returnToTitle());
   const [choosing, setChoosing] = useState(false);
   const [down,setDown] = useState(false);

@@ -3,6 +3,29 @@ const assert = require('node:assert/strict');
 const g = require('../release/test-game/game.js');
 const { cards, chapters } = require('../release/test-game/data.js');
 const { difficulties } = require('../release/test-game/run.js');
+test('MUSE shifts on successful plays and survives resume',()=>{
+ const {cover}=require('../release/test-game/covers.js')
+ let state=start('Story')
+ for(const phase of [1,2,0]){
+   state=g.playSelectedCard({...state,actions:2,selectedCard:'aphrodite',selectedTarget:null,hand:['aphrodite']})
+   state=g.restoreRun(JSON.parse(JSON.stringify(state)))
+   assert.equal(state.editions.aphrodite,phase)
+   assert.equal(cover('./skins/muse/aphrodite.png',phase),'./skins/muse/aphrodite'+(phase?'-'+phase:'')+'.png')
+   assert.equal(cover('./skins/muse/pan.png',phase),'./skins/muse/pan.png')
+ }
+ assert.equal(g.playSelectedCard({...state,selectedCard:'zagreus',hand:['zagreus'],allies:[]}).editions.zagreus,undefined)
+})
+test('Each path counts only fresh MUSE draws, across trials',()=>{
+ const l=require('../release/test-game/loom.js')
+ let b={...l.fresh(true),deck:['orpheus','aphrodite','zagreus','pan']}
+ for(let i=0;i<6;i++){
+   b=l.start(b,i)
+   assert.equal(b.paths[i].trial.editions.orpheus,0)
+   b.paths[i].trial.ended='done'
+   b=l.start(JSON.parse(JSON.stringify(b)),i)
+   assert.equal(b.paths[i].trial.editions.orpheus,1)
+ }
+})
 
 function start(level) {
   let s = g.createNewGame(level);
@@ -213,8 +236,8 @@ test('The Last Thread resolves six arts and their individual conditional effects
 test('Last Thread art covers all eighteen new heroes once at deck size',()=>{
  const {lastThread}=require('../release/test-game/data.js')
  const {Bestiarium,Lacrimosa,MUSE}=require('../src/atelier.json')
- assert.equal(MUSE.length,24)
- const groups=[Bestiarium,Lacrimosa,MUSE.slice(18)]
+ assert.equal(MUSE.length,36)
+ const groups=[Bestiarium,Lacrimosa,MUSE.slice(18,24)]
  assert.deepEqual(groups.map(x=>x.length),[6,6,6])
  const ids=lastThread.map(c=>c.id)
  assert.equal(new Set(ids).size,18)

@@ -1,6 +1,6 @@
 # Oracle · The Loom of Stars
 
-**Metamorphosis** · 97 heroes · 546 skins · [Windows release · 5.3.2](https://github.com/NoahIsARider/Oracle/releases/download/v5.3.2/Oracle.5.3.2.exe)
+**MUSE** · 97 heroes · 558 skins · [Windows release · 5.4.0](https://github.com/NoahIsARider/Oracle/releases/download/v5.4.0/Oracle.5.4.0.exe)
 
 ![The Loom of Stars](docs/screens/loom5.jpg)
 
@@ -46,17 +46,23 @@ The Merchant has seventeen new heroes for 60 stardust each. The last card belong
 
 ![Blue Blood, Memento Mori above Wildlife](docs/screens/blue-blood.jpg)
 
+### MUSE III · AFTER DARK / IV · NOIR / V · NEW ROMANTICS
+
+One draw unlocks all three covers for the featured hero. Orpheus, Aphrodite and Zagreus each advance to the next cover after a successful Story play or each time they return to your hand on a career path. Each path remembers its own sequence. Preview all three in **Card Skins → MUSE → Three Forms**. The nine portraits on the right each have a single cover.
+
+![Three MUSE editions with the changing covers on the left and the nine single covers on the right](docs/screens/muse-three.jpg)
+
 ### Metamorphosis
 
 The marble climbs Sisyphus’s arm. Gold traces the fractures in Electra’s porcelain. Mercury slips from the wings of Thanatos. Twelve figures wear the things they have endured. Each portrait costs 35 moon pearls in the Merchant’s shop.
 
 ![Metamorphosis, twelve couture portraits](docs/screens/metamorphosis.jpg)
 
-### MUSE IV · Lacrimosa · Bestiarium
+### MUSE II · FIN DE SIÈCLE · Lacrimosa · Bestiarium
 
-**MUSE IV** brings the millennium back in chrome and flash. **Lacrimosa**, an Oracle × [Parabola](https://github.com/NoahIsARider/Parabola) collaboration, imagines the gods in a future of orbital docks and punched tape. **Bestiarium** pairs each traveler with a creature that could never have lived on Earth. Choose a portrait from the bottom two rows for 35 moon pearls or draw the new MUSE covers in the exclusive pool.
+**MUSE II · FIN DE SIÈCLE** brings the millennium back in chrome and flash. **Lacrimosa**, an Oracle × [Parabola](https://github.com/NoahIsARider/Parabola) collaboration, imagines the gods in a future of orbital docks and punched tape. **Bestiarium** pairs each traveler with a creature that could never have lived on Earth. Choose a portrait from the bottom two rows for 35 moon pearls or draw the new MUSE covers in the exclusive pool.
 
-![MUSE IV, Lacrimosa and Bestiarium, six new portraits in each row](docs/screens/last-thread.jpg)
+![MUSE II · FIN DE SIÈCLE, Lacrimosa and Bestiarium, six new portraits in each row](docs/screens/last-thread.jpg)
 
 ### Twelve more heroes
 
@@ -80,9 +86,9 @@ Draw a Fate card, pick two companions, and lead them through six acts of Greek t
 
 Choose **Ascent** to continue the original six acts or **Descent** to follow the Titans into Tartarus. Each path keeps its own save. Eighteen new characters join the deck. Each has a companion portrait.
 
-### MUSE · The first 18 covers
+### MUSE I · L’ALLURE
 
-Open **Card Skins → MUSE** to explore four issues, each with six covers and six original lines. Equip a single portrait or the complete set.
+The inaugural issue brings together 18 portraits, each defined by a glance, a gesture or the cut of a garment. Explore all five issues in **Card Skins → MUSE** for 42 covers across 36 skins. Equip a single portrait or the complete set.
 
 <img src="public/skins/muse/hera.png" alt="hera · Iridescence" width="16%"><img src="public/skins/muse/athena.png" alt="athena · The Cut" width="16%"><img src="public/skins/muse/medusa.png" alt="medusa · Eye Contact" width="16%"><img src="public/skins/muse/artemis.png" alt="artemis · Silver Arc" width="16%"><img src="public/skins/muse/persephone.png" alt="persephone · Two Seasons" width="16%"><img src="public/skins/muse/cassandra.png" alt="cassandra · Double Exposure" width="16%"><br>
 <img src="public/skins/muse/heracles.png" alt="heracles · Lionheart" width="16%"><img src="public/skins/muse/hermes.png" alt="hermes · In Transit" width="16%"><img src="public/skins/muse/hades.png" alt="hades · Last Light" width="16%"><img src="public/skins/muse/achilles.png" alt="achilles · Red Leather" width="16%"><img src="public/skins/muse/patroclus.png" alt="patroclus · Close Knit" width="16%"><img src="public/skins/muse/dionysus.png" alt="dionysus · After Hours" width="16%"><br>
