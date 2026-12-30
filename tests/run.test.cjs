@@ -139,3 +139,44 @@ test('Delphi chorus shields only when alive and free to act',()=>{
   enemies[1].hp=0;
   assert.equal(next(),0);
 });
+
+test('Loom heroes have unique identities and resolve their printed bonuses',()=>{
+  assert.equal(new Set(cards.map(c=>c.id)).size,79);
+  assert.equal(new Set(cards.map(c=>c.name)).size,cards.length);
+  const base=start('Oracle');
+  function play(id,extra={},stunned=false){
+    const enemy={...base.enemies[0],cell:5,hp:20,maxHp:20,ward:0,stunned,exposed:false};
+    return g.playSelectedCard({...base,allies:[{id,cell:10}],collection:[id],
+      selectedCard:id,hand:[id],selectedTarget:enemy.id,enemies:[enemy],
+      will:5,maxWill:20,burden:2,thread:1,favor:0,ward:0,...extra});
+  }
+  assert.equal(play('agamemnon',{ward:1}).enemies[0].hp,13);
+  assert.equal(play('orestes').burden,1);
+  assert.equal(play('orestes',{thread:0}).burden,3);
+  assert.equal(play('paris',{},true).enemies[0].hp,13);
+  assert.equal(play('menelaus').burden,1);
+  assert.equal(play('telemachus').thread,2);
+  assert.equal(play('talos').ward,6);
+  assert.equal(play('talos',{ward:1}).ward,4);
+  assert.equal(play('narcissus').ward,1);
+  assert.equal(play('adonis').will,11);
+  assert.equal(play('ganymede').will,7);
+  assert.equal(play('psyche').thread,2);
+  assert.equal(play('eros').favor,1);
+  assert.equal(play('asclepius').burden,1);
+});
+
+test('Loom portraits match the original 4:9 deck and each new hero has a skin',()=>{
+  const {loomHeroes}=require('../release/test-game/data.js');
+  const groups=[require('../src/anima.json').slice(6),require('../src/atelier.json').Wunderkammer.slice(6),require('../src/grandtour.json')];
+  const portraits=groups.flat();
+  assert.deepEqual(groups.map(g=>g.length),[6,6,6]);
+  assert.equal(new Set(portraits.map(p=>p.id)).size,18);
+  assert.equal(loomHeroes.length,12);
+  for(const hero of loomHeroes) assert.ok(portraits.some(p=>p.id===hero.id),hero.id);
+  for(const p of portraits) assert.ok(cards.some(c=>c.id===p.id)&&p.line&&p.film,p.id);
+  for(const path of [...loomHeroes.map(c=>g.cardImage(c.id)),...portraits.map(p=>p.image)]){
+    const png=require('node:fs').readFileSync('public/'+path);
+    assert.deepEqual([png.readUInt32BE(16),png.readUInt32BE(20)],[512,1152],path);
+  }
+});

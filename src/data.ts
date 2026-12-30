@@ -31,7 +31,23 @@ export const newcomers: RoleCard[] = [
   {"id":"atalanta","name":"Atalanta","epithet":"The Swift","fate":"I can hear the apple fall behind me.","ability":"Fleet Arrow","effect":"strike","power":5,"description":"Deal 5 damage."},
   {"id":"bellerophon","name":"Bellerophon","epithet":"The Rider","fate":"The sky has no foothold.","ability":"Wingbeat","effect":"bind","power":3,"description":"Deal 3 damage and stun."},
 ];
+export const loomHeroes: RoleCard[] = [
+  {"id":"agamemnon","name":"Agamemnon","epithet":"The High King","fate":"A thousand ships obeyed me. One girl asked me why.","ability":"Muster","effect":"strike","power":4,"description":"Deal 4 damage, plus 3 if you have Ward."},
+  {"id":"orestes","name":"Orestes","epithet":"The Acquitted","fate":"The vote was even. The footsteps never stopped.","ability":"Casting Vote","effect":"rewrite","power":7,"description":"Spend 1 Thread to deal 7 and shed 1 Burden. Without it, deal 3 and gain 1 Burden."},
+  {"id":"paris","name":"Paris","epithet":"The Shepherd Judge","fate":"I chose one face. The other two remembered mine.","ability":"Unerring Shaft","effect":"strike","power":4,"description":"Deal 4 damage, plus 3 against a stunned foe."},
+  {"id":"menelaus","name":"Menelaus","epithet":"The Husband","fate":"She spoke my name and the sword grew heavy.","ability":"Stay the Blade","effect":"ward","power":4,"description":"Gain 4 Ward and remove 1 Burden."},
+  {"id":"telemachus","name":"Telemachus","epithet":"The Son of Ithaca","fate":"I sailed to ask what he was like at my age.","ability":"First Voyage","effect":"insight","power":1,"description":"Gain 1 Favor and 1 Thread."},
+  {"id":"talos","name":"Talos","epithet":"The Apprentice","fate":"I saw a saw in the jaw of a fish. My uncle saw a rival.","ability":"Compass Arc","effect":"ward","power":3,"description":"Gain 3 Ward, doubled if you have no Ward."},
+  {"id":"narcissus","name":"Narcissus","epithet":"The Still Pool","fate":"He was the first to reach for me. We touched and he was gone.","ability":"Reflection","effect":"rewrite","power":8,"description":"Spend 1 Thread for 8 damage and 1 Ward. Without it, deal 3 and gain 1 Burden."},
+  {"id":"adonis","name":"Adonis","epithet":"The Brief Spring","fate":"Both queens counted the months. I counted the mornings.","ability":"Second Spring","effect":"mend","power":3,"description":"Restore 3 Will, doubled at half Will or less."},
+  {"id":"ganymede","name":"Ganymede","epithet":"The Cupbearer","fate":"From here I can still see the field where I left my flock.","ability":"Nectar","effect":"insight","power":1,"description":"Gain 1 Favor and restore 2 Will."},
+  {"id":"psyche","name":"Psyche","epithet":"The Lamp Bearer","fate":"One drop of oil taught me the weight of a promise.","ability":"Lamplight","effect":"bind","power":2,"description":"Deal 2 damage, stun and gain 1 Thread."},
+  {"id":"eros","name":"Eros","epithet":"The Unseen Archer","fate":"I knew the range of every arrow but the first.","ability":"Golden Point","effect":"bind","power":2,"description":"Deal 2 damage, stun and gain 1 Favor."},
+  {"id":"asclepius","name":"Asclepius","epithet":"The Last Physician","fate":"I asked the dead where it hurt. One answered.","ability":"Serpent Staff","effect":"mend","power":4,"description":"Restore 4 Will and remove 1 Burden."},
+];
+
 export const cards: RoleCard[] = [
+  ...loomHeroes,
   ...newcomers,
   { id: 'apollo', name: 'Apollo', epithet: 'The Clear Sight', fate: 'A truth revealed can still wound the one who sees it.', ability: 'Unclouded Sight', description: 'Read the enemy’s next intent. Draw a card and gain 1 Favor.', effect: 'insight', power: 1 },
   { id: 'athena', name: 'Athena', epithet: 'The Measured Hand', fate: 'Wisdom is the shape of a choice made before the blade falls.', ability: 'Aegis of Counsel', description: 'Raise a ward that absorbs 4 damage from the next enemy turn.', effect: 'ward', power: 4 },

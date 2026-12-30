@@ -34,5 +34,41 @@
     "film": "A Wind at Aulis",
     "line": "The wind came at last. The ships went one way, the doe and I another.",
     "image": "./skins/anima/iphigenia.png"
+  },
+  {
+    "id": "rhea",
+    "film": "The Hidden Hive",
+    "line": "While he listened for a baby crying, the mountain hummed.",
+    "image": "./skins/anima/rhea.png"
+  },
+  {
+    "id": "atlas",
+    "film": "Ice Shelf",
+    "line": "A glacier moves a finger’s breadth. I move with it.",
+    "image": "./skins/anima/atlas.png"
+  },
+  {
+    "id": "gaia",
+    "film": "Unfurling",
+    "line": "The first green thing on earth was curled into a fist.",
+    "image": "./skins/anima/gaia.png"
+  },
+  {
+    "id": "narcissus",
+    "film": "Surface Tension",
+    "line": "For once I let a petal fall between us.",
+    "image": "./skins/anima/narcissus.png"
+  },
+  {
+    "id": "psyche",
+    "film": "Blue Hour",
+    "line": "At dusk I open my wings and find a little daylight folded there.",
+    "image": "./skins/anima/psyche.png"
+  },
+  {
+    "id": "adonis",
+    "film": "Windflower",
+    "line": "Run with me. These fields will be another color by morning.",
+    "image": "./skins/anima/adonis.png"
   }
 ]

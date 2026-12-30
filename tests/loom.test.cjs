@@ -124,11 +124,11 @@ test('duplicate protection and no unaffordable draw',()=>{
  assert.equal(result.next.pearls,0)
  assert.equal(result.next.duplicates,0)
 })
-test('24 different guardians, 31 shop heroes, 12 starters',()=>{
+test('24 different guardians, 43 shop heroes, 12 starters',()=>{
  const guardians=l.paths.flatMap(p=>p[4].split(' '))
  assert.equal(new Set([...guardians,...l.starters]).size,36)
  assert(guardians.every(id=>l.all.includes(id)))
- assert.equal(l.all.filter(id=>!l.route(id)&&!l.starters.includes(id)).length,31)
+ assert.equal(l.all.filter(id=>!l.route(id)&&!l.starters.includes(id)).length,43)
 })
 
 test('achievement claims persist, require progress and pay once',()=>{

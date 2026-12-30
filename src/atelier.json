@@ -183,6 +183,42 @@
       "film": "The Heavyweight",
       "line": "Twelve rounds. My father still calls it practice.",
       "image": "./skins/wunderkammer/heracles.png"
+    },
+    {
+      "id": "agamemnon",
+      "film": "Going Once",
+      "line": "I know the gentleman in the back. He always bids in lives.",
+      "image": "./skins/wunderkammer/agamemnon.png"
+    },
+    {
+      "id": "paris",
+      "film": "Cut on the Bias",
+      "line": "Three fittings. One dress. I still dream about the other two.",
+      "image": "./skins/wunderkammer/paris.png"
+    },
+    {
+      "id": "ganymede",
+      "film": "Service Above the Clouds",
+      "line": "I can tell who is mortal. They thank me.",
+      "image": "./skins/wunderkammer/ganymede.png"
+    },
+    {
+      "id": "eros",
+      "film": "Right of Way",
+      "line": "You lowered your guard a second after I did.",
+      "image": "./skins/wunderkammer/eros.png"
+    },
+    {
+      "id": "talos",
+      "film": "The Escapement",
+      "line": "My uncle taught me how to make a wheel. I taught it when to stop.",
+      "image": "./skins/wunderkammer/talos.png"
+    },
+    {
+      "id": "asclepius",
+      "film": "The Last Prescription",
+      "line": "Shake gently. There is a whole summer in that bottle.",
+      "image": "./skins/wunderkammer/asclepius.png"
     }
   ],
   "Opus": [

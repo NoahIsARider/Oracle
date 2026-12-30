@@ -185,7 +185,7 @@ function App() {
     setFortuneDraw(deck);
   };
   const askAnother = () => { setFortuneQuestion(''); setFortuneDraw(null); };
-  const continueJourney = () => { const save = loadSaved(); if (save) setGame(save); };
+
   const openArchive = (from: 'title' | 'pause' | 'battle') => {
     setArchiveReturn(from);
     if (from === 'pause') setPaused(false);
@@ -206,7 +206,7 @@ function App() {
       <div className="world-backdrop" style={{ backgroundImage: `url("${publicAsset(backdropPath)}")` }} />
       <div className="world-vignette" />
       {panel&&<div className={'baz '+panel} role="dialog" aria-modal="true" onKeyDown={e=>{if(e.key==='Escape')show('')}}>
-       <button autoFocus onClick={()=>show('')}>← Title</button> <strong><Coin n={book.gold}/>　<Pearl n={book.pearls}/></strong>
+       <button autoFocus onClick={()=>show('')}>← Title</button> {panel==='shop'?<strong><Coin n={book.gold}/>　<Pearl n={book.pearls}/></strong>:<div className="atlas-key">✓ Passed　 ◆ You are here　 ○ Ahead</div>}
        {panel==='shop'?<Bazaar b={book} commit={commit} image={original}/>: [false,true].map(d=>{
          const saved=(d?hasBelow:hasSave)?loadSaved(d):null
          const i=saved?.chapter??0
@@ -221,11 +221,24 @@ function App() {
          ] as const
          const trail=stops.map(([x,y,c])=>(c?'C'+c+' ':'M')+x+' '+y).join(' ')
          return <Fragment key={Number(d)}>
-         <svg viewBox="0 0 100 100" preserveAspectRatio="none" style={{position:"absolute",inset:0,width:"100%",height:"100%",pointerEvents:"none"}}><path d={trail} fill="none" stroke="#ffdf9f" strokeWidth=".52" opacity=".76"/><path d={trail} fill="none" stroke="#702710" strokeWidth=".29" strokeLinecap="round" strokeDasharray=".55 .55"/></svg>
-         {places.map((place,j)=><button className="stop" style={{left:stops[j][0]+'%',top:stops[j][1]+'%'}} key={j} disabled={j!==i} title={place.place} onClick={()=>{
-           show('');if(saved){if(d)setGame(saved);else continueJourney()}else{soundGate(d);setDown(d);begin()}
-         }}>{j===i?(saved?'Resume · ':'')+(d?'Descent':'Ascent')+' · '+place.place.split(' · ')[0]:j+1}</button>)}
-         {saved&&<button style={{position:'absolute',right:'3%',bottom:d?'5%':'13%'}} onClick={()=>{show('');soundGate(d);setDown(d);begin()}}>New {d?'Descent':'Ascent'}</button>}
+         <svg viewBox="0 0 100 100" preserveAspectRatio="none" style={{position:"absolute",inset:0,width:"100%",height:"100%",pointerEvents:"none"}}><path d={trail} fill="none" stroke="#e8c084" strokeWidth=".52" opacity=".76"/><path d={trail} fill="none" stroke="#25180d" strokeWidth=".29" strokeLinecap="round" strokeDasharray=".55 .55"/></svg>
+         {places.map((place,j)=>{
+           const route=d?'Descent':'Ascent'
+           const here=j===i
+           const name=place.place.split(' · ')[0]
+           return <button key={j} className={'stop '+(here?'current':j<i?'passed':'ahead')} disabled={!here}
+             style={{left:stops[j][0]+'%',top:stops[j][1]+'%'}} title={place.place}
+             aria-current={here?'step':undefined} aria-label={route+' · '+place.place+' · '+(here?saved?'Continue':'Start':j<i?'Passed':'Locked')}
+             onClick={()=>{
+               if(!here)return
+               show('');setDown(d);setPaused(false);soundGate(d)
+               if(saved)setGame(saved)
+               else begin()
+             }}>
+             {here?<><b>◆ {route} · {j+1}</b><span>{name}{saved?.screen==='ending'?' · Epilogue':''}</span></>:j<i?'✓ '+(j+1):j+1}
+           </button>
+         })}
+         {saved&&<button className="reset-route" style={{bottom:d?'5%':'12%'}} onClick={()=>{show('');setDown(d);begin()}}>↺ Reset {d?'Descent':'Ascent'}</button>}
          </Fragment>
        })}
       </div>}{loom && <Loom book={book} commit={commit} image={cardImage} close={()=>openLoom(false)}/>}
@@ -274,6 +287,7 @@ function App() {
         <section className="run-pick" role="dialog" aria-label="Choose difficulty">
           <div className="screen-kicker">{down?'DESCENT':'ASCENT'} · SIX ACTS</div>
           <h1>Choose your trial</h1>
+          {(down?hasBelow:hasSave)&&<p>Choosing a difficulty replaces your {down?'Descent':'Ascent'} journey from Act I. Your other journey and collection are safe.</p>}
           <div className="run-options">
             {(Object.keys(difficulties) as Difficulty[]).map(key => {
               const level = difficulties[key];
@@ -284,7 +298,7 @@ function App() {
               </button>;
             })}
           </div>
-          <button className="quiet-action" onClick={() => setChoosing(false)}>← Back</button>
+          <button className="quiet-action" onClick={() => {setChoosing(false);if(game.screen==="title")show("map")}}>← Back</button>
         </section>
       </div>}
 
@@ -467,7 +481,7 @@ function App() {
             <h1>{game.endingTitle}</h1>
             <p>{game.endingText}</p>
             <div className="ending-ledger"><div><small>THREADS REWRITTEN</small><b>{game.rewrites}</b></div><div><small>FATES ACCEPTED</small><b>{game.acceptances}</b></div><div><small>FAVOR WON</small><b>{game.favor}</b></div><div><small>BURDEN CARRIED</small><b>{game.burden}</b></div></div>
-            <div className="ending-actions"><button className="primary-action" onClick={begin}><span>Begin Another Reading</span><b>↗</b></button><button className="quiet-action" onClick={() => openArchive('title')}>Visit the Card Archive <span>→</span></button></div>
+            <div className="ending-actions"><button className="primary-action" onClick={()=>{setDown(!!game.descent);begin()}}><span>Begin Another Reading</span><b>↗</b></button><button className="quiet-action" onClick={() => openArchive('title')}>Visit the Card Archive <span>→</span></button></div>
           </div>
         </section>
       )}

@@ -1,12 +1,12 @@
 # Oracle · The Loom of Stars
 
-**Version 5.0.0**
+**Version 5.1.0** · 79 heroes · 504 skins · [Download for Windows](https://github.com/NoahIsARider/Oracle/releases/download/v5.1.0/Oracle.5.1.0.exe)
 
 ![The Loom of Stars](docs/screens/loom5.jpg)
 
 Start with twelve heroes. In **The Loom**, play six tarot trials on a single local profile. Defeat guardians to collect 24 path heroes and earn stardust for the Merchant. Keep at least ten cards in your pack. New campaigns use your current pack.
 
-Open **Story** and select a marked location to ascend or descend. Each cleared act grants 15 moon pearls. Buy a portrait for 35 pearls or draw from the exclusive pool for 50. Duplicates automatically return 20. Progress stays on this device.
+Open **Story** and click the diamond on either route to start or resume at the saved location. Both routes advance in order. Resetting one leaves the other intact. Each cleared act grants 15 moon pearls. Buy a portrait for 35 pearls or draw from the exclusive pool for 50. Duplicates automatically return 20. Progress stays on this device.
 
 ![Story map](docs/screens/atlas5.jpg)
 
@@ -33,6 +33,18 @@ Two consecutive duplicates guarantee a missing portrait on the next draw while a
 Open **The Loom → Achievements** to check twelve milestones. Claim moon pearls once per milestone. Career and collection milestones use existing progress. Story milestones register when you reach a successful ending in this version.
 
 ![Achievements](docs/screens/achievements5.jpg)
+
+### Twelve more heroes
+
+The Merchant offers twelve new cards for 60 stardust each. Agamemnon, Orestes, Paris and Menelaus carry the war home. Telemachus sets sail, and Talos opens his uncle’s toolbox. Narcissus, Psyche, Adonis, Eros, Ganymede and Asclepius join them.
+
+![The twelve new hero cards](docs/screens/loom-heroes.jpg)
+
+### Anima Mundi · Wunderkammer · Grand Tour
+
+Living couture, six private trades and a journey to the edge of the world. Draw the six **Anima Mundi** portraits or choose any **Wunderkammer** or **Grand Tour** portrait for 35 moon pearls.
+
+![Anima Mundi, Wunderkammer and Grand Tour, six new portraits per row](docs/screens/loom-collections.jpg)
 
 ## The Abyss · 4.2.0
 
@@ -111,29 +123,20 @@ Backrooms, Pearl, Men (2022), Enemy, Incendies and Apocalypse Now join the colle
 
 In Descent, reading a forbidden verse grants two opening actions and two Thread. The ruler gains range three and one extra damage. After victory, inherit the power, release its keeper or give up maximum Will to strengthen your next recruit.
 
-#### I · The Bronze Gate
-
-<img src="docs/screens/abyss-act1.jpg" alt="Descent battle in TARTARUS" width="100%">
-
-#### II · The Forgotten Sea
-
-<img src="docs/screens/abyss-act2.jpg" alt="Descent battle in THE OUTER RIVER" width="100%">
-
-#### III · The First Fire
-
-<img src="docs/screens/abyss-act3.jpg" alt="Descent battle in THE CAUCASUS BELOW" width="100%">
-
-#### IV · The Weight of Heaven
-
-<img src="docs/screens/abyss-act4.jpg" alt="Descent battle in WESTERN PILLARS" width="100%">
-
-#### V · The Devouring Father
-
-<img src="docs/screens/abyss-act5.jpg" alt="Descent battle in THE HALL OF HOURS" width="100%">
-
-#### VI · The Last God
-
-<img src="docs/screens/abyss-act6.jpg" alt="Descent battle in BENEATH THE THRONE" width="100%">
+<table>
+<tr>
+<td width="50%"><strong>I · The Bronze Gate</strong><br><img src="docs/screens/abyss-act1.jpg" alt="I · The Bronze Gate" width="100%"></td>
+<td width="50%"><strong>II · The Forgotten Sea</strong><br><img src="docs/screens/abyss-act2.jpg" alt="II · The Forgotten Sea" width="100%"></td>
+</tr>
+<tr>
+<td width="50%"><strong>III · The First Fire</strong><br><img src="docs/screens/abyss-act3.jpg" alt="III · The First Fire" width="100%"></td>
+<td width="50%"><strong>IV · The Weight of Heaven</strong><br><img src="docs/screens/abyss-act4.jpg" alt="IV · The Weight of Heaven" width="100%"></td>
+</tr>
+<tr>
+<td width="50%"><strong>V · The Devouring Father</strong><br><img src="docs/screens/abyss-act5.jpg" alt="V · The Devouring Father" width="100%"></td>
+<td width="50%"><strong>VI · The Last God</strong><br><img src="docs/screens/abyss-act6.jpg" alt="VI · The Last God" width="100%"></td>
+</tr>
+</table>
 
 ## Download
 
@@ -311,8 +314,6 @@ The archive at the join between the two casts, all twenty four of the new names 
 
 You turn three cards from a six card spread. The first is your **Fate**, it cannot be changed. The other two become your companions on the board. Every card belongs to one mythic character, and that character has one power.
 
-<img src="docs/screens/battle-act1.png" alt="Act I board at the gates of Thebes" width="100%">
-
 Each round grants two actions, plus one on Story and one from Act IV onward. You can play a card, step or swap allies across adjacent cells, or both. Once a round, select a card and choose **Cycle** to trade it for a reserve card for free. Every card requires its own named ally to be within range, so the board is as much about positioning as it is about damage.
 
 | Resource | Meaning |
@@ -347,15 +348,20 @@ The pause menu keeps the run between turns, and the full rules sit one key away 
 | V | [Troy, the Western Wall](docs/screens/eclipse-act5.jpg) | What will the ship carry? |
 | VI | [Delphi, the Inner Sanctuary](docs/screens/eclipse-act6.jpg) | How will you answer the Fates? |
 
-<img src="docs/screens/battle-act2.png" alt="Act II, the bridal hall at Corinth" width="100%">
-
-<img src="docs/screens/battle-act3.png" alt="Act III, under the bronze maze at Knossos" width="100%">
-
-<img src="docs/screens/eclipse-act4.jpg" alt="Act IV, the Sun Court of Olympus" width="100%">
-
-<img src="docs/screens/eclipse-act5.jpg" alt="Act V, the burning walls of Troy" width="100%">
-
-<img src="docs/screens/eclipse-act6.jpg" alt="Act VI, the inner sanctuary at Delphi" width="100%">
+<table>
+<tr>
+<td width="50%"><strong>I · Thebes, Eastern Gate</strong><br><img src="docs/screens/battle-act1.png" alt="I · Thebes, Eastern Gate" width="100%"></td>
+<td width="50%"><strong>II · Corinth, the Bridal Hall</strong><br><img src="docs/screens/battle-act2.png" alt="II · Corinth, the Bridal Hall" width="100%"></td>
+</tr>
+<tr>
+<td width="50%"><strong>III · Knossos, the Bronze Maze</strong><br><img src="docs/screens/battle-act3.png" alt="III · Knossos, the Bronze Maze" width="100%"></td>
+<td width="50%"><strong>IV · Olympus, the Sun Court</strong><br><img src="docs/screens/eclipse-act4.jpg" alt="IV · Olympus, the Sun Court" width="100%"></td>
+</tr>
+<tr>
+<td width="50%"><strong>V · Troy, the Western Wall</strong><br><img src="docs/screens/eclipse-act5.jpg" alt="V · Troy, the Western Wall" width="100%"></td>
+<td width="50%"><strong>VI · Delphi, the Inner Sanctuary</strong><br><img src="docs/screens/eclipse-act6.jpg" alt="VI · Delphi, the Inner Sanctuary" width="100%"></td>
+</tr>
+</table>
 
 At Delphi, stun or defeat the Chorus to stop it weaving 3 Ward around Atropos each round. Each act ends with a story choice that changes your standing in the next one, and between acts a new character card surfaces and joins the circle. The choices compound. A first reading and a fourth reading do not end in the same place.
 
@@ -377,7 +383,7 @@ The epilogue keeps a ledger of what you rewrote, what you accepted, how much Fav
 
 A reading that never touches your run. Hold one question in mind, draw three cards from the whole deck, major and minor, and get the past, the present and the possible. A card can arrive reversed, and a reversed card answers with its other voice.
 
-The **Ancient Echoes** switch sits under the question. On, the echo deck joins the draw; off, the reading draws from the 118 cards of the main deck alone (67 characters, twenty two classic arcana and twenty nine minor arcana). The switch is a preference, so it never touches a run or its save.
+The **Ancient Echoes** switch sits under the question. On, the echo deck joins the draw; off, the reading draws from the 130 cards of the main deck alone (79 characters, twenty two classic arcana and twenty nine minor arcana). The switch is a preference, so it never touches a run or its save.
 
 <img src="docs/screens/fortune-reading.png" alt="A three card reading with an Ancient Echo answering" width="100%">
 
@@ -385,7 +391,7 @@ A reading with one echo in it: two character cards and Cancer, an echo of the si
 
 ## The deck
 
-The archive contains 142 cards, including 67 character cards drawn from epic and tragedy rather than from a generic fantasy cast, twenty two classic arcana from the old tarot deck, twenty nine minor arcana signs, and the twenty four Ancient Echoes of the DLC. Gods who govern things, mortals who were governed by them, the old deck that outlived them, the small cards that speak for the everyday, and the echoes that answer from before Olympus.
+The archive contains 154 cards, including 79 character cards drawn from epic and tragedy rather than from a generic fantasy cast, twenty two classic arcana from the old tarot deck, twenty nine minor arcana signs, and the twenty four Ancient Echoes of the DLC. Gods who govern things, mortals who were governed by them, the old deck that outlived them, the small cards that speak for the everyday, and the echoes that answer from before Olympus.
 
 <img src="docs/screens/deck.png" alt="The archive above the DLC: both casts and the minor arcana" width="100%">
 
@@ -424,7 +430,7 @@ The game keeps its own save in `localStorage`, so a run survives a reload and th
 
 ```
 src/
-  data.ts       67 character cards, 29 minor arcana, 22 classic arcana, 24 Ancient Echoes, six Ascent acts
+  data.ts       79 character cards, 29 minor arcana, 22 classic arcana, 24 Ancient Echoes, six Ascent acts
   game.ts       the whole rules engine as pure state transitions
   App.tsx       every screen: title, oracle reading, draft, board, archive, epilogue
   styles.css    the manuscript look, all of it

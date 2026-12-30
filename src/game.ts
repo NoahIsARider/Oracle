@@ -352,7 +352,10 @@ export function playSelectedCard(state: GameState): GameState {
     case 'strike':
       {
       const wasExposed = Boolean(target?.exposed);
-      deal(card.power + (card.id === 'jason' && state.allies.length >= 4 ? 2 : 0)
+      deal(card.power
+        + (card.id === 'agamemnon' && ward > 0 ? 3 : 0)
+        + (card.id === 'paris' && target?.stunned ? 3 : 0)
+        + (card.id === 'jason' && state.allies.length >= 4 ? 2 : 0)
         + (card.id === 'clytemnestra' && state.will * 2 < state.maxWill ? 3 : 0));
       if (card.id === 'electra' && !wasExposed && target && target.hp > 0) enemies.find((enemy) => enemy.id === target.id)!.exposed = true;
       }
@@ -360,14 +363,16 @@ export function playSelectedCard(state: GameState): GameState {
     case 'ward':
       if (state.gifts.includes('seal')) thread += 1;
       if (supportAttack) deal(2);
-      ward += card.power;
+      ward += card.id === 'talos' && ward === 0 ? card.power * 2 : card.power;
+      if (card.id === 'menelaus') burden = Math.max(0, burden - 1);
       if (card.id === 'daedalus') thread++;
       if (card.id === 'hera') favor += 1;
       break;
     case 'mend':
       if (state.gifts.includes('flame')) ward += 2;
       if (supportAttack) deal(2);
-      will = Math.min(state.maxWill, will + card.power);
+      will = Math.min(state.maxWill, will + card.power * (card.id === 'adonis' && will * 2 <= state.maxWill ? 2 : 1));
+      if (card.id === 'asclepius') burden = Math.max(0, burden - 1);
       if (card.id === 'andromache') ward += 2;
       if (card.id === 'persephone' && discard.length > 0) {
         const recoverIndex = discard.findIndex((id) => id !== card.id);
@@ -383,6 +388,8 @@ export function playSelectedCard(state: GameState): GameState {
     case 'rewrite':
       if (thread > 0) {
         thread -= 1;
+        if (card.id === 'orestes') burden = Math.max(0, burden - 1);
+        if (card.id === 'narcissus') ward++;
         deal(card.power);
       } else {
         deal(3);
@@ -390,6 +397,8 @@ export function playSelectedCard(state: GameState): GameState {
       }
       break;
     case 'insight':
+      if (card.id === 'telemachus') thread++;
+      if (card.id === 'ganymede') will = Math.min(state.maxWill, will + 2);
       favor += card.power === 1 ? 1 : 0;
       if (supportAttack) deal(2);
       if (card.id === 'oedipus' || card.id === 'electra') {
@@ -420,6 +429,8 @@ export function playSelectedCard(state: GameState): GameState {
         deal(card.power);
         const foe = enemies.find((enemy) => enemy.id === target.id)!;
         foe.stunned = true;
+        if (card.id === 'psyche') thread++;
+        if (card.id === 'eros') favor++;
         if (card.id === 'minos') foe.exposed = true;
       }
       break;

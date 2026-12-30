@@ -45,7 +45,7 @@ for(let j=0;j<6000&&b.pearls<35*direct.length+150*rare.length;j++){
  }
 }
 for(const id of l.all)b=l.buy(b,id)
-assert.equal(b.owned.length,67)
+assert.equal(b.owned.length,79)
 console.log('Full collection',b.owned.length,b.pearls)
 
 for(const x of direct)b=l.buy(b,x,true)

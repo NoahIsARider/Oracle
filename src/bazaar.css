@@ -11,3 +11,15 @@
 .goods .won img{filter:drop-shadow(0 0 14px gold);animation:turn-in .5s}
 .stall button:disabled{opacity:.75}
 .stall input{text-align:center;width:15em}
+
+.baz.map{color:#231608}
+.baz.map button,.atlas-key{margin:0;background:#edca96;color:#23180c;border:1px solid #291c0e;border-radius:0;box-shadow:0 0 0 2px #edca96,0 0 0 3px #382411}
+.baz.map>button:first-child,.atlas-key,.baz.map .reset-route{position:absolute;right:3%;z-index:2}
+.atlas-key{right:auto;left:19%;top:6%;padding:.42em 1em}
+.baz.map .stop{border-radius:50%;width:2.6em;height:2.6em;padding:0;opacity:1;font-size:1.12vw}
+.baz.map .ahead{background:#d9b380;color:#594124;border-style:dashed}
+.baz.map .passed{font-weight:bold;border:3px double}
+.baz.map .current,.baz.map button:enabled:hover{background:#271c13;color:#ffdda6;box-shadow:0 0 0 2px #edca96,0 0 0 4px #271c13,0 5px 15px #25150999}
+.baz.map .current{width:auto;height:auto;border-radius:2px;padding:.4em .95em;text-align:center;z-index:1}
+.baz.map .current span{display:block;font-size:.87em;letter-spacing:.075em}
+.baz.map .current:hover,.baz.map .current:focus-visible{transform:translate(-50%,-50%) scale(1.07)}

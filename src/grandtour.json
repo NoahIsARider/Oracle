@@ -1,0 +1,38 @@
+[
+  {
+    "id": "menelaus",
+    "film": "The Outer Rocks",
+    "line": "The waves have worn the names off every ship. I can still pick out hers.",
+    "image": "./skins/grandtour/menelaus.png"
+  },
+  {
+    "id": "telemachus",
+    "film": "Islands in Gold",
+    "line": "There are so many ways home from here. I begin to understand him.",
+    "image": "./skins/grandtour/telemachus.png"
+  },
+  {
+    "id": "orestes",
+    "film": "After the Verdict",
+    "line": "For one long moment the thunder drowned them out.",
+    "image": "./skins/grandtour/orestes.png"
+  },
+  {
+    "id": "prometheus",
+    "film": "The Borrowed Spark",
+    "line": "From here you can almost believe the mountain never missed it.",
+    "image": "./skins/grandtour/prometheus.png"
+  },
+  {
+    "id": "mnemosyne",
+    "film": "Double Summit",
+    "line": "The mountain in the water is the first to lose the light.",
+    "image": "./skins/grandtour/mnemosyne.png"
+  },
+  {
+    "id": "bellerophon",
+    "film": "The Lower Sky",
+    "line": "We stood above the clouds until he folded his wings.",
+    "image": "./skins/grandtour/bellerophon.png"
+  }
+]

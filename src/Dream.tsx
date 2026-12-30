@@ -22,6 +22,7 @@ function byCharacter<T extends { id: string }>(skins: T[]) {
   return [...skins].sort((a, b) => lookup(a.id).name.localeCompare(lookup(b.id).name, 'en'));
 }
 
+import grandTour from './grandtour.json';
 import anima from './anima.json';
 import vesper from './vesper.json';
 import palimpsest from './palimpsest.json';
@@ -37,12 +38,13 @@ const relics = ['apollo','athena','hades','medea','hermes','cassandra'].map(id=>
  return {id,film:future?'Neon Oracle':'Ash Sanctuary',line:cardById(id).fate,image:'./skins/'+id+'-'+(future?'cyberpunk':'wasteland')+'.png'}
 })
 const themes: Record<string, string> = {
+  'Grand Tour': 'Six travelers at the edge of the known world. Each took a different road home.',
   Relics: 'Six rare portraits from the arcade and the ash sanctuary.',
   MUSE: 'Three issues. Eighteen portraits. A myth caught in the light.',
   Opus: 'Six paintings, six lives caught in the instant before the story changes.',
   Eden: 'The gods are gone. At dawn and dusk, the living write the first lines of a new epic.',
   Apocrypha: 'Six forbidden gospels survived in the margins of a single prayer book.',
-  Wunderkammer: 'Six trades, six silhouettes. A private showing after the museum closes.',
+  Wunderkammer: 'Twelve trades, twelve silhouettes. A private showing after the museum closes.',
   Vanguard: 'The Titans power the engines below. Above the clouds, their children learn to fly.',
   Rhapsody: 'Nine stages. In two of them, a white lily rests on an empty chair.',
   Pentimento: 'Six watercolours. Beneath each face, a life the city tried to paint over.',
@@ -58,6 +60,7 @@ const themes: Record<string, string> = {
 };
 
 const collections = {
+  'Grand Tour': grandTour,
   MUSE: atelier.MUSE,
   Relics: byCharacter(relics),
   Opus: atelier.Opus,

@@ -1,5 +1,5 @@
 /// <reference types="vite/client" />
-import {fresh,type Book} from './loom'
+import {all,fresh,type Book} from './loom'
 
 const studio=import.meta.env.DEV && import.meta.env.VITE_ORACLE_STUDIO==='1'
 // Preserve the last ordinary chronicle without mixing collections or Studio data.
@@ -16,6 +16,10 @@ export function readBook():Book{
  if(raw){
    const book=JSON.parse(raw)
    if(book.version!==1)throw Error('Unknown save version')
+   if(testing) for(const hero of all) {
+     if(!book.owned.includes(hero)){book.owned.push(hero);book.deck.push(hero)}
+     if(!book.stars.includes(hero))book.stars.push(hero)
+   }
    return {pearls:0,...book}
  }
  const b=fresh(testing)
