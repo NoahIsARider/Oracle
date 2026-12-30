@@ -415,6 +415,80 @@
       "image": "./skins/lacrimosa/tiresias.png"
     }
   ],
+  "Metamorphosis": [
+    {
+      "id": "sisyphus",
+      "film": "Marble",
+      "line": "This morning the stone took a step with me.",
+      "image": "./skins/metamorphosis/sisyphus.png"
+    },
+    {
+      "id": "electra",
+      "film": "Black Porcelain",
+      "line": "I know exactly where to put the gold. I remember every break.",
+      "image": "./skins/metamorphosis/electra.png"
+    },
+    {
+      "id": "thanatos",
+      "film": "Mercury",
+      "line": "Hold still, little one. You have all afternoon.",
+      "image": "./skins/metamorphosis/thanatos.png"
+    },
+    {
+      "id": "minos",
+      "film": "Obsidian",
+      "line": "From the throne I could see the way out. I never told them.",
+      "image": "./skins/metamorphosis/minos.png"
+    },
+    {
+      "id": "mnemosyne",
+      "film": "Amber",
+      "line": "The bee is gone. The summer is still here.",
+      "image": "./skins/metamorphosis/mnemosyne.png"
+    },
+    {
+      "id": "theseus",
+      "film": "Scarlet Silk",
+      "line": "I followed her thread home. I should have followed it back.",
+      "image": "./skins/metamorphosis/theseus.png"
+    },
+    {
+      "id": "eurydice",
+      "film": "Ice",
+      "line": "Just before he turned, I felt the sun on my wrist.",
+      "image": "./skins/metamorphosis/eurydice.png"
+    },
+    {
+      "id": "prometheus",
+      "film": "Molten Copper",
+      "line": "The first thing they made was a hearth. I would do it again.",
+      "image": "./skins/metamorphosis/prometheus.png"
+    },
+    {
+      "id": "oedipus",
+      "film": "Broken Mirror",
+      "line": "Every witness gave the same description. Mine.",
+      "image": "./skins/metamorphosis/oedipus.png"
+    },
+    {
+      "id": "odysseus",
+      "film": "Sea Glass",
+      "line": "The sea has worn me smooth. My dog still knew me.",
+      "image": "./skins/metamorphosis/odysseus.png"
+    },
+    {
+      "id": "clytemnestra",
+      "film": "Ruby",
+      "line": "I fastened the clasp on her wedding dress. They told me it was a wedding.",
+      "image": "./skins/metamorphosis/clytemnestra.png"
+    },
+    {
+      "id": "zeus",
+      "film": "Diamond",
+      "line": "For one bright instant, every flaw in heaven shows.",
+      "image": "./skins/metamorphosis/zeus.png"
+    }
+  ],
   "Blue Blood": [
     {
       "id": "hades",

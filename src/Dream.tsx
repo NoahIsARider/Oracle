@@ -38,6 +38,7 @@ const relics = ['apollo','athena','hades','medea','hermes','cassandra'].map(id=>
  return {id,film:future?'Neon Oracle':'Ash Sanctuary',line:cardById(id).fate,image:'./skins/'+id+'-'+(future?'cyberpunk':'wasteland')+'.png'}
 })
 const themes: Record<string, string> = {
+  Metamorphosis: 'What we endure becomes what we are.',
   'Grand Tour': 'Six travelers at the edge of the known world. Each took a different road home.',
   Relics: 'Six rare portraits from the arcade and the ash sanctuary.',
   'Blue Blood': 'Nobility lies in the command of oneself.',
@@ -63,6 +64,7 @@ const themes: Record<string, string> = {
 };
 
 const collections = {
+  Metamorphosis: atelier.Metamorphosis,
   'Grand Tour': grandTour,
   'Blue Blood': atelier['Blue Blood'],
   Bestiarium: atelier.Bestiarium,
