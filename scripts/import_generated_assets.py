@@ -59,17 +59,18 @@ def draw_name(card: Image.Image, name: str):
 
 # The rare sheet is 1024x1536: six panels split by hairlines in cream gutters. The
 # panels are not equal thirds (teal frames 325 / 323 / 294 px) and each carries a cream
-# matte with rounded corners that belongs to the card. Take each panel from hairline to
-# hairline (sheet edge where there is none) so the matte stays: x = 0/352/703/1024,
-# y = 14..761 for the top row and 774..1530 for the bottom row.
+# matte with rounded corners that belongs to the card. x = 0/352/703/1024 from hairline
+# to hairline. The sheet also clips the top ornament (cartouche) at the top hairline
+# (y=14 and y=774), so the crop starts a few px above it to keep the cream band (0..761
+# for the top row, 763..1530 for the bottom row) instead of ending flush on the cut.
 RARE_SHEET = "exec-19490cd5-5c31-443a-ae85-3fa1e4db25c3.png"
 RARE_SKIN_BOXES = {
-    "apollo-cyberpunk.png": (0, 14, 352, 761),
-    "athena-wasteland.png": (352, 14, 703, 761),
-    "hades-cyberpunk.png": (703, 14, 1024, 761),
-    "medea-wasteland.png": (0, 774, 352, 1530),
-    "hermes-cyberpunk.png": (352, 774, 703, 1530),
-    "cassandra-wasteland.png": (703, 774, 1024, 1530),
+    "apollo-cyberpunk.png": (0, 0, 352, 761),
+    "athena-wasteland.png": (352, 0, 703, 761),
+    "hades-cyberpunk.png": (703, 0, 1024, 761),
+    "medea-wasteland.png": (0, 763, 352, 1530),
+    "hermes-cyberpunk.png": (352, 763, 703, 1530),
+    "cassandra-wasteland.png": (703, 763, 1024, 1530),
 }
 
 
