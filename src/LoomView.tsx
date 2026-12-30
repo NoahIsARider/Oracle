@@ -2,7 +2,7 @@ import {Artifact} from './Artifact'
 import {Coin,Icon,Pearl} from './Sigil';
 import {useState,useEffect,useRef} from 'react'
 import {cards,cardById} from './data'
-import {talents,paths,arts,estates,arenas,art,aim,rounds,rival,strength,rhyme,blow,start,play,claim,milestones,boons,events,coins,moons,rune,route,toggleDeck,type Book,type Trial} from './loom'
+import {lastThreadSteps,revealMoirai,talents,paths,arts,estates,arenas,art,aim,rounds,rival,strength,rhyme,blow,start,play,claim,milestones,boons,events,coins,moons,rune,route,toggleDeck,type Book,type Trial} from './loom'
 
 import './loom.css'
 
@@ -39,6 +39,9 @@ export function Loom({book:b,commit,image,close}:Props){
  const p=b.paths[page],t=p?.trial,path=paths[page]
  const [level,setLevel]=useState(0)
  const tier=t&&!t.ended?t.tier:level
+ const steps=lastThreadSteps(b)
+ const revealed=b.owned.includes('moirai')
+ const canReveal=!revealed&&steps.every(x=>x.done)
  const goals=milestones(b)
  const ready=goals.filter(m=>m.count>=m.goal&&!b.claimed?.includes(m.id)).length
  const guardian=path?.[4].split(' ')[tier]
@@ -54,11 +57,25 @@ export function Loom({book:b,commit,image,close}:Props){
  return <dialog className={t&&!t.ended?"loom in-trial":"loom"} data-path={page} ref={dialog} onCancel={close}>
  <header><button onClick={()=>page===-1?close():go(-1)}>← {page===-1?'Title':'Paths'}</button>
  <strong><Coin n={b.gold}/>　<Pearl n={b.pearls}/></strong>
+ <button onClick={()=>go(10)} className={canReveal?"thread-ready":""}>✧ The Last Thread{canReveal?" · Reveal":""}</button>
  <button onClick={()=>go(9)}>Achievements{ready?' · '+ready:''}</button>
  <button aria-pressed={page===6} onClick={()=>go(6)}>Tarot pack · {b.deck.length}</button>
  <button onClick={close}>Close</button></header>
  <main key={page}>{path&&<div className="echo-wall"><Vista i={page}/></div>}
- {page===9?<><small>THE LOOM　·　{goals.filter(m=>m.count>=m.goal).length} / {goals.length}</small><h1>Achievements</h1>
+ {page===10?<section className="last-thread">
+ <button className="thread-card" aria-label={revealed?'Moirai revealed':'Turn the last card'} disabled={!canReveal}
+  onClick={()=>{if(commit(revealMoirai(b)))chime(3)}}>
+  <img key={String(revealed)} className={revealed?'thread-face':''} src={revealed?image('moirai'):'./cards/oracle-thread-card-back.png'} alt=""/>
+ </button>
+ <div aria-live="polite"><small>ORACLE　/　THE LAST THREAD</small>
+ <h1>{revealed?'Moirai':'The final card'}</h1>
+ {revealed?<><p><em>“{cardById('moirai').fate}”</em></p>
+ <h2>{cardById('moirai').ability}</h2><p>{cardById('moirai').description}</p>
+ <button onClick={()=>go(6)}>View tarot pack</button></>:<>
+ <p>Finish both stories and defeat each guardian on Mythic. The victories can come in any order.</p>
+ <ul>{steps.map(({name,done})=><li key={name} className={done?'woven':''}>{done?'✓':'○'}　{name}</li>)}</ul>
+ <strong>{canReveal?'Turn the card to welcome the Fates into your pack.':steps.filter(x=>x.done).length+' / 8 threads woven'}</strong></>}
+ </div></section>:page===9?<><small>THE LOOM　·　{goals.filter(m=>m.count>=m.goal).length} / {goals.length}</small><h1>Achievements</h1>
  <div className="accolades">{goals.map(m=><button key={m.id} disabled={m.count<m.goal||b.claimed?.includes(m.id)} onClick={()=>commit(claim(b,m.id))}>
  <Artifact id={m.icon}/><b>{m.title}</b><span>{Math.min(m.goal,m.count)} / {m.goal} {m.label}</span>
  <progress max={m.goal} value={m.count}/><div>{b.claimed?.includes(m.id)?'✓ Claimed':<>{m.count>=m.goal?'Claim ':''}<Pearl n={m.reward}/></>}</div>
@@ -79,7 +96,7 @@ export function Loom({book:b,commit,image,close}:Props){
  <div className="library">{cards.filter(c=>filter==='All'||filter===c.effect||(filter==='In pack'?b.deck.includes(c.id):filter==='Locked'&&!b.owned.includes(c.id))).sort((a,z)=>a.name.localeCompare(z.name)).map(c=>{
  const owned=b.owned.includes(c.id),inDeck=b.deck.includes(c.id)
  return <button key={c.id} title={c.description} aria-pressed={inDeck} disabled={owned?inDeck&&b.deck.length<=10:true} onClick={()=>commit(toggleDeck(b,c.id))}>
- <img src={image(c.id)} alt=""/><b>{b.stars.includes(c.id)?'★ ':''}{c.name}</b><small>{c.effect}</small><span>{owned?inDeck?'✓ In pack':'Add to pack':route(c.id)?.[0]??"Merchant"}</span></button>})}</div></>:
+ <img src={image(c.id)} alt=""/><b>{b.stars.includes(c.id)?'★ ':''}{c.name}</b><small>{c.effect}</small><span>{owned?inDeck?'✓ In pack':'Add to pack':c.id==="moirai"?"The Last Thread":route(c.id)?.[0]??"Merchant"}</span></button>})}</div></>:
  <><small>{path[0]}　·　{p.xp} XP　·　{p.wins} VICTORIES　·　{p.perfect} PERFECT</small>
  <h1>{path[1]}</h1>
  {(!t||t.ended)?<div className="intro">{t?.prize||t?.awakened?<div className="prizes">{[t.prize,t.awakened].map((id,j)=>id&&<div key={j}><img src={image(id)} alt={cardById(id).name}/><small>{j?'★ Awakened':'New hero'}</small><b>{cardById(id).name}</b></div>)}</div>:<div className="portrait-loom"><Vista i={page}/><Medal i={page}/></div>}<section>

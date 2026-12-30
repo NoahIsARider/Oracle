@@ -1,11 +1,10 @@
 import {useState} from 'react'
 import {skins,seriesOf,exclusive,lookup} from './Dream'
 import {Coin,Pearl} from './Sigil'
-import {all,drawSkin,route,starters,price,costume,buy,type Book} from './loom'
+import {merchantHeroes as heroes,drawSkin,price,costume,buy,type Book} from './loom'
 import {testing} from './profile'
 import './bazaar.css'
 
-const heroes=all.filter(id=>!route(id)&&!starters.includes(id))
 const pool=skins.filter(exclusive)
 const regular=skins.filter(f=>!exclusive(f))
 export function Bazaar({b,commit,image}:{b:Book,commit:(next:Book)=>boolean,image:(id:string)=>string}){

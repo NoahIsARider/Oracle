@@ -4,7 +4,7 @@ const fs=require('fs')
 let direct=[],rare=[]
 function collect(x,special){
  if(x.image){assert(fs.existsSync('dist/'+x.image),x.image);(special?rare:direct).push(x.image);return}
- for(const [key,v] of Object.entries(x))collect(v,special||['MUSE','Mourning Star'].includes(key))
+ for(const [key,v] of Object.entries(x))collect(v,special||['Blue Blood','MUSE','Mourning Star'].includes(key))
 }
 for(const f of fs.readdirSync('src').filter(x=>x.endsWith('.json')))collect(JSON.parse(fs.readFileSync('src/'+f)),['anima.json','vanguard.json','eclipse.json','kallisti.json'].includes(f))
 for(const id of ['apollo','athena','hades','medea','hermes','cassandra']){
@@ -45,7 +45,12 @@ for(let j=0;j<6000&&b.pearls<35*direct.length+150*rare.length;j++){
  }
 }
 for(const id of l.all)b=l.buy(b,id)
-assert.equal(b.owned.length,79)
+assert.equal(b.owned.length,96)
+assert(b.paths.every(p=>p.mythic))
+assert.equal(l.revealMoirai(b),b)
+// Supply the two campaign flags recorded by App on successful endings.
+b=l.revealMoirai({...b,endings:['above','below']})
+assert.equal(b.owned.length,97)
 console.log('Full collection',b.owned.length,b.pearls)
 
 for(const x of direct)b=l.buy(b,x,true)

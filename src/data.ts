@@ -46,7 +46,29 @@ export const loomHeroes: RoleCard[] = [
   {"id":"asclepius","name":"Asclepius","epithet":"The Last Physician","fate":"I asked the dead where it hurt. One answered.","ability":"Serpent Staff","effect":"mend","power":4,"description":"Restore 4 Will and remove 1 Burden."},
 ];
 
+export const lastThread: RoleCard[] = [
+  {"id":"chiron","name":"Chiron","epithet":"The Teacher of Heroes","fate":"Achilles always aimed too high. I never had the heart to correct him.","ability":"Mountain Herbs","effect":"mend","power":4,"description":"Restore 4 Will and gain 1 Thread."},
+  {"id":"priam","name":"Priam","epithet":"The Last King","fate":"I have kissed the hands that killed my son.","ability":"Ransom","effect":"mend","power":3,"description":"Restore 3 Will and shed up to 2 Burden."},
+  {"id":"thetis","name":"Thetis","epithet":"The Silver-Footed","fate":"I gave him armor because I could not give him years.","ability":"Shield of Achilles","effect":"ward","power":5,"description":"Gain 5 Ward, plus 2 at half Will or less."},
+  {"id":"creon","name":"Creon","epithet":"The Law of Thebes","fate":"The city obeyed me. There was no one left at home.","ability":"Royal Decree","effect":"bind","power":4,"description":"Deal 4 damage and stun. Gain 1 Burden."},
+  {"id":"oceanus","name":"Oceanus","epithet":"The Encircling River","fate":"I remember the first stone they laid in the harbor.","ability":"High Water","effect":"ward","power":3,"description":"Gain 3 Ward, plus 1 per Burden up to 3 extra."},
+  {"id":"briareus","name":"Briareus","epithet":"The Hundred-Handed","fate":"A hundred hands to hold the gate. It took only one to open it.","ability":"Unbar the Gate","effect":"strike","power":4,"description":"Deal 4 damage after stripping up to 4 enemy Ward."},
+  {"id":"ismene","name":"Ismene","epithet":"The Surviving Sister","fate":"Someone had to live long enough to tell them your name.","ability":"Earth in Hand","effect":"insight","power":1,"description":"Gain 1 Favor and 2 Ward."},
+  {"id":"pasiphae","name":"Pasiphaë","epithet":"Mother of the Labyrinth","fate":"Before they called him a monster, I had already given him a name.","ability":"Unravel","effect":"rewrite","power":7,"description":"Spend 1 Thread for 7 damage and 2 Ward. Otherwise deal 3 and gain 1 Burden."},
+  {"id":"andromeda","name":"Andromeda","epithet":"The Chained Star","fate":"They tied me to a rock. The sky remembered me differently.","ability":"Broken Chain","effect":"strike","power":5,"description":"Deal 5 damage and shed 1 Burden on a killing blow."},
+  {"id":"deianira","name":"Deianira","epithet":"The Last Gift","fate":"I folded the robe with my own hands. I thought I was sending him home.","ability":"Dyed Wool","effect":"rewrite","power":7,"description":"Spend 1 Thread for 7 damage and 1 Favor. Otherwise deal 3 and gain 1 Burden."},
+  {"id":"aeneas","name":"Aeneas","epithet":"The Bearer of Troy","fate":"I could not carry the city. I carried what made it home.","ability":"On My Shoulders","effect":"ward","power":4,"description":"Gain 4 Ward, plus 2 with at least five allies."},
+  {"id":"calypso","name":"Calypso","epithet":"The Island Keeper","fate":"I taught him the knots that held his raft together.","ability":"Seven Years","effect":"bind","power":2,"description":"Deal 2 damage, stun and restore 2 Will."},
+  {"id":"tiresias","name":"Tiresias","epithet":"The Listener","fate":"I heard Jocasta understand before the king did.","ability":"Two Voices","effect":"insight","power":1,"description":"Gain 1 Favor and draw a card. Gain 1 Thread if burdened."},
+  {"id":"pylades","name":"Pylades","epithet":"The Companion","fate":"There was room for one name on the letter. I gave them his.","ability":"Side by Side","effect":"strike","power":4,"description":"Deal 4 damage, plus 3 if you have at least 2 Favor."},
+  {"id":"pan","name":"Pan","epithet":"The Reed Player","fate":"Syrinx, the wind still knows where to find you.","ability":"Panic","effect":"bind","power":2,"description":"Deal 2 damage, stun and gain 2 Ward."},
+  {"id":"hecuba","name":"Hecuba","epithet":"The Mother of Troy","fate":"I counted my children twice. Then I counted the ships.","ability":"Lament","effect":"mend","power":3,"description":"Restore 3 Will, plus 1 per Burden up to 3 extra."},
+  {"id":"helios","name":"Helios","epithet":"The All-Seeing","fate":"Phaethon, I would give every dawn to take back that promise.","ability":"First Light","effect":"insight","power":1,"description":"Gain 1 Favor and expose every living enemy."},
+  {"id":"moirai","name":"Moirai","epithet":"The Last Thread","fate":"We have written every ending but yours.","ability":"Spin, Measure, Cut","effect":"rewrite","power":9,"description":"Spend 1 Thread for 9 damage and remove all Burden. Otherwise deal 3 and gain 1 Burden."},
+];
+
 export const cards: RoleCard[] = [
+  ...lastThread,
   ...loomHeroes,
   ...newcomers,
   { id: 'apollo', name: 'Apollo', epithet: 'The Clear Sight', fate: 'A truth revealed can still wound the one who sees it.', ability: 'Unclouded Sight', description: 'Read the enemy’s next intent. Draw a card and gain 1 Favor.', effect: 'insight', power: 1 },

@@ -124,11 +124,12 @@ test('duplicate protection and no unaffordable draw',()=>{
  assert.equal(result.next.pearls,0)
  assert.equal(result.next.duplicates,0)
 })
-test('24 different guardians, 43 shop heroes, 12 starters',()=>{
+test('24 different guardians, 60 shop heroes, 12 starters and the Fates',()=>{
  const guardians=l.paths.flatMap(p=>p[4].split(' '))
  assert.equal(new Set([...guardians,...l.starters]).size,36)
  assert(guardians.every(id=>l.all.includes(id)))
- assert.equal(l.all.filter(id=>!l.route(id)&&!l.starters.includes(id)).length,43)
+ assert.equal(l.merchantHeroes.length,60)
+ assert.deepEqual(new Set([...guardians,...l.starters,...l.merchantHeroes,'moirai']),new Set(l.all))
 })
 
 test('achievement claims persist, require progress and pay once',()=>{
@@ -140,4 +141,24 @@ test('achievement claims persist, require progress and pay once',()=>{
  const restored=JSON.parse(JSON.stringify(paid))
  assert.equal(l.claim(restored,'Witch'),restored)
  assert.equal(l.claim(restored,'above'),restored)
+})
+
+test('Only both endings and six distinct Mythic victories reveal the final card once',()=>{
+ let b={...l.fresh(),gold:1000,endings:['above','below']}
+ assert.equal(l.buy(b,'moirai'),b)
+ for(const p of b.paths){p.wins=8;p.mythic=true}
+ for(const side of b.endings){
+   const partial={...b,endings:[side]}
+   assert.equal(l.revealMoirai(partial),partial)
+ }
+ for(const p of b.paths){
+   p.mythic=false
+   assert.equal(l.revealMoirai(b),b)
+   p.mythic=true
+ }
+ const done=l.revealMoirai(JSON.parse(JSON.stringify(b)))
+ assert.deepEqual(done.deck,[...b.deck,'moirai'])
+ assert.deepEqual(done.owned,[...b.owned,'moirai'])
+ assert.equal(done.gold,b.gold)
+ assert.equal(l.revealMoirai(done),done)
 })

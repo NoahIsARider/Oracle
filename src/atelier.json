@@ -107,6 +107,42 @@
       "film": "The Bearing Sky",
       "line": "When I shift my weight, sailors correct their course.",
       "image": "./skins/muse/atlas.png"
+    },
+    {
+      "id": "thetis",
+      "film": "Liquid Metal",
+      "line": "Hephaestus asked where to put the seam. I told him to find one in the sea.",
+      "image": "./skins/muse/thetis.png"
+    },
+    {
+      "id": "ismene",
+      "film": "Soft Launch",
+      "line": "My sister took the first flash. In the second frame I had my eyes open.",
+      "image": "./skins/muse/ismene.png"
+    },
+    {
+      "id": "pasiphae",
+      "film": "Red Shift",
+      "line": "Circe sent the combs. Aeëtes sent a lock of gold wool. I wore both.",
+      "image": "./skins/muse/pasiphae.png"
+    },
+    {
+      "id": "deianira",
+      "film": "White Noise",
+      "line": "I left the last fold open so the light could get out.",
+      "image": "./skins/muse/deianira.png"
+    },
+    {
+      "id": "pylades",
+      "film": "Passenger Side",
+      "line": "Orestes called from a pay phone. I was already halfway there.",
+      "image": "./skins/muse/pylades.png"
+    },
+    {
+      "id": "helios",
+      "film": "Afterimage",
+      "line": "Selene takes the night shift. We pass each other in the glass.",
+      "image": "./skins/muse/helios.png"
     }
   ],
   "Apocrypha": [
@@ -301,6 +337,168 @@
       "film": "A Thread at Dusk",
       "line": "Keep hold of the thread until the last child is out. Then let it go.",
       "image": "./skins/eden/theseus.png"
+    }
+  ],
+  "Bestiarium": [
+    {
+      "id": "chiron",
+      "film": "The Unwritten Atlas",
+      "line": "He knows the way by the feel of the wind on his whiskers. I let him teach the first lesson.",
+      "image": "./skins/bestiarium/chiron.png"
+    },
+    {
+      "id": "priam",
+      "film": "The Walking Citadel",
+      "line": "We carried the keys out of Troy. She carried the gates.",
+      "image": "./skins/bestiarium/priam.png"
+    },
+    {
+      "id": "pan",
+      "film": "Call and Response",
+      "line": "Marsyas would have liked you. You sing in three keys and fear no judge.",
+      "image": "./skins/bestiarium/pan.png"
+    },
+    {
+      "id": "andromeda",
+      "film": "Deep Sky",
+      "line": "My mother saw a mouth wide enough to swallow me. I saw the stars inside.",
+      "image": "./skins/bestiarium/andromeda.png"
+    },
+    {
+      "id": "aeneas",
+      "film": "Hearthbearer",
+      "line": "Every family aboard brought a coal. He kept them alive all winter.",
+      "image": "./skins/bestiarium/aeneas.png"
+    },
+    {
+      "id": "calypso",
+      "film": "The Sailmaker",
+      "line": "Seven sails, and she has never once asked me to stay.",
+      "image": "./skins/bestiarium/calypso.png"
+    }
+  ],
+  "Lacrimosa": [
+    {
+      "id": "briareus",
+      "film": "Docking Sequence",
+      "line": "I counted a hundred hands waving from the windows. For once I could wave back to every one.",
+      "image": "./skins/lacrimosa/briareus.png"
+    },
+    {
+      "id": "oceanus",
+      "film": "Soundings",
+      "line": "On channel nine you can still hear the baker opening his shutters.",
+      "image": "./skins/lacrimosa/oceanus.png"
+    },
+    {
+      "id": "moirai",
+      "film": "End of Tape",
+      "line": "Clotho fed the tape. Lachesis counted the holes. Atropos left the scissors in the drawer.",
+      "image": "./skins/lacrimosa/moirai.png"
+    },
+    {
+      "id": "creon",
+      "film": "Airspace",
+      "line": "I closed the sky at six. At seven Haemon asked for permission to land.",
+      "image": "./skins/lacrimosa/creon.png"
+    },
+    {
+      "id": "hecuba",
+      "film": "Lost Property",
+      "line": "They announced the last flight in twelve languages. I listened for a name.",
+      "image": "./skins/lacrimosa/hecuba.png"
+    },
+    {
+      "id": "tiresias",
+      "film": "The Listening Post",
+      "line": "At midnight the stars went quiet. Then I heard the Sirens tuning up.",
+      "image": "./skins/lacrimosa/tiresias.png"
+    }
+  ],
+  "Blue Blood": [
+    {
+      "id": "hades",
+      "aspect": "MEMENTO MORI",
+      "film": "MEMENTO MORI",
+      "line": "I kept the keys when the palace fell.",
+      "image": "./skins/blue-blood/memento-mori/hades.png"
+    },
+    {
+      "id": "andromeda",
+      "aspect": "MEMENTO MORI",
+      "film": "MEMENTO MORI",
+      "line": "The chains were gold, too. I chose the dress.",
+      "image": "./skins/blue-blood/memento-mori/andromeda.png"
+    },
+    {
+      "id": "perseus",
+      "aspect": "MEMENTO MORI",
+      "film": "MEMENTO MORI",
+      "line": "Even with wings, I prefer the stairs.",
+      "image": "./skins/blue-blood/memento-mori/perseus.png"
+    },
+    {
+      "id": "ares",
+      "aspect": "MEMENTO MORI",
+      "film": "MEMENTO MORI",
+      "line": "I took off my armor. The room still fell silent.",
+      "image": "./skins/blue-blood/memento-mori/ares.png"
+    },
+    {
+      "id": "hecuba",
+      "aspect": "MEMENTO MORI",
+      "film": "MEMENTO MORI",
+      "line": "Troy is gone. I still sit straight.",
+      "image": "./skins/blue-blood/memento-mori/hecuba.png"
+    },
+    {
+      "id": "psyche",
+      "aspect": "MEMENTO MORI",
+      "film": "MEMENTO MORI",
+      "line": "I wore what the light left on my wings.",
+      "image": "./skins/blue-blood/memento-mori/psyche.png"
+    },
+    {
+      "id": "iphigenia",
+      "aspect": "WILDLIFE",
+      "film": "WILDLIFE",
+      "line": "I turned once. My son was watching.",
+      "image": "./skins/blue-blood/wildlife/iphigenia.png"
+    },
+    {
+      "id": "menelaus",
+      "aspect": "WILDLIFE",
+      "film": "WILDLIFE",
+      "line": "The snow has buried every footprint but mine.",
+      "image": "./skins/blue-blood/wildlife/menelaus.png"
+    },
+    {
+      "id": "andromache",
+      "aspect": "WILDLIFE",
+      "film": "WILDLIFE",
+      "line": "I gave the sea my mourning clothes.",
+      "image": "./skins/blue-blood/wildlife/andromache.png"
+    },
+    {
+      "id": "hector",
+      "aspect": "WILDLIFE",
+      "film": "WILDLIFE",
+      "line": "I walked until the wind was mine again.",
+      "image": "./skins/blue-blood/wildlife/hector.png"
+    },
+    {
+      "id": "orestes",
+      "aspect": "WILDLIFE",
+      "film": "WILDLIFE",
+      "line": "For once the voices waited for me to speak.",
+      "image": "./skins/blue-blood/wildlife/orestes.png"
+    },
+    {
+      "id": "telemachus",
+      "aspect": "WILDLIFE",
+      "film": "WILDLIFE",
+      "line": "Father, I know the way from here.",
+      "image": "./skins/blue-blood/wildlife/telemachus.png"
     }
   ]
 }

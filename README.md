@@ -1,12 +1,12 @@
 # Oracle · The Loom of Stars
 
-**Version 5.1.0** · 79 heroes · 504 skins · [Download for Windows](https://github.com/NoahIsARider/Oracle/releases/download/v5.1.0/Oracle.5.1.0.exe)
+**The Last Thread** · 97 heroes · 534 skins · [Windows release · 5.2.0](https://github.com/NoahIsARider/Oracle/releases/download/v5.2.0/Oracle.5.2.0.exe)
 
 ![The Loom of Stars](docs/screens/loom5.jpg)
 
 Start with twelve heroes. In **The Loom**, play six tarot trials on a single local profile. Defeat guardians to collect 24 path heroes and earn stardust for the Merchant. Keep at least ten cards in your pack. New campaigns use your current pack.
 
-Open **Story** and click the diamond on either route to start or resume at the saved location. Both routes advance in order. Resetting one leaves the other intact. Each cleared act grants 15 moon pearls. Buy a portrait for 35 pearls or draw from the exclusive pool for 50. Duplicates automatically return 20. Progress stays on this device.
+Open **Story**, follow the red thread on the parchment map and click the diamond on either route to start or resume at the saved location. Both routes advance in order. Resetting one leaves the other intact. Each cleared act grants 15 moon pearls. Buy a portrait for 35 pearls or draw from the exclusive pool for 50. Duplicates automatically return 20. Progress stays on this device.
 
 ![Story map](docs/screens/atlas5.jpg)
 
@@ -34,6 +34,20 @@ Open **The Loom → Achievements** to check twelve milestones. Claim moon pearls
 
 ![Achievements](docs/screens/achievements5.jpg)
 
+### The Last Thread · 18 heroes, 18 portraits
+
+The Merchant has seventeen new heroes for 60 stardust each. The last card belongs to the **Moirai**. Complete both campaigns and defeat all six Mythic guardians. These eight victories count in any order. Open **The Loom → The Last Thread** and turn the card yourself. It joins your pack for the next journey.
+
+**Bestiarium** pairs each traveler with a creature that could never have lived on Earth. **Lacrimosa**, an Oracle × [Parabola](https://github.com/NoahIsARider/Parabola) collaboration, imagines the gods in a future of orbital docks and punched tape. **MUSE IV** brings the millennium back in chrome and flash. Choose a portrait from the bottom two rows for 35 moon pearls or draw the new MUSE covers in the exclusive pool.
+
+![MUSE IV, Lacrimosa and Bestiarium, six new portraits in each row](docs/screens/last-thread.jpg)
+
+### BLUE BLOOD · Limited edition
+
+**MEMENTO MORI** dresses six figures in gold among the ruins. **WILDLIFE** takes six more into the cold in black and white. What survives the loss of a kingdom is the power to govern oneself. All twelve portraits are in the Merchant’s exclusive draw.
+
+![Blue Blood, Memento Mori above Wildlife](docs/screens/blue-blood.jpg)
+
 ### Twelve more heroes
 
 The Merchant offers twelve new cards for 60 stardust each. Agamemnon, Orestes, Paris and Menelaus carry the war home. Telemachus sets sail, and Talos opens his uncle’s toolbox. Narcissus, Psyche, Adonis, Eros, Ganymede and Asclepius join them.
@@ -56,9 +70,9 @@ Draw a Fate card, pick two companions, and lead them through six acts of Greek t
 
 Choose **Ascent** to continue the original six acts or **Descent** to follow the Titans into Tartarus. Each path keeps its own save. Eighteen new characters join the deck. Each has a companion portrait.
 
-### MUSE · 18 covers
+### MUSE · The first 18 covers
 
-Open **Card Skins → MUSE** to explore three issues, each with six covers and six original lines. Equip a single portrait or the complete set.
+Open **Card Skins → MUSE** to explore four issues, each with six covers and six original lines. Equip a single portrait or the complete set.
 
 <img src="public/skins/muse/hera.png" alt="hera · Iridescence" width="16%"><img src="public/skins/muse/athena.png" alt="athena · The Cut" width="16%"><img src="public/skins/muse/medusa.png" alt="medusa · Eye Contact" width="16%"><img src="public/skins/muse/artemis.png" alt="artemis · Silver Arc" width="16%"><img src="public/skins/muse/persephone.png" alt="persephone · Two Seasons" width="16%"><img src="public/skins/muse/cassandra.png" alt="cassandra · Double Exposure" width="16%"><br>
 <img src="public/skins/muse/heracles.png" alt="heracles · Lionheart" width="16%"><img src="public/skins/muse/hermes.png" alt="hermes · In Transit" width="16%"><img src="public/skins/muse/hades.png" alt="hades · Last Light" width="16%"><img src="public/skins/muse/achilles.png" alt="achilles · Red Leather" width="16%"><img src="public/skins/muse/patroclus.png" alt="patroclus · Close Knit" width="16%"><img src="public/skins/muse/dionysus.png" alt="dionysus · After Hours" width="16%"><br>
@@ -383,7 +397,7 @@ The epilogue keeps a ledger of what you rewrote, what you accepted, how much Fav
 
 A reading that never touches your run. Hold one question in mind, draw three cards from the whole deck, major and minor, and get the past, the present and the possible. A card can arrive reversed, and a reversed card answers with its other voice.
 
-The **Ancient Echoes** switch sits under the question. On, the echo deck joins the draw; off, the reading draws from the 130 cards of the main deck alone (79 characters, twenty two classic arcana and twenty nine minor arcana). The switch is a preference, so it never touches a run or its save.
+The **Ancient Echoes** switch sits under the question. On, the echo deck joins the draw; off, the reading draws from the 148 cards of the main deck alone (97 characters, twenty two classic arcana and twenty nine minor arcana). The switch is a preference, so it never touches a run or its save.
 
 <img src="docs/screens/fortune-reading.png" alt="A three card reading with an Ancient Echo answering" width="100%">
 
@@ -391,7 +405,7 @@ A reading with one echo in it: two character cards and Cancer, an echo of the si
 
 ## The deck
 
-The archive contains 154 cards, including 79 character cards drawn from epic and tragedy rather than from a generic fantasy cast, twenty two classic arcana from the old tarot deck, twenty nine minor arcana signs, and the twenty four Ancient Echoes of the DLC. Gods who govern things, mortals who were governed by them, the old deck that outlived them, the small cards that speak for the everyday, and the echoes that answer from before Olympus.
+The archive contains 172 cards, including 97 character cards drawn from epic and tragedy rather than from a generic fantasy cast, twenty two classic arcana from the old tarot deck, twenty nine minor arcana signs, and the twenty four Ancient Echoes of the DLC. Gods who govern things, mortals who were governed by them, the old deck that outlived them, the small cards that speak for the everyday, and the echoes that answer from before Olympus.
 
 <img src="docs/screens/deck.png" alt="The archive above the DLC: both casts and the minor arcana" width="100%">
 
@@ -430,7 +444,7 @@ The game keeps its own save in `localStorage`, so a run survives a reload and th
 
 ```
 src/
-  data.ts       79 character cards, 29 minor arcana, 22 classic arcana, 24 Ancient Echoes, six Ascent acts
+  data.ts       97 character cards, 29 minor arcana, 22 classic arcana, 24 Ancient Echoes, six Ascent acts
   game.ts       the whole rules engine as pure state transitions
   App.tsx       every screen: title, oracle reading, draft, board, archive, epilogue
   styles.css    the manuscript look, all of it

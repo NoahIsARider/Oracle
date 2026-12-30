@@ -141,7 +141,7 @@ test('Delphi chorus shields only when alive and free to act',()=>{
 });
 
 test('Loom heroes have unique identities and resolve their printed bonuses',()=>{
-  assert.equal(new Set(cards.map(c=>c.id)).size,79);
+  assert.equal(new Set(cards.map(c=>c.id)).size,97);
   assert.equal(new Set(cards.map(c=>c.name)).size,cards.length);
   const base=start('Oracle');
   function play(id,extra={},stunned=false){
@@ -180,3 +180,50 @@ test('Loom portraits match the original 4:9 deck and each new hero has a skin',(
     assert.deepEqual([png.readUInt32BE(16),png.readUInt32BE(20)],[512,1152],path);
   }
 });
+
+test('The Last Thread resolves six arts and their individual conditional effects',()=>{
+ const base=start('Oracle')
+ function play(id,changes={},foe={}){
+   const enemy={...base.enemies[0],cell:5,hp:20,maxHp:20,ward:0,exposed:false,...foe}
+   return g.playSelectedCard({...base,allies:[id,'helen','apollo','ajax','echo'].map((id,i)=>({id,cell:i+10})),
+     selectedCard:id,selectedTarget:enemy.id,enemies:[enemy,{...enemy,id:'second',cell:3,hp:30}],
+     hand:[id],will:5,maxWill:20,burden:2,thread:1,ward:0,favor:2,...changes})
+ }
+ assert.equal(play('chiron').thread,2)
+ assert.equal(play('priam').burden,0)
+ assert.equal(play('thetis').ward,7)
+ assert.equal(play('creon').burden,3)
+ assert.equal(play('oceanus',{burden:5}).ward,6)
+ assert.equal(play('briareus',{},{ward:5}).enemies[0].hp,17)
+ assert.equal(play('ismene').ward,2)
+ assert.equal(play('pasiphae').ward,2)
+ assert.equal(play('andromeda',{},{hp:4}).burden,1)
+ assert.equal(play('deianira').favor,3)
+ assert.equal(play('aeneas').ward,6)
+ assert.equal(play('calypso').will,7)
+ assert.equal(play('tiresias').thread,2)
+ assert.equal(play('pylades').enemies[0].hp,13)
+ assert.equal(play('pan').ward,2)
+ assert.equal(play('hecuba').will,10)
+ assert.ok(play('helios').enemies.every(e=>e.exposed))
+ assert.equal(play('moirai').burden,0)
+ assert.equal(play('moirai',{thread:0}).burden,3)
+})
+
+test('Last Thread art covers all eighteen new heroes once at deck size',()=>{
+ const {lastThread}=require('../release/test-game/data.js')
+ const {Bestiarium,Lacrimosa,MUSE}=require('../src/atelier.json')
+ assert.equal(MUSE.length,24)
+ const groups=[Bestiarium,Lacrimosa,MUSE.slice(18)]
+ assert.deepEqual(groups.map(x=>x.length),[6,6,6])
+ const ids=lastThread.map(c=>c.id)
+ assert.equal(new Set(ids).size,18)
+ assert.deepEqual(new Set(groups.flat().map(x=>x.id)),new Set(ids))
+ for(const skin of groups.flat()){
+   assert.ok(skin.film && skin.line && skin.image.endsWith('/'+skin.id+'.png'))
+   for(const file of [skin.image,g.cardImage(skin.id)]){
+     const png=require('node:fs').readFileSync('public/'+file)
+     assert.deepEqual([png.readUInt32BE(16),png.readUInt32BE(20)],[512,1152],file)
+   }
+ }
+})

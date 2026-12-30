@@ -352,11 +352,17 @@ export function playSelectedCard(state: GameState): GameState {
     case 'strike':
       {
       const wasExposed = Boolean(target?.exposed);
+      if (card.id === 'briareus' && target) {
+        const foe = enemies.find(e => e.id === target.id)!;
+        foe.ward = Math.max(0, (foe.ward ?? 0) - 4);
+      }
       deal(card.power
+        + (card.id === 'pylades' && favor >= 2 ? 3 : 0)
         + (card.id === 'agamemnon' && ward > 0 ? 3 : 0)
         + (card.id === 'paris' && target?.stunned ? 3 : 0)
         + (card.id === 'jason' && state.allies.length >= 4 ? 2 : 0)
         + (card.id === 'clytemnestra' && state.will * 2 < state.maxWill ? 3 : 0));
+      if (card.id === 'andromeda' && target?.hp === 0) burden = Math.max(0, burden - 1);
       if (card.id === 'electra' && !wasExposed && target && target.hp > 0) enemies.find((enemy) => enemy.id === target.id)!.exposed = true;
       }
       break;
@@ -364,6 +370,9 @@ export function playSelectedCard(state: GameState): GameState {
       if (state.gifts.includes('seal')) thread += 1;
       if (supportAttack) deal(2);
       ward += card.id === 'talos' && ward === 0 ? card.power * 2 : card.power;
+      if (card.id === 'thetis' && will * 2 <= state.maxWill) ward += 2;
+      if (card.id === 'oceanus') ward += Math.min(3, burden);
+      if (card.id === 'aeneas' && state.allies.length >= 5) ward += 2;
       if (card.id === 'menelaus') burden = Math.max(0, burden - 1);
       if (card.id === 'daedalus') thread++;
       if (card.id === 'hera') favor += 1;
@@ -372,6 +381,9 @@ export function playSelectedCard(state: GameState): GameState {
       if (state.gifts.includes('flame')) ward += 2;
       if (supportAttack) deal(2);
       will = Math.min(state.maxWill, will + card.power * (card.id === 'adonis' && will * 2 <= state.maxWill ? 2 : 1));
+      if (card.id === 'chiron') thread++;
+      if (card.id === 'priam') burden = Math.max(0, burden - 2);
+      if (card.id === 'hecuba') will = Math.min(state.maxWill, will + Math.min(3, burden));
       if (card.id === 'asclepius') burden = Math.max(0, burden - 1);
       if (card.id === 'andromache') ward += 2;
       if (card.id === 'persephone' && discard.length > 0) {
@@ -388,6 +400,9 @@ export function playSelectedCard(state: GameState): GameState {
     case 'rewrite':
       if (thread > 0) {
         thread -= 1;
+        if (card.id === 'moirai') burden = 0;
+        if (card.id === 'deianira') favor++;
+        if (card.id === 'pasiphae') ward += 2;
         if (card.id === 'orestes') burden = Math.max(0, burden - 1);
         if (card.id === 'narcissus') ward++;
         deal(card.power);
@@ -397,6 +412,8 @@ export function playSelectedCard(state: GameState): GameState {
       }
       break;
     case 'insight':
+      if (card.id === 'ismene') ward += 2;
+      if (card.id === 'tiresias' && burden > 0) thread++;
       if (card.id === 'telemachus') thread++;
       if (card.id === 'ganymede') will = Math.min(state.maxWill, will + 2);
       favor += card.power === 1 ? 1 : 0;
@@ -412,7 +429,7 @@ export function playSelectedCard(state: GameState): GameState {
         const recoverIndex = discard.findIndex((id) => id !== card.id);
         if (recoverIndex >= 0) hand.push(discard.splice(recoverIndex, 1)[0]);
       }
-      if (card.id === 'hermes' || card.id === 'apollo' || card.id === 'dionysus' || card.id === 'orpheus' || card.id === 'hecate' || card.id === 'ariadne') {
+      if (card.id === 'tiresias' || card.id === 'hermes' || card.id === 'apollo' || card.id === 'dionysus' || card.id === 'orpheus' || card.id === 'hecate' || card.id === 'ariadne') {
         const drawCount = card.id === 'hermes' ? 2 : 1;
         for (let i = 0; i < drawCount; i += 1) {
           if (drawPile.length === 0 && discard.length > 0) {
@@ -429,6 +446,9 @@ export function playSelectedCard(state: GameState): GameState {
         deal(card.power);
         const foe = enemies.find((enemy) => enemy.id === target.id)!;
         foe.stunned = true;
+        if (card.id === 'creon') burden++;
+        if (card.id === 'calypso') will = Math.min(state.maxWill, will + 2);
+        if (card.id === 'pan') ward += 2;
         if (card.id === 'psyche') thread++;
         if (card.id === 'eros') favor++;
         if (card.id === 'minos') foe.exposed = true;
@@ -443,6 +463,7 @@ export function playSelectedCard(state: GameState): GameState {
     message += ' Star blessing: +1 Ward.';
   }
   if (card.effect === 'insight' && target && state.gifts.includes('owl')) target.exposed = true;
+  if (card.id === 'helios') for (const foe of live) if (foe.hp > 0) foe.exposed = true;
   if (card.id === 'ares') burden += 1;
   if (card.id === 'ajax') ward += 2;
   if (card.id === 'hephaestus') will = Math.min(state.maxWill, will + 2);

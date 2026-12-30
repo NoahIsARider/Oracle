@@ -21,16 +21,31 @@ export type Trial={
 }
 export type Book={
  display?:number[], light?:number, claimed?:string[], endings?:string[], duplicates?:number, pearls:number, paid?:Record<string,string>, version:1, gold:number, owned:string[], deck:string[], skins:string[], stars:string[],
- paths:{xp:number,wins:number,perfect:number,trial?:Trial}[]
+ paths:{mythic?:boolean,xp:number,wins:number,perfect:number,trial?:Trial}[]
 }
 export function fresh(full=false):Book{
  const owned=[...(full?all:starters)]
  return {pearls:0,version:1,gold:0,owned,deck:[...owned],skins:[],stars:[],paths:paths.map(()=>({xp:0,wins:0,perfect:0}))}
 }
 export const route=(id:string)=>paths.find(p=>p[4].split(" ").includes(id))
+export const merchantHeroes=all.filter(id=>id!=='moirai'&&!route(id)&&!starters.includes(id))
+
+export function lastThreadSteps(b:Book){
+ return [
+  {name:'Ascent',done:!!b.endings?.includes('above')},
+  {name:'Descent',done:!!b.endings?.includes('below')},
+  ...paths.map(([name],i)=>({
+   name,done:!!b.paths[i].mythic
+  }))
+ ]
+}
+export function revealMoirai(b:Book):Book{
+ if(b.owned.includes('moirai')||!lastThreadSteps(b).every(x=>x.done))return b
+ return {...b,owned:[...b.owned,'moirai'],deck:[...b.deck,'moirai']}
+}
 export function buy(b:Book,id:string,skin=false):Book{
  const cost=skin?costume:price
- if((skin?b.pearls<cost:!!route(id)||b.gold<cost) || (skin?b.skins.includes(id):!all.includes(id)||b.owned.includes(id)))return b
+ if(skin ? b.pearls<cost || b.skins.includes(id) : b.gold<cost || !merchantHeroes.includes(id) || b.owned.includes(id))return b
  return skin?{...b,pearls:b.pearls-cost,skins:[...b.skins,id]}:
  {...b,gold:b.gold-cost,owned:[...b.owned,id],deck:[...b.deck,id]}
 }
@@ -230,6 +245,7 @@ function finish(next:Book,i:number,won:boolean,perfect:boolean){
  const rewards=[won?'Victory':'Trial lost','+'+gold+' ✷','+'+xp+' ❧']
  if(won){
    p.wins++
+   if(t.tier===3)p.mythic=true
    next.pearls+=moons[t.tier];rewards.push("+"+moons[t.tier]+" pearls")
    if(perfect){p.perfect++;rewards.push(i===1?'Grand Slam':i===0?'Spell learned · Sixfold Seal':'Flawless')}
    const pool=[...paths[i][4].split(' '),...shuffled(all)]

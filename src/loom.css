@@ -154,3 +154,16 @@ dialog.loom:not([data-path="0"]) .tabletop :is(.folio,.ledger){background:radial
 .loom .blessing button:hover{background:#74472d}
 .loom .intro nav{display:flex;flex-wrap:wrap;gap:.4em;margin:.5em auto}
 .loom .intro nav button[aria-pressed=true]{background:#dbbc80;color:#221625}
+
+.loom .last-thread{display:flex;align-items:center;justify-content:center;gap:6vw;min-height:74vh;text-align:left}
+.last-thread>div{max-width:min(45vw,30em)}
+.last-thread ul{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:.55em;color:#c5c0bd}
+.last-thread li{border-bottom:1px solid #dcb56244;padding:.4em}
+.last-thread .woven,.last-thread strong{color:#ffda8e}
+.loom .thread-card{width:min(30vw,30vh);padding:0;perspective:900px;border:none;background:none}
+.loom .thread-card:disabled{opacity:1}
+.thread-card img{display:block;width:100%;aspect-ratio:4/9;object-fit:cover;border-radius:3%}
+.loom .thread-ready,.thread-card:enabled img{box-shadow:0 0 26px #fbcc6e77;border:1px solid #f4d99a}
+@media(prefers-reduced-motion:no-preference){.thread-face{animation:unseal .65s ease-out}}
+@keyframes unseal{from{transform:rotateY(90deg);opacity:.25}to{transform:rotateY(0);opacity:1}}
+@media(max-width:650px){.loom .last-thread{flex-direction:column;text-align:center}.last-thread>div{max-width:95%}}

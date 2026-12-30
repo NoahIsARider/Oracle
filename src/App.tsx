@@ -221,7 +221,10 @@ function App() {
          ] as const
          const trail=stops.map(([x,y,c])=>(c?'C'+c+' ':'M')+x+' '+y).join(' ')
          return <Fragment key={Number(d)}>
-         <svg viewBox="0 0 100 100" preserveAspectRatio="none" style={{position:"absolute",inset:0,width:"100%",height:"100%",pointerEvents:"none"}}><path d={trail} fill="none" stroke="#e8c084" strokeWidth=".52" opacity=".76"/><path d={trail} fill="none" stroke="#25180d" strokeWidth=".29" strokeLinecap="round" strokeDasharray=".55 .55"/></svg>
+         <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none" style={{position:"absolute",inset:0,width:"100%",height:"100%",pointerEvents:"none"}}>
+           <path d={trail} fill="none" stroke="#ffe3ae" strokeWidth=".64" opacity=".78"/>
+           <path d={trail} fill="none" stroke="#a01616" strokeWidth=".35" strokeLinecap="round" opacity=".96"/>
+         </svg>
          {places.map((place,j)=>{
            const route=d?'Descent':'Ascent'
            const here=j===i

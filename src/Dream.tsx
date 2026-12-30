@@ -40,7 +40,10 @@ const relics = ['apollo','athena','hades','medea','hermes','cassandra'].map(id=>
 const themes: Record<string, string> = {
   'Grand Tour': 'Six travelers at the edge of the known world. Each took a different road home.',
   Relics: 'Six rare portraits from the arcade and the ash sanctuary.',
-  MUSE: 'Three issues. Eighteen portraits. A myth caught in the light.',
+  'Blue Blood': 'Nobility lies in the command of oneself.',
+  Bestiarium: 'A field guide to six impossible creatures and the people they chose.',
+  Lacrimosa: 'Six transmissions from a future of brass, magnetic tape and distant stars.',
+  MUSE: 'Four issues. Twenty-four portraits. A myth caught in the light.',
   Opus: 'Six paintings, six lives caught in the instant before the story changes.',
   Eden: 'The gods are gone. At dawn and dusk, the living write the first lines of a new epic.',
   Apocrypha: 'Six forbidden gospels survived in the margins of a single prayer book.',
@@ -61,6 +64,9 @@ const themes: Record<string, string> = {
 
 const collections = {
   'Grand Tour': grandTour,
+  'Blue Blood': atelier['Blue Blood'],
+  Bestiarium: atelier.Bestiarium,
+  Lacrimosa: atelier.Lacrimosa,
   MUSE: atelier.MUSE,
   Relics: byCharacter(relics),
   Opus: atelier.Opus,
@@ -102,7 +108,7 @@ for (const title of collectionNames) {
     portraits.get(skin.id)!.push(skin);
   }
 }
-export const exclusive=(f:Skin)=>["MUSE","Kallisti","Vanguard","Eclipse","Anima Mundi","Mourning Star"].includes(seriesOf.get(f)!)
+export const exclusive=(f:Skin)=>["Blue Blood","MUSE","Kallisti","Vanguard","Eclipse","Anima Mundi","Mourning Star"].includes(seriesOf.get(f)!)
 const characters = [...portraits.keys()].sort((a,b) => lookup(a).name.localeCompare(lookup(b).name, 'en'));
 
 type Wardrobe = Record<string, string>;
@@ -118,7 +124,7 @@ export function Dream({ worn, change, gold, owns, purchase }: { gold:number; own
   const [collection, select] = useState<keyof typeof collections>('Afterimage');
   const [hero, setHero] = useState('');
   const current: Skin[] = hero ? portraits.get(hero)! : collections[collection];
-  const aspects = hero ? [''] : collection === 'Vanguard' ? ['Titan Depths', 'Sky Fleet']
+  const aspects = hero ? [''] : collection === 'Blue Blood' ? ['MEMENTO MORI','WILDLIFE'] : collection === 'Vanguard' ? ['Titan Depths', 'Sky Fleet']
     : collection === 'Eclipse' ? ['Reason', 'Vengeance'] : [''];
   const rows = aspects.map(label => ({
     label,
@@ -188,7 +194,7 @@ export function Dream({ worn, change, gold, owns, purchase }: { gold:number; own
         <small>ALL SERIES</small><h2>{lookup(hero).name}</h2>
       </div> : <>
       {themes[collection] && <div className="afterimage-credit theophany-credit">
-        <small>{signs.has(current[0].id) ? 'SIX ARCANA' : collection === 'Vanguard' ? 'THE ABYSS · LIMITED EDITION' : collection === 'MUSE' ? 'EIGHTEEN PORTRAITS' : collection === 'Rhapsody' ? 'NINE PORTRAITS' : 'SIX PORTRAITS'}</small><h2>{collection}</h2>
+        <small>{signs.has(current[0].id) ? 'SIX ARCANA' : collection === 'Blue Blood' ? 'THE LOOM OF STARS · LIMITED EDITION' : collection === 'Lacrimosa' ? 'ORACLE × PARABOLA' : collection === 'Vanguard' ? 'THE ABYSS · LIMITED EDITION' : current.length + ' PORTRAITS'}</small><h2>{collection}</h2>
         <p>{themes[collection]}</p>
       </div>}
       {collection === 'Phosphor' && <div className="afterimage-credit phosphor-credit">
