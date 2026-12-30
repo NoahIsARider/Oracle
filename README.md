@@ -1,6 +1,6 @@
 # Oracle · The Loom of Stars
 
-**Metamorphosis** · 97 heroes · 546 skins · [Windows release · 5.3.1](https://github.com/NoahIsARider/Oracle/releases/download/v5.3.1/Oracle.5.3.1.exe)
+**Metamorphosis** · 97 heroes · 546 skins · [Windows release · 5.3.2](https://github.com/NoahIsARider/Oracle/releases/download/v5.3.2/Oracle.5.3.2.exe)
 
 ![The Loom of Stars](docs/screens/loom5.jpg)
 

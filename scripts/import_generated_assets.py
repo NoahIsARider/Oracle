@@ -57,19 +57,19 @@ def draw_name(card: Image.Image, name: str):
     draw.text((x, 1041 - box[1]), name.upper(), font=font, fill=(75, 54, 36))
 
 
-# The rare sheet is 1024x1536: three panels per row separated by cream gutters with
-# a hairline in the middle. The panels are not equal thirds (325 / 323 / 294 px), so
-# the 3x2 equal grid cut into the frames and pulled the neighbour's edge in. These
-# boxes are the measured card outlines (outer dark line to outer dark line), same
-# for both rows.
+# The rare sheet is 1024x1536: six panels split by hairlines in cream gutters. The
+# panels are not equal thirds (teal frames 325 / 323 / 294 px) and each carries a cream
+# matte with rounded corners that belongs to the card. Take each panel from hairline to
+# hairline (sheet edge where there is none) so the matte stays: x = 0/352/703/1024,
+# y = 14..761 for the top row and 774..1530 for the bottom row.
 RARE_SHEET = "exec-19490cd5-5c31-443a-ae85-3fa1e4db25c3.png"
 RARE_SKIN_BOXES = {
-    "apollo-cyberpunk.png": (12, 14, 337, 747),
-    "athena-wasteland.png": (366, 14, 689, 747),
-    "hades-cyberpunk.png": (718, 14, 1012, 747),
-    "medea-wasteland.png": (12, 774, 337, 1515),
-    "hermes-cyberpunk.png": (366, 774, 689, 1515),
-    "cassandra-wasteland.png": (718, 774, 1012, 1515),
+    "apollo-cyberpunk.png": (0, 14, 352, 761),
+    "athena-wasteland.png": (352, 14, 703, 761),
+    "hades-cyberpunk.png": (703, 14, 1024, 761),
+    "medea-wasteland.png": (0, 774, 352, 1530),
+    "hermes-cyberpunk.png": (352, 774, 703, 1530),
+    "cassandra-wasteland.png": (703, 774, 1024, 1530),
 }
 
 
