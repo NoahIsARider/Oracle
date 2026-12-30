@@ -34,19 +34,23 @@ Open **The Loom → Achievements** to check twelve milestones. Claim moon pearls
 
 ![Achievements](docs/screens/achievements5.jpg)
 
-### The Last Thread · 18 heroes, 18 portraits
+### Eighteen new heroes
 
 The Merchant has seventeen new heroes for 60 stardust each. The last card belongs to the **Moirai**. Complete both campaigns and defeat all six Mythic guardians. These eight victories count in any order. Open **The Loom → The Last Thread** and turn the card yourself. It joins your pack for the next journey.
 
-**Bestiarium** pairs each traveler with a creature that could never have lived on Earth. **Lacrimosa**, an Oracle × [Parabola](https://github.com/NoahIsARider/Parabola) collaboration, imagines the gods in a future of orbital docks and punched tape. **MUSE IV** brings the millennium back in chrome and flash. Choose a portrait from the bottom two rows for 35 moon pearls or draw the new MUSE covers in the exclusive pool.
-
-![MUSE IV, Lacrimosa and Bestiarium, six new portraits in each row](docs/screens/last-thread.jpg)
+![Eighteen new hero cards, from Chiron to the Moirai](docs/screens/last-heroes.jpg)
 
 ### BLUE BLOOD · Limited edition
 
 **MEMENTO MORI** dresses six figures in gold among the ruins. **WILDLIFE** takes six more into the cold in black and white. What survives the loss of a kingdom is the power to govern oneself. All twelve portraits are in the Merchant’s exclusive draw.
 
 ![Blue Blood, Memento Mori above Wildlife](docs/screens/blue-blood.jpg)
+
+### MUSE IV · Lacrimosa · Bestiarium
+
+**MUSE IV** brings the millennium back in chrome and flash. **Lacrimosa**, an Oracle × [Parabola](https://github.com/NoahIsARider/Parabola) collaboration, imagines the gods in a future of orbital docks and punched tape. **Bestiarium** pairs each traveler with a creature that could never have lived on Earth. Choose a portrait from the bottom two rows for 35 moon pearls or draw the new MUSE covers in the exclusive pool.
+
+![MUSE IV, Lacrimosa and Bestiarium, six new portraits in each row](docs/screens/last-thread.jpg)
 
 ### Twelve more heroes
 
