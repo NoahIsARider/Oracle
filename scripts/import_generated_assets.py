@@ -57,17 +57,34 @@ def draw_name(card: Image.Image, name: str):
     draw.text((x, 1041 - box[1]), name.upper(), font=font, fill=(75, 54, 36))
 
 
+# The rare sheet is 1024x1536: three panels per row separated by cream gutters with
+# a hairline in the middle. The panels are not equal thirds (325 / 323 / 294 px), so
+# the 3x2 equal grid cut into the frames and pulled the neighbour's edge in. These
+# boxes are the measured card outlines (outer dark line to outer dark line), same
+# for both rows.
+RARE_SHEET = "exec-19490cd5-5c31-443a-ae85-3fa1e4db25c3.png"
+RARE_SKIN_BOXES = {
+    "apollo-cyberpunk.png": (12, 14, 337, 747),
+    "athena-wasteland.png": (366, 14, 689, 747),
+    "hades-cyberpunk.png": (718, 14, 1012, 747),
+    "medea-wasteland.png": (12, 774, 337, 1515),
+    "hermes-cyberpunk.png": (366, 774, 689, 1515),
+    "cassandra-wasteland.png": (718, 774, 1012, 1515),
+}
+
+
+def crop_rare_skins():
+    source = Image.open(GEN / RARE_SHEET).convert("RGB")
+    output = ROOT / "public" / "skins"
+    for filename, box in RARE_SKIN_BOXES.items():
+        card = source.crop(box).resize((512, 1152), Image.Resampling.LANCZOS)
+        draw_name(card, filename.split("-")[0])
+        card.save(output / filename, optimize=True)
+
+
 def main():
     crop_minor_sheet()
-    skins = ["apollo-cyberpunk.png", "athena-wasteland.png", "hades-cyberpunk.png", "medea-wasteland.png", "hermes-cyberpunk.png", "cassandra-wasteland.png"]
-    crop_grid("exec-19490cd5-5c31-443a-ae85-3fa1e4db25c3.png", ROOT / "public" / "skins", [
-        *skins,
-    ], 3, 2, (512, 1152), 2)
-    for filename in skins:
-        image_path = ROOT / "public" / "skins" / filename
-        card = Image.open(image_path).convert("RGB")
-        draw_name(card, filename.split("-")[0])
-        card.save(image_path, optimize=True)
+    crop_rare_skins()
     crop_grid("exec-14ad664a-ae86-4596-8299-0d9b9b7627c6.png", ROOT / "public" / "enemies", [
         "labyrinth-fury.png", "labyrinth-guard.png", "labyrinth-minotaur.png", "labyrinth-seer.png", "labyrinth-king.png", "labyrinth-sentinel.png",
     ], 3, 2, (512, 512), 1)
