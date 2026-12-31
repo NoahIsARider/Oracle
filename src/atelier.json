@@ -485,6 +485,42 @@
       "film": "The Listening Post",
       "line": "At midnight the stars went quiet. Then I heard the Sirens tuning up.",
       "image": "./skins/lacrimosa/tiresias.png"
+    },
+    {
+      "id": "cerberus",
+      "film": "Arrivals",
+      "line": "Two of us watch the gates. The third still listens for your footsteps.",
+      "image": "./skins/lacrimosa/cerberus.png"
+    },
+    {
+      "id": "thetis",
+      "film": "Sea Trial",
+      "line": "I built him a vessel without a single seam. He asked where the door was.",
+      "image": "./skins/lacrimosa/thetis.png"
+    },
+    {
+      "id": "scylla",
+      "film": "Six Channels",
+      "line": "The captain called for help on six frequencies. I answered every one.",
+      "image": "./skins/lacrimosa/scylla.png"
+    },
+    {
+      "id": "talos",
+      "film": "Last Train to Crete",
+      "line": "I know the weight of every train by the tremor in my heel.",
+      "image": "./skins/lacrimosa/talos.png"
+    },
+    {
+      "id": "helios",
+      "film": "Eastbound",
+      "line": "My daughter asked me to stay for breakfast. Sunrise will be eight minutes late.",
+      "image": "./skins/lacrimosa/helios.png"
+    },
+    {
+      "id": "chaos",
+      "film": "Before the Signal",
+      "line": "They recorded a minute of silence. On the second listen, there were stars.",
+      "image": "./skins/lacrimosa/chaos.png"
     }
   ],
   "Metamorphosis": [

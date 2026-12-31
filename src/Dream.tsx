@@ -31,6 +31,7 @@ import deus from './deus.json';
 
 import pentimento from './pentimento.json';
 import primordial from './primordial.json';
+import realms from './realms.json';
 import atelier from './atelier.json';
 import vanguard from './vanguard.json';
 import rhapsody from './rhapsody.json';
@@ -39,6 +40,9 @@ const relics = ['apollo','athena','hades','medea','hermes','cassandra'].map(id=>
  return {id,film:future?'Neon Oracle':'Ash Sanctuary',line:cardById(id).fate,image:'./skins/'+id+'-'+(future?'cyberpunk':'wasteland')+'.png'}
 })
 const themes: Record<string, string> = {
+  Camelot: 'Six vows sworn by the lake. One thread leads out of the court.',
+  Pandemonium: 'Beneath the burning vault, even the judges must confess.',
+  Arcanum: 'The salon opens at midnight. Leave your shadow at the door.',
   Metamorphosis: 'What we endure becomes what we are.',
   'Grand Tour': 'Six travelers at the edge of the known world. Each took a different road home.',
   Relics: 'Six rare portraits from the arcade and the ash sanctuary.',
@@ -65,6 +69,7 @@ const themes: Record<string, string> = {
 };
 
 const collections = {
+  ...realms,
   Metamorphosis: atelier.Metamorphosis,
   'Grand Tour': grandTour,
   'Blue Blood': atelier['Blue Blood'],
@@ -117,7 +122,7 @@ function issueName(skin: Skin, phase: number) {
 
 const collectionNames = Object.keys(collections) as (keyof typeof collections)[];
 const grades:Record<string,string[]>={
- Divine:['MUSE','Blue Blood','Metamorphosis','Anima Mundi','Wunderkammer'],
+ Divine:[...Object.keys(realms),'MUSE','Blue Blood','Metamorphosis','Anima Mundi','Wunderkammer'],
  Chosen:['Lacrimosa','Bestiarium','Grand Tour','Eden','Apocrypha','Vanguard','Mourning Star','Deus Ex Machina','Vesper','Palimpsest','Kallisti'],
  Favored:['Opus','Rhapsody','Primordial','Pentimento','Afterimage','Phosphor','Theophany','Eclipse'],
  Mortal:['Evergreen','Dreamcatcher','Relics']
@@ -134,7 +139,7 @@ for (const title of collectionNames) {
     portraits.get(skin.id)!.push(skin);
   }
 }
-export const exclusive=(f:Skin)=>["Blue Blood","MUSE","Kallisti","Vanguard","Eclipse","Anima Mundi","Mourning Star"].includes(seriesOf.get(f)!)
+export const exclusive=(f:Skin)=>[...Object.keys(realms),"Blue Blood","MUSE","Kallisti","Vanguard","Eclipse","Anima Mundi","Mourning Star"].includes(seriesOf.get(f)!)
 const characters = [...portraits.keys()].sort((a,b) => lookup(a).name.localeCompare(lookup(b).name, 'en'));
 
 type Wardrobe = Record<string, string>;

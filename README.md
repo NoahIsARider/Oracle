@@ -1,6 +1,6 @@
 # Oracle · The Loom of Stars
 
-**MUSE** · 97 heroes · 558 skins · [Windows release · 5.4.0](https://github.com/NoahIsARider/Oracle/releases/download/v5.4.0/Oracle.5.4.0.exe)
+97 heroes · 582 skins · [Windows release · 5.5.0](https://github.com/NoahIsARider/Oracle/releases/download/v5.5.0/Oracle.5.5.0.exe)
 
 ![The Loom of Stars](docs/screens/loom5.jpg)
 
@@ -45,6 +45,18 @@ The Merchant has seventeen new heroes for 60 stardust each. The last card belong
 **MEMENTO MORI** dresses six figures in gold among the ruins. **WILDLIFE** takes six more into the cold in black and white. What survives the loss of a kingdom is the power to govern oneself. All twelve portraits are in the Merchant’s exclusive draw.
 
 ![Blue Blood, Memento Mori above Wildlife](docs/screens/blue-blood.jpg)
+
+### Lacrimosa II · Oracle × [Parabola](https://github.com/NoahIsARider/Parabola)
+
+Six more Chosen portraits join Lacrimosa. Follow the signal from the departure gates to the ocean floor and out beyond the sun. Find all twelve in **Card Skins → Lacrimosa** or buy them individually from the merchant.
+
+![Cerberus, Thetis, Scylla, Talos, Helios and Chaos](docs/screens/lacrimosa-ii.jpg)
+
+### Camelot · Pandemonium · Arcanum
+
+Three possible futures for Oracle, told through 18 Divine portraits. From top to bottom, visit the court of Camelot, the burning cathedral of Pandemonium and the midnight salon of Arcanum. Preview them in **Card Skins** and unlock them through the merchant’s exclusive draw. The campaigns are still concepts.
+
+![Six portraits each for Camelot, Pandemonium and Arcanum](docs/screens/three-realms.jpg)
 
 ### MUSE III · AFTER DARK / IV · NOIR / V · NEW ROMANTICS
 

@@ -4,7 +4,7 @@ const fs=require('fs')
 let direct=[],rare=[]
 function collect(x,special){
  if(x.image){assert(fs.existsSync('dist/'+x.image),x.image);(special?rare:direct).push(x.image);return}
- for(const [key,v] of Object.entries(x))collect(v,special||['Blue Blood','MUSE','Mourning Star'].includes(key))
+ for(const [key,v] of Object.entries(x))collect(v,special||['Camelot','Pandemonium','Arcanum','Blue Blood','MUSE','Mourning Star'].includes(key))
 }
 for(const f of fs.readdirSync('src').filter(x=>x.endsWith('.json')))collect(JSON.parse(fs.readFileSync('src/'+f)),['anima.json','vanguard.json','eclipse.json','kallisti.json'].includes(f))
 for(const id of ['apollo','athena','hades','medea','hermes','cassandra']){

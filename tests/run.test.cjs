@@ -237,11 +237,14 @@ test('Last Thread art covers all eighteen new heroes once at deck size',()=>{
  const {lastThread}=require('../release/test-game/data.js')
  const {Bestiarium,Lacrimosa,MUSE}=require('../src/atelier.json')
  assert.equal(MUSE.length,36)
- const groups=[Bestiarium,Lacrimosa,MUSE.slice(18,24)]
+ const groups=[Bestiarium,Lacrimosa.slice(0,6),MUSE.slice(18,24)]
  assert.deepEqual(groups.map(x=>x.length),[6,6,6])
  const ids=lastThread.map(c=>c.id)
  assert.equal(new Set(ids).size,18)
  assert.deepEqual(new Set(groups.flat().map(x=>x.id)),new Set(ids))
+ assert.equal(new Set(Lacrimosa.map(x=>x.id)).size,12)
+ assert.deepEqual(Lacrimosa.slice(6).map(x=>x.id),['cerberus','thetis','scylla','talos','helios','chaos'])
+ groups.push(Lacrimosa.slice(6))
  for(const skin of groups.flat()){
    assert.ok(skin.film && skin.line && skin.image.endsWith('/'+skin.id+'.png'))
    for(const file of [skin.image,g.cardImage(skin.id)]){

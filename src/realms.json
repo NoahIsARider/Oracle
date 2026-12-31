@@ -1,0 +1,116 @@
+{
+  "Camelot": [
+    {
+      "id": "apollo",
+      "film": "First Light",
+      "line": "I held the cup to the dawn. For once, the light came back to me.",
+      "image": "./skins/camelot/apollo.png"
+    },
+    {
+      "id": "ariadne",
+      "film": "The Queen’s Thread",
+      "line": "I left one end of the thread outside the castle. I may yet want it.",
+      "image": "./skins/camelot/ariadne.png"
+    },
+    {
+      "id": "ajax",
+      "film": "The Last Gate",
+      "line": "They carved our victories on my shield. Inside, I wrote the names.",
+      "image": "./skins/camelot/ajax.png"
+    },
+    {
+      "id": "poseidon",
+      "film": "King Below the Lake",
+      "line": "Every tower has a twin beneath my water. Only one will stand forever.",
+      "image": "./skins/camelot/poseidon.png"
+    },
+    {
+      "id": "medea",
+      "film": "The Wedding Draught",
+      "line": "One drop and you will remember every vow you made me.",
+      "image": "./skins/camelot/medea.png"
+    },
+    {
+      "id": "perseus",
+      "film": "The Mirror Knight",
+      "line": "Before I swear allegiance, let me see the king reflected in my blade.",
+      "image": "./skins/camelot/perseus.png"
+    }
+  ],
+  "Pandemonium": [
+    {
+      "id": "megaera",
+      "film": "Red Letters",
+      "line": "I know the shape of every oath by the scar it leaves.",
+      "image": "./skins/pandemonium/megaera.png"
+    },
+    {
+      "id": "icarus",
+      "film": "The Wax Choir",
+      "line": "For one sweet measure I sang above the angels.",
+      "image": "./skins/pandemonium/icarus.png"
+    },
+    {
+      "id": "nemesis",
+      "film": "The Weight of Mercy",
+      "line": "Put your crown in the other pan. The tear is still heavier.",
+      "image": "./skins/pandemonium/nemesis.png"
+    },
+    {
+      "id": "cronus",
+      "film": "The Last Grain",
+      "line": "I have turned the glass a thousand times. My son grows older still.",
+      "image": "./skins/pandemonium/cronus.png"
+    },
+    {
+      "id": "eris",
+      "film": "For the Fairest",
+      "line": "I wrote three words. They supplied the armies.",
+      "image": "./skins/pandemonium/eris.png"
+    },
+    {
+      "id": "charon",
+      "film": "One Way",
+      "line": "Keep the coin. Tonight I need someone to row me home.",
+      "image": "./skins/pandemonium/charon.png"
+    }
+  ],
+  "Arcanum": [
+    {
+      "id": "melinoe",
+      "film": "Second Exposure",
+      "line": "Hold still. The other you is just coming into focus.",
+      "image": "./skins/arcanum/melinoe.png"
+    },
+    {
+      "id": "daedalus",
+      "film": "The Brass Ephemeris",
+      "line": "I can tell you where the sun was standing when my boy let go.",
+      "image": "./skins/arcanum/daedalus.png"
+    },
+    {
+      "id": "pandora",
+      "film": "After the Séance",
+      "line": "We counted the wings as they left. Something inside kept breathing.",
+      "image": "./skins/arcanum/pandora.png"
+    },
+    {
+      "id": "hecate",
+      "film": "Three Keys",
+      "line": "Two keys open doors. The third lets the house forget you.",
+      "image": "./skins/arcanum/hecate.png"
+    },
+    {
+      "id": "tiresias",
+      "film": "The Final Aria",
+      "line": "I heard the applause three nights before she died. The opera opens tomorrow.",
+      "image": "./skins/arcanum/tiresias.png"
+    },
+    {
+      "id": "scylla",
+      "film": "Specimen No. Six",
+      "line": "Each evening the curator taps the glass. Tonight I tapped back.",
+      "image": "./skins/arcanum/scylla.png"
+    }
+  ]
+}
