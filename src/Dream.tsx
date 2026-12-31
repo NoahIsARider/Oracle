@@ -31,6 +31,7 @@ import deus from './deus.json';
 
 import pentimento from './pentimento.json';
 import primordial from './primordial.json';
+import holidays from './holidays.json';
 import realms from './realms.json';
 import atelier from './atelier.json';
 import vanguard from './vanguard.json';
@@ -40,6 +41,9 @@ const relics = ['apollo','athena','hades','medea','hermes','cassandra'].map(id=>
  return {id,film:future?'Neon Oracle':'Ash Sanctuary',line:cardById(id).fate,image:'./skins/'+id+'-'+(future?'cyberpunk':'wasteland')+'.png'}
 })
 const themes: Record<string, string> = {
+  Noël: 'Snow outside, firelight within. There is room for one more at the hearth.',
+  Masquerade: 'At midnight the gates of Hades open for trick-or-treaters.',
+  Bonbon: 'The gods have taken over a little pastry shop in Paris.',
   Camelot: 'Six vows sworn by the lake. One thread leads out of the court.',
   Pandemonium: 'Beneath the burning vault, even the judges must confess.',
   Arcanum: 'The salon opens at midnight. Leave your shadow at the door.',
@@ -48,7 +52,7 @@ const themes: Record<string, string> = {
   Relics: 'Six rare portraits from the arcade and the ash sanctuary.',
   'Blue Blood': 'Nobility lies in the command of oneself.',
   Bestiarium: 'A field guide to six impossible creatures and the people they chose.',
-  Lacrimosa: 'Six transmissions from a future of brass, magnetic tape and distant stars.',
+  Lacrimosa: 'Twelve transmissions from a future of brass, magnetic tape and distant stars.',
   MUSE: 'Five issues · 42 covers. Orpheus, Aphrodite and Zagreus change covers in Story and on the six paths.',
   Opus: 'Six paintings, six lives caught in the instant before the story changes.',
   Eden: 'The gods are gone. At dawn and dusk, the living write the first lines of a new epic.',
@@ -69,6 +73,7 @@ const themes: Record<string, string> = {
 };
 
 const collections = {
+  ...holidays,
   ...realms,
   Metamorphosis: atelier.Metamorphosis,
   'Grand Tour': grandTour,
@@ -123,7 +128,7 @@ function issueName(skin: Skin, phase: number) {
 const collectionNames = Object.keys(collections) as (keyof typeof collections)[];
 const grades:Record<string,string[]>={
  Divine:[...Object.keys(realms),'MUSE','Blue Blood','Metamorphosis','Anima Mundi','Wunderkammer'],
- Chosen:['Lacrimosa','Bestiarium','Grand Tour','Eden','Apocrypha','Vanguard','Mourning Star','Deus Ex Machina','Vesper','Palimpsest','Kallisti'],
+ Chosen:[...Object.keys(holidays),'Lacrimosa','Bestiarium','Grand Tour','Eden','Apocrypha','Vanguard','Mourning Star','Deus Ex Machina','Vesper','Palimpsest','Kallisti'],
  Favored:['Opus','Rhapsody','Primordial','Pentimento','Afterimage','Phosphor','Theophany','Eclipse'],
  Mortal:['Evergreen','Dreamcatcher','Relics']
 }
@@ -233,7 +238,7 @@ export function Dream({ worn, change, gold, owns, purchase }: { gold:number; own
         <small>ALL SERIES</small><h2>{lookup(hero).name}</h2>
       </div> : <>
       {themes[collection] && <div className="afterimage-credit theophany-credit">
-        <small>{signs.has(current[0].id) ? 'SIX ARCANA' : collection === 'Blue Blood' ? 'THE LOOM OF STARS · LIMITED EDITION' : collection === 'Lacrimosa' ? 'ORACLE × PARABOLA' : collection === 'Vanguard' ? 'THE ABYSS · LIMITED EDITION' : current.length + ' PORTRAITS'}</small><h2>{collection}</h2>
+        <small>{signs.has(current[0].id) ? 'SIX ARCANA' : collection in holidays ? 'HOLIDAY · LIMITED EDITION' : collection === 'Blue Blood' ? 'THE LOOM OF STARS · LIMITED EDITION' : collection === 'Lacrimosa' ? 'ORACLE × PARABOLA' : collection === 'Vanguard' ? 'THE ABYSS · LIMITED EDITION' : current.length + ' PORTRAITS'}</small><h2>{collection}</h2>
         <p>{themes[collection]}</p>
       </div>}
       {collection === 'Phosphor' && <div className="afterimage-credit phosphor-credit">

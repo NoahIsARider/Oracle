@@ -1,6 +1,6 @@
 # Oracle · The Loom of Stars
 
-97 heroes · 582 skins · [Windows release · 5.5.0](https://github.com/NoahIsARider/Oracle/releases/download/v5.5.0/Oracle.5.5.0.exe)
+97 heroes · 600 skins · [Windows release · 5.6.0](https://github.com/NoahIsARider/Oracle/releases/download/v5.6.0/Oracle.5.6.0.exe)
 
 ![The Loom of Stars](docs/screens/loom5.jpg)
 
@@ -45,6 +45,12 @@ The Merchant has seventeen new heroes for 60 stardust each. The last card belong
 **MEMENTO MORI** dresses six figures in gold among the ruins. **WILDLIFE** takes six more into the cold in black and white. What survives the loss of a kingdom is the power to govern oneself. All twelve portraits are in the Merchant’s exclusive draw.
 
 ![Blue Blood, Memento Mori above Wildlife](docs/screens/blue-blood.jpg)
+
+### Noël · Masquerade · Bonbon
+
+The Greek chapter closes with a Christmas window, a Halloween ball and a Parisian valentine. These 18 Chosen holiday editions bring the collection to 600 skins. All remain available year-round at the merchant for 35 moon pearls each.
+
+![Noël, Masquerade and Bonbon, six holiday portraits per row](docs/screens/holidays.jpg)
 
 ### Lacrimosa II · Oracle × [Parabola](https://github.com/NoahIsARider/Parabola)
 

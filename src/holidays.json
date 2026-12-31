@@ -1,0 +1,116 @@
+{
+  "Noël": [
+    {
+      "id": "hestia",
+      "film": "Leave a Light On",
+      "line": "The chimney draws, the windows glow. All it needs now is someone coming home.",
+      "image": "./skins/noel/hestia.png"
+    },
+    {
+      "id": "heracles",
+      "film": "The Thirteenth Labour",
+      "line": "He fell asleep on my arm an hour ago. I could hold him till spring.",
+      "image": "./skins/noel/heracles.png"
+    },
+    {
+      "id": "artemis",
+      "film": "A Moon of Glass",
+      "line": "I promised her the moon. She found a way inside.",
+      "image": "./skins/noel/artemis.png"
+    },
+    {
+      "id": "hermes",
+      "film": "Special Delivery",
+      "line": "Every door in town has a wreath. How am I supposed to find the one marked with a wreath?",
+      "image": "./skins/noel/hermes.png"
+    },
+    {
+      "id": "demeter",
+      "film": "Winter Orchard",
+      "line": "I saved the sweetest apple for the day my daughter comes home.",
+      "image": "./skins/noel/demeter.png"
+    },
+    {
+      "id": "patroclus",
+      "film": "Little Horse",
+      "line": "Achilles carved the mane. I sanded down the places where a small hand might catch.",
+      "image": "./skins/noel/patroclus.png"
+    }
+  ],
+  "Masquerade": [
+    {
+      "id": "persephone",
+      "film": "Midnight Harvest",
+      "line": "I promised Mother I would be home when the last pumpkin went dark.",
+      "image": "./skins/masquerade/persephone.png"
+    },
+    {
+      "id": "hades",
+      "film": "Three Little Ghosts",
+      "line": "One costume, three hoods. Somehow they still expect three treats.",
+      "image": "./skins/masquerade/hades.png"
+    },
+    {
+      "id": "circe",
+      "film": "When Pigs Fly",
+      "line": "He said he would kiss me when pigs flew. I do love a challenge.",
+      "image": "./skins/masquerade/circe.png"
+    },
+    {
+      "id": "zagreus",
+      "film": "Borrowed Horns",
+      "line": "Father took one look at the horns and asked if I had kept the receipt.",
+      "image": "./skins/masquerade/zagreus.png"
+    },
+    {
+      "id": "medusa",
+      "film": "Coven of One",
+      "line": "It took all afternoon to fit the hats. Now they want matching brooms.",
+      "image": "./skins/masquerade/medusa.png"
+    },
+    {
+      "id": "dionysus",
+      "film": "Night Vintage",
+      "line": "Leave a few grapes for the little fellow. He came all this way upside down.",
+      "image": "./skins/masquerade/dionysus.png"
+    }
+  ],
+  "Bonbon": [
+    {
+      "id": "eros",
+      "film": "Sugar Point",
+      "line": "I dipped the arrows in cherry syrup. Nobody ducks anymore.",
+      "image": "./skins/bonbon/eros.png"
+    },
+    {
+      "id": "psyche",
+      "film": "Spun Sugar",
+      "line": "Hold your breath, my love. I have never seen sugar take wing before.",
+      "image": "./skins/bonbon/psyche.png"
+    },
+    {
+      "id": "aphrodite",
+      "film": "Sea Salt",
+      "line": "The little shell in the middle tastes like the day I came ashore.",
+      "image": "./skins/bonbon/aphrodite.png"
+    },
+    {
+      "id": "adonis",
+      "film": "Everlasting Roses",
+      "line": "Eat them while I am here. We have both had enough of pressed flowers.",
+      "image": "./skins/bonbon/adonis.png"
+    },
+    {
+      "id": "helen",
+      "film": "Return Address",
+      "line": "For once I would like a letter that arrives without a fleet.",
+      "image": "./skins/bonbon/helen.png"
+    },
+    {
+      "id": "achilles",
+      "film": "A Tender Victory",
+      "line": "It took me three tries to get the heart right. Patroclus ate the evidence.",
+      "image": "./skins/bonbon/achilles.png"
+    }
+  ]
+}
