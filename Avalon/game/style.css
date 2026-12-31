@@ -1,0 +1,89 @@
+@font-face{font-family:Cinzel;src:url(art/cinzel-decorative-latin-700-normal.woff2)}@font-face{font-family:Alegreya;src:url(art/alegreya-latin-700-normal.woff2)}
+*{box-sizing:border-box;scrollbar-color:#cca564 #112422;scrollbar-width:thin}
+body{margin:0;background:#0d191c;font:700 clamp(16px,2.15vh,28px) Alegreya,Georgia;color:#ffefcb;overflow:hidden}
+main{position:relative;isolation:isolate;width:100vw;height:100vh;text-align:center;overflow:hidden;text-shadow:0 2px 4px #000}
+.scene{position:absolute;inset:0;z-index:-2;background-size:201% 201%;background-repeat:no-repeat}
+main:after{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(#10232642,#051313bb);box-shadow:inset 0 0 7vh #0c130f}
+main.home:after{background:linear-gradient(90deg,#091318e8,#111c1b83 33%,transparent 70%)}
+.map:after{background:#351e0d10}
+section.home{height:100%;width:47%;display:flex;flex-direction:column;justify-content:center;align-items:center}
+h1,h2,h3,small,.subtitle{font-family:Cinzel,Georgia;color:#f8d994;margin:.4em 0;font-weight:700}
+h1{font-size:min(8.1vw,13vh);line-height:1;margin:.12em 0;color:#ffe8ae;letter-spacing:-.06em}
+h2{font-size:3.8vh}h3{font-size:2.6vh}small{letter-spacing:.15em}
+.subtitle{font-size:1.42vw;letter-spacing:.1em;margin-bottom:5vh}
+button{cursor:pointer;font:inherit;background:linear-gradient(130deg,#1d3939fa,#091b21f5);border:1px solid #b49358;box-shadow:inset 0 0 0 3px #112427, inset 0 0 0 4px #bc9a5f61,0 4px 10px #08101566;color:#f6d799;padding:.53em 1.1em;margin:.2em;transition:filter .16s,transform .16s}
+button:hover:not(:disabled),button:focus-visible,.on{filter:brightness(1.38);transform:translateY(-2px);outline:2px solid #e0bb68;outline-offset:1px}
+button:disabled{cursor:default;opacity:.55}
+.home>button{width:min(30vw,49vh);text-align:left;font:700 2vh Cinzel;padding:.84em 1em}
+.home button span{float:right}
+.home button[data-op="route"]:nth-of-type(-n+2){color:#342114;background:linear-gradient(115deg,#ffefc8,#cba25a);box-shadow:inset 0 0 0 3px #c9aa71}
+footer{margin-top:2vh}
+header,aside{display:flex;justify-content:space-between;align-items:center;padding:0 4vw;background:linear-gradient(90deg,#091619f5,#142524eb,#091619f5);height:11vh;border-bottom:2px solid #cca765}
+aside{position:absolute;bottom:0;width:100%;height:7vh;justify-content:center;border-top:1px solid #ad8955;font-size:2.1vh}
+header span{color:#ffda83}
+.card{display:inline-block;position:relative;container-type:inline-size;aspect-ratio:4/9;width:100%;overflow:hidden;background:#281912;border-radius:4%/2%;color:#422914;text-shadow:none;box-shadow:0 7px 2vh #0009;vertical-align:middle}
+.art,.card img{position:absolute;inset:0;width:100%;height:100%}
+.art{background-size:402% 301%;top:3%;height:84%}
+.card b,.card em{position:absolute;left:0;width:100%;top:3.7%;transform:translateY(-50%);font:700 7cqw Georgia;text-align:center}
+.card em{top:91%;text-transform:uppercase;letter-spacing:.025em}
+.duo,.field{height:87vh;display:flex;align-items:center;justify-content:center;gap:6vw}
+.duo>.card{width:33vh}
+article,.jobs button,.deck p,.strip{background:linear-gradient(145deg,#162f30f5,#09171df5);border:1px solid #cfab68;box-shadow:inset 0 0 0 5px #0a1b1b,inset 0 0 0 6px #a989555e,0 1vh 5vh #0008}
+article{width:44vw;padding:4vh;font-size:2.55vh;line-height:1.4}
+article.guide{margin:5vh auto;width:72vw;text-align:left;font-size:2.3vh;padding:3vh 5vh}
+div.map{position:absolute;inset:0;pointer-events:none}
+.map svg{width:100%;height:100%}
+.node{pointer-events:auto;position:absolute;width:5vh;height:5vh;margin:-2.5vh;border-radius:50%;padding:0;opacity:1!important}
+.node:disabled{filter:grayscale(1);color:#bfa57c}
+.node.now{background:#ffdc87;color:#512915;box-shadow:0 0 1vh 1vh #fff2b2,inset 0 0 0 3px #ab621c}
+.node label{position:absolute;left:50%;transform:translateX(-50%);top:112%;white-space:nowrap;background:#241c12eb;border:1px solid #cda762;padding:.15em .6em;color:#ffe7b9;cursor:inherit;font-size:min(1.5vw,2.2vh)}
+.deck{padding:2vh 4vw}.strip,.deck p{margin:0 auto;padding:1vh;width:fit-content}.deck p{margin:1vh auto;padding:.6em 2em}
+.shelf{height:69vh;overflow-y:auto;display:grid;grid-template-columns:repeat(8,1fr);gap:1vw;padding:1vw}
+.shelf button{padding:0;border:none;background:none;min-width:0;margin:0}
+.locked .card{filter:saturate(.5) brightness(.76)}
+.field{gap:2.5vw;height:82vh}.field article{width:23vw;font-size:2.1vh;padding:2vh}.board{position:relative;width:min(48vw,77vh);aspect-ratio:1}
+.hex{position:absolute;margin:-10% 0 0 -9%;width:18%;height:20%;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);border:0;padding:0;font-size:3vh;color:#ffdf91;background:#ffc763;isolation:isolate}
+.hex:before{content:'';position:absolute;inset:3px;z-index:-1;clip-path:inherit;background:radial-gradient(#365253,#101e23)}
+.hex:disabled{opacity:1;background:#807454}
+.hex:disabled:before{filter:brightness(.68)}
+.hex.enemy:before{background:#872f29}.hex.goal:before{background:#b3792a}.hex.self:before{background:#166880}.hex.t1:before{background:#372f32}.hex.t2:before{background:#285d8b}.hex.t3:before{background:#395b2d}
+.hand{width:18vw}.hand .card{width:20vh}.hand button{width:100%;padding:.35em}
+.center{margin:4vh auto;width:85vw}.jobs{display:grid;grid-template-columns:repeat(3,1fr);gap:2vh}
+.jobs button{display:flex;align-items:center;padding:1.5vh;gap:1.4vw;text-align:left}.jobs .card{width:12vh;flex-shrink:0}
+.trial p{max-width:58vw;margin:2vh auto}
+.token{font-size:4vh;min-width:7vw;min-height:12vh;padding:1vh;border-radius:4px 4px 45% 45%}
+.h0{background:#742f36}.h1{background:#244567}.h2{background:#3c5435}
+.ring{position:relative;margin:auto;width:51vh;height:51vh;background:radial-gradient(circle,#44312555 36%,#c9a965 37%,#0f1f2288 38%,#0000 40%)}
+.ring button{position:absolute;width:11vh;min-width:0;height:11vh;min-height:0;border-radius:50%;margin:-5.5vh;font-size:3vh}
+.lit{background:#ecb653;color:#332009;box-shadow:0 0 3vh #ebba50}
+.memory{display:grid;grid-template-columns:repeat(6,1fr);width:86vh;margin:auto}
+.memory .token{padding:0;width:11vh;min-width:0;height:25vh;border-radius:4px}
+@media(max-aspect-ratio: 3/2){.strip button{padding:.5em}.shelf{grid-template-columns:repeat(6,1fr)}.jobs h3{font-size:2vh}.field article{width:24vw}.hand .card{width:16vh}.memory{width:80vh}}
+.icon{display:inline-block;vertical-align:middle;width:1.6em;height:1.6em;background:url(art/icons.png) 0 0/403% 403%;border-radius:50%}
+.hex .icon{width:66%;height:auto;aspect-ratio:1}
+.hex strong{position:absolute;right:12%;bottom:15%;font-size:2.7vh;color:white;padding:0 .25em;border-radius:50%;background:#792315}
+.field article p{line-height:1.8}
+.field article{padding:1.5vh;font-size:1.95vh}
+.hand button{padding:.18em}
+.strip button{padding:.45em .6em}
+.ring .icon{width:1.4em;height:1.4em}
+.trial .token{font-size:3.25vh}
+.view-deck:after,.view-trial:after{background:#131e23a1}
+
+.mat>div{width:100%;text-shadow:0 2px 3px black}
+.back{width:100%;height:100%;display:block;border-radius:4%/2%}
+.icon{width:1.3em;height:1.3em;border-radius:0;background-size:400% 400%}
+.memory{row-gap:1vh;justify-items:center}
+.trial p,.trial h3{margin:1vh auto}
+.duo>.back{width:33vh;height:74.25vh}
+.lit .icon,button.on .icon,button:hover:not(:disabled) .icon{filter:brightness(.25)} .hex:hover:not(:disabled) .icon{filter:none}
+
+.center.trial{margin:0;position:relative;width:100%;height:89vh;display:grid;grid-template-rows:auto auto 1fr;padding:1.6vh 0 3vh;isolation:isolate}
+.trial>p{max-width:min(86vw,115vh);font-size:2.25vh;line-height:1.25;margin:0 auto}
+.trial>h3{color:#ffda8a;margin:1vh auto 0}
+.mat{display:grid;place-items:center}
+.mat:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(#080911e8, #08091199 13%, transparent 32%, transparent 82%,#09071080),url(art/tables.png) var(--table)/201% 302%;box-shadow:inset 0 0 5vh #09040aaa}
+.trial .memory{width:min(94vw,calc(var(--pairs)*20vh));row-gap:2vh}
+.trial .memory .token{margin:0;width:min(15vh,calc(87vw / var(--pairs)));height:auto;min-height:0;aspect-ratio:4/9;display:grid;overflow:hidden;box-shadow:0 1vh 2vh #0009}
+.trial .ring{scale:1.22}
+.lit .icon{filter:brightness(.25)}
