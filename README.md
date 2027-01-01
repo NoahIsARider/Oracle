@@ -48,7 +48,7 @@ The Merchant has seventeen new heroes for 60 stardust each. The last card belong
 
 ### High Score · Fool’s Parade
 
-Six arcade cabinets, six plush disguises. These twelve Chosen portraits cost 35 moon pearls each at the merchant. Look for Athena and Medusa dressed as each other.
+**High Score · ORACLE × [WhatTheDeck](https://github.com/NoahIsARider/WhatTheDeck)** brings six heroes to the arcade. **Fool’s Parade** follows with six plush disguises for April Fools’ Day. These twelve Chosen portraits cost 35 moon pearls each at the merchant. Look for Athena and Medusa dressed as each other.
 
 ![High Score above Fool’s Parade](docs/screens/arcade-parade.jpg)
 
