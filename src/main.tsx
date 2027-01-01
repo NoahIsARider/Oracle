@@ -1,3 +1,4 @@
+import {Music} from './Music';
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 import '@fontsource/cinzel-decorative/900.css';
@@ -10,6 +11,7 @@ import './styles.css';
 
 createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
-    <App />
+    <App /><Music />
   </React.StrictMode>,
 );
+
