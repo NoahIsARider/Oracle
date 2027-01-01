@@ -242,7 +242,7 @@ export function Dream({ worn, change, gold, owns, purchase }: { gold:number; own
         <small>ALL SERIES</small><h2>{lookup(hero).name}</h2>
       </div> : <>
       {themes[collection] && <div className="afterimage-credit theophany-credit">
-        <small>{signs.has(current[0].id) ? 'SIX ARCANA' : collection in holidays ? 'HOLIDAY · LIMITED EDITION' : collection === 'Blue Blood' ? 'THE LOOM OF STARS · LIMITED EDITION' : collection === 'Lacrimosa' ? 'ORACLE × PARABOLA' : collection === 'Vanguard' ? 'THE ABYSS · LIMITED EDITION' : current.length + ' PORTRAITS'}</small><h2>{collection}</h2>
+        <small>{signs.has(current[0].id) ? 'SIX ARCANA' : collection === 'High Score' ? 'ORACLE × WhatTheDeck' : collection in holidays ? 'HOLIDAY · LIMITED EDITION' : collection === 'Blue Blood' ? 'THE LOOM OF STARS · LIMITED EDITION' : collection === 'Lacrimosa' ? 'ORACLE × PARABOLA' : collection === 'Vanguard' ? 'THE ABYSS · LIMITED EDITION' : current.length + ' PORTRAITS'}</small><h2>{collection}</h2>
         <p>{themes[collection]}</p>
       </div>}
       {collection === 'Phosphor' && <div className="afterimage-credit phosphor-credit">
