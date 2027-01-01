@@ -1,0 +1,38 @@
+[
+  {
+    "id": "briareus",
+    "film": "Hundred Hit Combo",
+    "line": "When the bell rings, try to keep your eye on the left. All fifty of them.",
+    "image": "./skins/high-score/briareus.png"
+  },
+  {
+    "id": "creon",
+    "film": "Final Boss",
+    "line": "They gave me one throne and three lives. I spent all three defending it.",
+    "image": "./skins/high-score/creon.png"
+  },
+  {
+    "id": "moirai",
+    "film": "Triple Formation",
+    "line": "One steers, one fires, one decides when the screen goes dark.",
+    "image": "./skins/high-score/moirai.png"
+  },
+  {
+    "id": "asterius",
+    "film": "Rope Break",
+    "line": "The crowd found the way out of my maze. They came back for the rematch.",
+    "image": "./skins/high-score/asterius.png"
+  },
+  {
+    "id": "gaia",
+    "film": "World Builder",
+    "line": "Leave a gap in the mountains. My rivers need somewhere to go.",
+    "image": "./skins/high-score/gaia.png"
+  },
+  {
+    "id": "paris",
+    "film": "Perfect Aim",
+    "line": "Three apples this time? Finally, a fair contest.",
+    "image": "./skins/high-score/paris.png"
+  }
+]

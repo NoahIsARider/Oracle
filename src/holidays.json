@@ -1,4 +1,42 @@
 {
+  "Fool’s Parade": [
+    {
+      "id": "theseus",
+      "film": "Lost Again",
+      "line": "I sewed the thread into the cuffs. Now I have to take the whole suit off to get home.",
+      "image": "./skins/fools-parade/theseus.png"
+    },
+    {
+      "id": "hades",
+      "film": "Good Boys",
+      "line": "I have three heads on my shoulders and none of us agreed to this.",
+      "image": "./skins/fools-parade/hades.png"
+    },
+    {
+      "id": "athena",
+      "film": "Look at Me",
+      "line": "The little one in the helmet insists on leading the charge.",
+      "image": "./skins/fools-parade/athena.png"
+    },
+    {
+      "id": "medusa",
+      "film": "Owl of Wisdom",
+      "line": "I asked the snakes to hoot. We have been rehearsing for weeks.",
+      "image": "./skins/fools-parade/medusa.png"
+    },
+    {
+      "id": "poseidon",
+      "film": "Sea of Cuddles",
+      "line": "Six mouths, one trident, and somebody has eaten the tickets.",
+      "image": "./skins/fools-parade/poseidon.png"
+    },
+    {
+      "id": "heracles",
+      "film": "Thirteenth Labour",
+      "line": "Pan swore the pipes were easy. He neglected to mention the hooves.",
+      "image": "./skins/fools-parade/heracles.png"
+    }
+  ],
   "Noël": [
     {
       "id": "hestia",

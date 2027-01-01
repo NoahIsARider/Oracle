@@ -31,6 +31,7 @@ import deus from './deus.json';
 
 import pentimento from './pentimento.json';
 import primordial from './primordial.json';
+import highScore from './highScore.json';
 import holidays from './holidays.json';
 import realms from './realms.json';
 import atelier from './atelier.json';
@@ -43,6 +44,8 @@ const relics = ['apollo','athena','hades','medea','hermes','cassandra'].map(id=>
 const themes: Record<string, string> = {
   Noël: 'Snow outside, firelight within. There is room for one more at the hearth.',
   Masquerade: 'At midnight the gates of Hades open for trick-or-treaters.',
+  'High Score': 'One coin buys three lives. The gods have been queuing since dawn.',
+  'Fool’s Parade': 'On the first of April, even the king of the dead must wear the ears.',
   Bonbon: 'The gods have taken over a little pastry shop in Paris.',
   Camelot: 'Six vows sworn by the lake. One thread leads out of the court.',
   Pandemonium: 'Beneath the burning vault, even the judges must confess.',
@@ -73,6 +76,7 @@ const themes: Record<string, string> = {
 };
 
 const collections = {
+  'High Score': highScore,
   ...holidays,
   ...realms,
   Metamorphosis: atelier.Metamorphosis,
@@ -128,7 +132,7 @@ function issueName(skin: Skin, phase: number) {
 const collectionNames = Object.keys(collections) as (keyof typeof collections)[];
 const grades:Record<string,string[]>={
  Divine:[...Object.keys(realms),'MUSE','Blue Blood','Metamorphosis','Anima Mundi','Wunderkammer'],
- Chosen:[...Object.keys(holidays),'Lacrimosa','Bestiarium','Grand Tour','Eden','Apocrypha','Vanguard','Mourning Star','Deus Ex Machina','Vesper','Palimpsest','Kallisti'],
+ Chosen:['High Score',...Object.keys(holidays),'Lacrimosa','Bestiarium','Grand Tour','Eden','Apocrypha','Vanguard','Mourning Star','Deus Ex Machina','Vesper','Palimpsest','Kallisti'],
  Favored:['Opus','Rhapsody','Primordial','Pentimento','Afterimage','Phosphor','Theophany','Eclipse'],
  Mortal:['Evergreen','Dreamcatcher','Relics']
 }
