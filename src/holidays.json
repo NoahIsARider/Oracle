@@ -1,4 +1,42 @@
 {
+  "Dolce Estate": [
+    {
+      "id": "narcissus",
+      "film": "Still Water",
+      "line": "I held my breath until the ripples stopped. He did the same.",
+      "image": "./skins/dolce-estate/narcissus.png"
+    },
+    {
+      "id": "ismene",
+      "film": "Lemon Ice",
+      "line": "We have until the last drop reaches my wrist. Tell me everything.",
+      "image": "./skins/dolce-estate/ismene.png"
+    },
+    {
+      "id": "ganymede",
+      "film": "Two on Deck",
+      "line": "For once, the second glass is mine.",
+      "image": "./skins/dolce-estate/ganymede.png"
+    },
+    {
+      "id": "deianira",
+      "film": "Salt on Silk",
+      "line": "I left my sandals on the rocks. Let the tide decide how long I stay.",
+      "image": "./skins/dolce-estate/deianira.png"
+    },
+    {
+      "id": "pylades",
+      "film": "Match Point",
+      "line": "Orestes keeps shouting that the sun is in his eyes. We switched sides twice.",
+      "image": "./skins/dolce-estate/pylades.png"
+    },
+    {
+      "id": "pasiphae",
+      "film": "After Sunset",
+      "line": "My father has taken the sun home. We can light the candles now.",
+      "image": "./skins/dolce-estate/pasiphae.png"
+    }
+  ],
   "Fool’s Parade": [
     {
       "id": "theseus",

@@ -1,6 +1,6 @@
 # Oracle · The Loom of Stars
 
-97 heroes · 612 skins · [Windows release · 5.7.0](https://github.com/NoahIsARider/Oracle/releases/download/v5.7.0/Oracle.5.7.0.exe)
+97 heroes · 618 skins · [Windows release · 5.8.0](https://github.com/NoahIsARider/Oracle/releases/download/v5.8.0/Oracle.5.8.0.exe)
 
 ![The Loom of Stars](docs/screens/loom5.jpg)
 
@@ -45,6 +45,12 @@ The Merchant has seventeen new heroes for 60 stardust each. The last card belong
 **MEMENTO MORI** dresses six figures in gold among the ruins. **WILDLIFE** takes six more into the cold in black and white. What survives the loss of a kingdom is the power to govern oneself. All twelve portraits are in the Merchant’s exclusive draw.
 
 ![Blue Blood, Memento Mori above Wildlife](docs/screens/blue-blood.jpg)
+
+### Dolce Estate · Summer Edition
+
+Six Mediterranean postcards, from Narcissus at the pool to Pasiphae at dusk. Each Chosen portrait costs 35 moon pearls at the merchant.
+
+![Narcissus, Ismene, Ganymede, Pasiphae, Pylades and Deianira](docs/screens/dolce-estate.jpg)
 
 ### High Score · Fool’s Parade
 

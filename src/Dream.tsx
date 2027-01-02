@@ -46,6 +46,7 @@ const themes: Record<string, string> = {
   Masquerade: 'At midnight the gates of Hades open for trick-or-treaters.',
   'High Score': 'One coin buys three lives. The gods have been queuing since dawn.',
   'Fool’s Parade': 'On the first of April, even the king of the dead must wear the ears.',
+  'Dolce Estate': 'Six postcards from the long, bright afternoon before the gods went home.',
   Bonbon: 'The gods have taken over a little pastry shop in Paris.',
   Camelot: 'Six vows sworn by the lake. One thread leads out of the court.',
   Pandemonium: 'Beneath the burning vault, even the judges must confess.',
