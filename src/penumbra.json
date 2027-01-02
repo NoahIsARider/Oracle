@@ -1,0 +1,38 @@
+[
+  {
+    "id": "apollo",
+    "film": "Whiteout",
+    "line": "I close my eyes. The light is on this side too.",
+    "image": "./skins/penumbra/apollo.png"
+  },
+  {
+    "id": "prometheus",
+    "film": "Afterburn",
+    "line": "Somewhere a child is warming her hands.",
+    "image": "./skins/penumbra/prometheus.png"
+  },
+  {
+    "id": "cassandra",
+    "film": "Blue Hour",
+    "line": "I remember tomorrow in such terrible detail.",
+    "image": "./skins/penumbra/cassandra.png"
+  },
+  {
+    "id": "creon",
+    "film": "Bars of Gold",
+    "line": "At noon the crown casts bars across my face.",
+    "image": "./skins/penumbra/creon.png"
+  },
+  {
+    "id": "penthesilea",
+    "film": "Double Exposure",
+    "line": "The woman behind me made it home.",
+    "image": "./skins/penumbra/penthesilea.png"
+  },
+  {
+    "id": "hylas",
+    "film": "Below the Surface",
+    "line": "I can still hear him calling through the water.",
+    "image": "./skins/penumbra/hylas.png"
+  }
+]

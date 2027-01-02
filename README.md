@@ -1,6 +1,6 @@
 # Oracle · Agōn
 
-109 heroes · 648 skins · [Windows release · 6.0.0](https://github.com/NoahIsARider/Oracle/releases/download/v6.0.0/Oracle.6.0.0.exe)
+109 heroes · 666 skins · [Windows release · 6.1.0](https://github.com/NoahIsARider/Oracle/releases/download/v6.1.0/Oracle.6.1.0.exe)
 
 ![Oracle · Agōn](docs/screens/agon-title.jpg)
 
@@ -12,11 +12,23 @@ The opening turn has one action, then each side gets two. After twelve turns, es
 
 ![Agōn · Duel of Fates](docs/screens/agon.jpg)
 
+### Latent
+
+Six peel-apart portraits, each signed in pencil. Available in the Merchant's exclusive draw.
+
+![Latent · six casting photographs](docs/screens/latent.jpg)
+
+### Penumbra
+
+Six studies of light and shadow. Find these Divine portraits in the Merchant's exclusive draw.
+
+![Penumbra · six portraits](docs/screens/penumbra.jpg)
+
 ### Dead Air
 
-Six Chosen portraits on one red cable. Find them at the Merchant for 35 moon pearls each.
+Twelve Chosen portraits on one red cable. Find them at the Merchant for 35 moon pearls each.
 
-![Eris, Orpheus, Echo, Hermes, Medusa and Icarus](docs/screens/dead-air.jpg)
+![Dead Air · all twelve portraits](docs/screens/dead-air.jpg)
 
 ### Twelve arrivals
 

@@ -34,5 +34,41 @@
     "film": "Air Time",
     "line": "For one whole second the city was under my shoes.",
     "image": "./skins/dead-air/icarus.png"
+  },
+  {
+    "id": "tyche",
+    "film": "Spin Cycle",
+    "line": "Call it before the drum stops.",
+    "image": "./skins/dead-air/tyche.png"
+  },
+  {
+    "id": "oedipus",
+    "film": "Blind Corner",
+    "line": "Every arrow points to the man behind these glasses.",
+    "image": "./skins/dead-air/oedipus.png"
+  },
+  {
+    "id": "arachne",
+    "film": "Night Shift",
+    "line": "I stitched the signal back together. You can hear her now.",
+    "image": "./skins/dead-air/arachne.png"
+  },
+  {
+    "id": "memnon",
+    "film": "First Bell",
+    "line": "My mother gets up early to watch me fight.",
+    "image": "./skins/dead-air/memnon.png"
+  },
+  {
+    "id": "odysseus",
+    "film": "Night Crossing",
+    "line": "Wake me if the islands start singing.",
+    "image": "./skins/dead-air/odysseus.png"
+  },
+  {
+    "id": "daphne",
+    "film": "Personal Best",
+    "line": "I crossed the line. The leaves kept running.",
+    "image": "./skins/dead-air/daphne.png"
   }
 ]

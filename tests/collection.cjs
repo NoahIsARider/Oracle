@@ -6,7 +6,7 @@ function collect(x,special){
  if(x.image){assert(fs.existsSync('dist/'+x.image),x.image);(special?rare:direct).push(x.image);return}
  for(const [key,v] of Object.entries(x))collect(v,special||['Camelot','Pandemonium','Arcanum','Blue Blood','MUSE','Mourning Star'].includes(key))
 }
-for(const f of fs.readdirSync('src').filter(x=>x.endsWith('.json')))collect(JSON.parse(fs.readFileSync('src/'+f)),['realms.json','anima.json','vanguard.json','eclipse.json','kallisti.json'].includes(f))
+for(const f of fs.readdirSync('src').filter(x=>x.endsWith('.json')))collect(JSON.parse(fs.readFileSync('src/'+f)),['latent.json','penumbra.json','realms.json','anima.json','vanguard.json','eclipse.json','kallisti.json'].includes(f))
 for(const id of ['apollo','athena','hades','medea','hermes','cassandra']){
  const x='./skins/'+id+'-'+(['apollo','hades','hermes'].includes(id)?'cyberpunk':'wasteland')+'.png'
  assert(fs.existsSync('dist/'+x));direct.push(x)

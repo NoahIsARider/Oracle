@@ -31,6 +31,8 @@ import deus from './deus.json';
 
 import pentimento from './pentimento.json';
 import primordial from './primordial.json';
+import latent from './latent.json';
+import penumbra from './penumbra.json';
 import deadAir from './deadAir.json';
 import highScore from './highScore.json';
 import holidays from './holidays.json';
@@ -43,7 +45,9 @@ const relics = ['apollo','athena','hades','medea','hermes','cassandra'].map(id=>
  return {id,film:future?'Neon Oracle':'Ash Sanctuary',line:cardById(id).fate,image:'./skins/'+id+'-'+(future?'cyberpunk':'wasteland')+'.png'}
 })
 const themes: Record<string, string> = {
-  'Dead Air': 'One red cable runs through six lives on the night shift.',
+  Latent: 'Six peel-apart prints from a forgotten casting call.',
+  Penumbra: 'Six faces caught between light and shadow.',
+  'Dead Air': 'One red cable runs through twelve lives on the night shift.',
   Noël: 'Snow outside, firelight within. There is room for one more at the hearth.',
   Masquerade: 'At midnight the gates of Hades open for trick-or-treaters.',
   'High Score': 'One coin buys three lives. The gods have been queuing since dawn.',
@@ -83,6 +87,8 @@ const themes: Record<string, string> = {
 };
 
 const collections = {
+  Latent: latent,
+  Penumbra: penumbra,
   'Dead Air': deadAir,
   'High Score': highScore,
   ...holidays,
@@ -139,7 +145,7 @@ function issueName(skin: Skin, phase: number) {
 
 const collectionNames = Object.keys(collections) as (keyof typeof collections)[];
 const grades:Record<string,string[]>={
- Divine:[...Object.keys(realms),'MUSE','Blue Blood','Metamorphosis','Anima Mundi','Wunderkammer'],
+ Divine:[...Object.keys(realms),'Latent','Penumbra','MUSE','Blue Blood','Metamorphosis','Anima Mundi','Wunderkammer'],
  Chosen:['Dead Air','High Score',...Object.keys(holidays),'Lacrimosa','Bestiarium','Grand Tour','Eden','Apocrypha','Vanguard','Mourning Star','Deus Ex Machina','Vesper','Palimpsest','Kallisti'],
  Favored:['Opus','Rhapsody','Primordial','Pentimento','Afterimage','Phosphor','Theophany','Eclipse'],
  Mortal:['Evergreen','Dreamcatcher','Relics']
@@ -156,7 +162,7 @@ for (const title of collectionNames) {
     portraits.get(skin.id)!.push(skin);
   }
 }
-export const exclusive=(f:Skin)=>[...Object.keys(realms),"Blue Blood","MUSE","Kallisti","Vanguard","Eclipse","Anima Mundi","Mourning Star"].includes(seriesOf.get(f)!)
+export const exclusive=(f:Skin)=>[...Object.keys(realms),'Latent','Penumbra',"Blue Blood","MUSE","Kallisti","Vanguard","Eclipse","Anima Mundi","Mourning Star"].includes(seriesOf.get(f)!)
 const characters = [...portraits.keys()].sort((a,b) => lookup(a).name.localeCompare(lookup(b).name, 'en'));
 
 type Wardrobe = Record<string, string>;

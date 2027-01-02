@@ -1,0 +1,38 @@
+[
+  {
+    "id": "narcissus",
+    "film": "Still Developing",
+    "line": "For a minute I held him in my hands.",
+    "image": "./skins/latent/narcissus.png"
+  },
+  {
+    "id": "persephone",
+    "film": "Return Ticket",
+    "line": "Mother keeps this one on the fridge all winter.",
+    "image": "./skins/latent/persephone.png"
+  },
+  {
+    "id": "hyacinthus",
+    "film": "Out of Focus",
+    "line": "He said my name just as the shutter clicked.",
+    "image": "./skins/latent/hyacinthus.png"
+  },
+  {
+    "id": "aeneas",
+    "film": "Last Look",
+    "line": "I packed one picture of the street before it burned.",
+    "image": "./skins/latent/aeneas.png"
+  },
+  {
+    "id": "agamemnon",
+    "film": "Sitting Fee",
+    "line": "The photographer asked me to take off the crown. I had.",
+    "image": "./skins/latent/agamemnon.png"
+  },
+  {
+    "id": "diomedes",
+    "film": "Available Light",
+    "line": "The scar only shows at five in the afternoon.",
+    "image": "./skins/latent/diomedes.png"
+  }
+]
