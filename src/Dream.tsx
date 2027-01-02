@@ -32,6 +32,7 @@ import deus from './deus.json';
 import pentimento from './pentimento.json';
 import primordial from './primordial.json';
 import gossip from './gossip.json';
+import trioditis from './trioditis.json';
 import latent from './latent.json';
 import penumbra from './penumbra.json';
 import deadAir from './deadAir.json';
@@ -47,8 +48,9 @@ const relics = ['apollo','athena','hades','medea','hermes','cassandra'].map(id=>
 })
 const themes: Record<string, string> = {
   Gossip: 'Six names in the spotlight. Listen closely to the shadows.',
-  Latent: 'Twelve peel-apart prints from a forgotten casting call.',
-  Penumbra: 'Twelve faces caught between light and shadow.',
+  Trioditis: 'One goddess at the crossroads. Three lunar forms in Story and on the six paths.',
+  Latent: 'Eighteen peel-apart prints from a forgotten casting call.',
+  Penumbra: 'Eighteen faces caught between light and shadow.',
   'Dead Air': 'One red cable runs through eighteen lives on the night shift.',
   Noël: 'Snow outside, firelight within. There is room for one more at the hearth.',
   Masquerade: 'At midnight the gates of Hades open for trick-or-treaters.',
@@ -90,6 +92,7 @@ const themes: Record<string, string> = {
 
 const collections = {
   Gossip: gossip,
+  Trioditis: trioditis,
   Latent: latent,
   Penumbra: penumbra,
   'Dead Air': deadAir,
@@ -130,6 +133,7 @@ const collections = {
 type Skin = (typeof collections)[keyof typeof collections][number];
 export const skins: Skin[] = Object.values(collections).flat();
 
+const formNames=(skin:Skin)=>skin.id==='hecate'?['Waxing','Full Moon','Waning']:issues
 const museTitles = ['L’ALLURE', 'FIN DE SIÈCLE', ...issues.map(name => name.toUpperCase())]
 const millennium = new Set(['thetis','ismene','pasiphae','deianira','pylades','helios'])
 const museRows: {label:string; phase:number; skins:Skin[]}[] = museTitles.map((title, index) => ({
@@ -148,7 +152,7 @@ function issueName(skin: Skin, phase: number) {
 
 const collectionNames = Object.keys(collections) as (keyof typeof collections)[];
 const grades:Record<string,string[]>={
- Divine:[...Object.keys(realms),'Gossip','Latent','Penumbra','MUSE','Blue Blood','Metamorphosis','Anima Mundi','Wunderkammer'],
+ Divine:[...Object.keys(realms),'Gossip','Trioditis','Latent','Penumbra','MUSE','Blue Blood','Metamorphosis','Anima Mundi','Wunderkammer'],
  Chosen:['Dead Air','High Score',...Object.keys(holidays),'Lacrimosa','Bestiarium','Grand Tour','Eden','Apocrypha','Vanguard','Mourning Star','Deus Ex Machina','Vesper','Palimpsest','Kallisti'],
  Favored:['Opus','Rhapsody','Primordial','Pentimento','Afterimage','Phosphor','Theophany','Eclipse'],
  Mortal:['Evergreen','Dreamcatcher','Relics']
@@ -165,7 +169,7 @@ for (const title of collectionNames) {
     portraits.get(skin.id)!.push(skin);
   }
 }
-export const exclusive=(f:Skin)=>[...Object.keys(realms),'Gossip','Latent','Penumbra',"Blue Blood","MUSE","Kallisti","Vanguard","Eclipse","Anima Mundi","Mourning Star"].includes(seriesOf.get(f)!)
+export const exclusive=(f:Skin)=>[...Object.keys(realms),'Gossip','Trioditis','Latent','Penumbra',"Blue Blood","MUSE","Kallisti","Vanguard","Eclipse","Anima Mundi","Mourning Star"].includes(seriesOf.get(f)!)
 const characters = [...portraits.keys()].sort((a,b) => lookup(a).name.localeCompare(lookup(b).name, 'en'));
 
 type Wardrobe = Record<string, string>;
@@ -193,7 +197,7 @@ export function Dream({ worn, change, gold, owns, purchase }: { gold:number; own
     const issue = label || issueName(skin, 0) || ''
     const fields = [skin.film, lookup(skin.id).name, issue];
     if (issue === museRows[1].label) fields.push('Y2K')
-    if (hero && rotating(skin.image)) fields.push(...issues)
+    if (hero && rotating(skin.image)) fields.push(...formNames(skin))
     if (hero) fields.push(seriesOf.get(skin)!);
     if ('author' in skin) fields.push(skin.author);
     const normalize = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').replaceAll('’', "'").toLowerCase();
@@ -315,7 +319,7 @@ export function Dream({ worn, change, gold, owns, purchase }: { gold:number; own
           <img src={cover(preview.image,phase)} alt={preview.film} />
         </div>
         <strong>{[grade(seriesOf.get(preview)!),lookup(preview.id).name,issueName(preview,phase),issues.includes(preview.film) && seriesOf.get(preview)==='MUSE' ? '' : preview.film].filter(Boolean).join(' · ')}</strong>
-        {rotating(preview.image)&&<div onClick={e=>e.stopPropagation()}>{issues.map((name,i)=><button key={name} aria-pressed={phase===i} onClick={()=>setPhase(i)}>{phase===i?'◆ ':''}{name}</button>)}</div>}
+        {rotating(preview.image)&&<div onClick={e=>e.stopPropagation()}>{formNames(preview).map((name,i)=><button key={name} aria-pressed={phase===i} onClick={()=>setPhase(i)}>{phase===i?'◆ ':''}{name}</button>)}</div>}
         {'author' in preview && <em className="book-author">{preview.author}</em>}
         <p>{preview.line}</p>
         <button disabled={!owns(preview.image)&&(exclusive(preview)||gold<costume)} onClick={e => { e.stopPropagation(); toggle(preview); }}>{!owns(preview.image)?exclusive(preview)?"Merchant · Draw":<>Buy &amp; equip <Coin n={costume}/> / {gold}</>:worn[preview.id] === preview.image ? 'Remove' : 'Equip'}</button>

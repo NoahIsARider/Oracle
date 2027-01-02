@@ -70,5 +70,41 @@
     "film": "Witness",
     "line": "Write my name on it. I want them to know.",
     "image": "./skins/latent/antigone.png"
+  },
+  {
+    "id": "gaia",
+    "film": "First Rain",
+    "line": "I knew the rain by smell before it had a name.",
+    "image": "./skins/latent/gaia.png"
+  },
+  {
+    "id": "asclepius",
+    "film": "Rounds",
+    "line": "I stayed until his breathing put me to sleep.",
+    "image": "./skins/latent/asclepius.png"
+  },
+  {
+    "id": "penelope",
+    "film": "Loose End",
+    "line": "One more row and I would have had to choose.",
+    "image": "./skins/latent/penelope.png"
+  },
+  {
+    "id": "daedalus",
+    "film": "Proof of Flight",
+    "line": "For a moment I forgot to be afraid. He was flying.",
+    "image": "./skins/latent/daedalus.png"
+  },
+  {
+    "id": "theseus",
+    "film": "Exit",
+    "line": "I followed the thread back to her. I still owe her that much.",
+    "image": "./skins/latent/theseus.png"
+  },
+  {
+    "id": "minos",
+    "film": "Floor Plan",
+    "line": "At dinner we could hear him through the floor.",
+    "image": "./skins/latent/minos.png"
   }
 ]

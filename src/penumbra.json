@@ -70,5 +70,41 @@
     "film": "Intermission",
     "line": "The stone and I have learned to rest against each other.",
     "image": "./skins/penumbra/sisyphus.png"
+  },
+  {
+    "id": "nemesis",
+    "film": "Balance Due",
+    "line": "I waited for the room to empty before I weighed myself.",
+    "image": "./skins/penumbra/nemesis.png"
+  },
+  {
+    "id": "moirai",
+    "film": "Continuity",
+    "line": "We held our breath together. The thread went slack.",
+    "image": "./skins/penumbra/moirai.png"
+  },
+  {
+    "id": "melinoe",
+    "film": "Double Exposure",
+    "line": "Which half of me did you wake up beside?",
+    "image": "./skins/penumbra/melinoe.png"
+  },
+  {
+    "id": "scylla",
+    "film": "Sounding",
+    "line": "I can hear the oars long after the sea goes still.",
+    "image": "./skins/penumbra/scylla.png"
+  },
+  {
+    "id": "clytemnestra",
+    "film": "Homecoming",
+    "line": "He asked who had laid the carpet. He never asked about our daughter.",
+    "image": "./skins/penumbra/clytemnestra.png"
+  },
+  {
+    "id": "tiresias",
+    "film": "Afterglow",
+    "line": "The last thing I saw is still happening.",
+    "image": "./skins/penumbra/tiresias.png"
   }
 ]

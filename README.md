@@ -1,6 +1,6 @@
 # Oracle · Agōn
 
-109 heroes · 690 skins · [Windows release · 6.2.1](https://github.com/NoahIsARider/Oracle/releases/download/v6.2.1/Oracle.6.2.1.exe)
+109 heroes · 703 skins · [Windows release · 6.2.2](https://github.com/NoahIsARider/Oracle/releases/download/v6.2.1/Oracle.6.2.2.exe)
 
 ![Oracle · Agōn](docs/screens/agon-title.jpg)
 
@@ -18,17 +18,23 @@ Six Divine portraits under the spotlight, available in the Merchant’s exclusiv
 
 ![Gossip · six portraits](docs/screens/gossip.jpg)
 
+### Trioditis · Hecate
+
+One Divine skin, three lunar forms. Hecate changes with each play in Story and each draw on the six paths.
+
+![Hecate · Waxing, Full Moon, Waning](docs/screens/trioditis.png)
+
 ### Latent
 
-Twelve peel-apart portraits, each signed in pencil. Available in the Merchant's exclusive draw.
+Eighteen peel-apart portraits, each signed in pencil. Available in the Merchant's exclusive draw.
 
-![Latent · twelve casting photographs](docs/screens/latent.jpg)
+![Latent · eighteen casting photographs](docs/screens/latent.jpg)
 
 ### Penumbra
 
-Twelve studies of light and shadow. Find these Divine portraits in the Merchant's exclusive draw.
+Eighteen studies of light and shadow. Find these Divine portraits in the Merchant's exclusive draw.
 
-![Penumbra · twelve portraits](docs/screens/penumbra.jpg)
+![Penumbra · eighteen portraits](docs/screens/penumbra.jpg)
 
 ### Dead Air
 
