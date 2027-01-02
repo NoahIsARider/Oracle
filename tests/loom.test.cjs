@@ -124,11 +124,11 @@ test('duplicate protection and no unaffordable draw',()=>{
  assert.equal(result.next.pearls,0)
  assert.equal(result.next.duplicates,0)
 })
-test('24 different guardians, 60 shop heroes, 12 starters and the Fates',()=>{
+test('24 different guardians, 72 shop heroes, 12 starters and the Fates',()=>{
  const guardians=l.paths.flatMap(p=>p[4].split(' '))
  assert.equal(new Set([...guardians,...l.starters]).size,36)
  assert(guardians.every(id=>l.all.includes(id)))
- assert.equal(l.merchantHeroes.length,60)
+ assert.equal(l.merchantHeroes.length,72)
  assert.deepEqual(new Set([...guardians,...l.starters,...l.merchantHeroes,'moirai']),new Set(l.all))
 })
 

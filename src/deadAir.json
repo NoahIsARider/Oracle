@@ -1,0 +1,38 @@
+[
+  {
+    "id": "eris",
+    "film": "Bad Apple",
+    "line": "I brought one apple. You lot brought the war.",
+    "image": "./skins/dead-air/eris.png"
+  },
+  {
+    "id": "orpheus",
+    "film": "Going Down",
+    "line": "The lift has no button for the way back up.",
+    "image": "./skins/dead-air/orpheus.png"
+  },
+  {
+    "id": "echo",
+    "film": "Last Train",
+    "line": "You left at the last stop. Your voice stayed on.",
+    "image": "./skins/dead-air/echo.png"
+  },
+  {
+    "id": "hermes",
+    "film": "Side B",
+    "line": "I flipped the record. There was a message for you.",
+    "image": "./skins/dead-air/hermes.png"
+  },
+  {
+    "id": "medusa",
+    "film": "Four Exposures",
+    "line": "By the fourth flash, even I stopped moving.",
+    "image": "./skins/dead-air/medusa.png"
+  },
+  {
+    "id": "icarus",
+    "film": "Air Time",
+    "line": "For one whole second the city was under my shoes.",
+    "image": "./skins/dead-air/icarus.png"
+  }
+]

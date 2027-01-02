@@ -67,7 +67,23 @@ export const lastThread: RoleCard[] = [
   {"id":"moirai","name":"Moirai","epithet":"The Last Thread","fate":"We have written every ending but yours.","ability":"Spin, Measure, Cut","effect":"rewrite","power":9,"description":"Spend 1 Thread for 9 damage and remove all Burden. Otherwise deal 3 and gain 1 Burden."},
 ];
 
+export const quartetHeroes: RoleCard[] = [
+  {"id":"hyacinthus","name":"Hyacinthus","epithet":"The Spartan Bloom","fate":"Apollo kept the flower. The boy had asked to keep the afternoon.","ability":"Second Spring","effect":"mend","power":4,"description":"Restore 4 Will. At a quarter Will or less, also gain 5 Ward."},
+  {"id":"alecto","name":"Alecto","epithet":"The Unrelenting","fate":"Megaera closed the door. Her sister waited on the other side.","ability":"Blood Debt","effect":"strike","power":4,"description":"Deal 4 damage plus up to 3 for your Burden. Remove 1 Burden."},
+  {"id":"memnon","name":"Memnon","epithet":"Son of Dawn","fate":"Each morning Eos lifts the sky to look for him at Troy.","ability":"First Light","effect":"ward","power":4,"description":"Gain 4 Ward and restore 3 Will on turn one."},
+  {"id":"penthesilea","name":"Penthesilea","epithet":"Queen of the Amazons","fate":"Achilles saw her face only after he had made an enemy of it.","ability":"Last Charge","effect":"strike","power":4,"description":"Deal 4 damage plus 1 for every 4 missing Will, up to 4 extra."},
+  {"id":"daphne","name":"Daphne","epithet":"The Laurel","fate":"Apollo wore the leaves. She kept the roots.","ability":"Take Root","effect":"ward","power":4,"description":"Gain 4 Ward. If already guarded, gain 2 more."},
+  {"id":"arachne","name":"Arachne","epithet":"The Weaver","fate":"Athena found no flaw in the cloth. That was the trouble.","ability":"Catch the Shuttle","effect":"bind","power":2,"description":"Stun and deal 2 damage. Against an exposed foe, gain 3 Ward."},
+  {"id":"enyo","name":"Enyo","epithet":"Breaker of Cities","fate":"Ares counted the fallen. She counted the houses left standing.","ability":"Breach","effect":"strike","power":4,"description":"Spend up to 3 Ward for 2 extra damage each."},
+  {"id":"tyche","name":"Tyche","epithet":"The Turning Wheel","fate":"Every harbor calls her fickle when the wind turns east.","ability":"Windfall","effect":"insight","power":1,"description":"Gain 1 Favor and draw one card. Draw two instead if starting without Favor."},
+  {"id":"midas","name":"Midas","epithet":"The Golden Touch","fate":"Dionysus granted his wish. By supper he understood it.","ability":"Gild","effect":"rewrite","power":7,"description":"Spend 1 Thread to deal 7 damage and gain 3 Ward and 1 Burden. Without Thread deal 3 and gain 1 Burden."},
+  {"id":"diomedes","name":"Diomedes","epithet":"The God-Wounder","fate":"Athena lifted the mist. Even the gods had veins.","ability":"Mortal Edge","effect":"strike","power":4,"description":"Deal 4 damage directly through Ward, leaving it intact."},
+  {"id":"nike","name":"Nike","epithet":"The Winged Verdict","fate":"She lands at the instant a crowd forgets to breathe.","ability":"Laurel Rush","effect":"strike","power":4,"description":"Deal 4 damage, plus 3 if this is your last action and you hold Favor."},
+  {"id":"hylas","name":"Hylas","epithet":"The Lost Argonaut","fate":"Heracles called until the shore had learned his voice.","ability":"Still Water","effect":"mend","power":4,"description":"Restore 4 Will. If this fills Will, gain 2 Thread."},
+];
+
 export const cards: RoleCard[] = [
+  ...quartetHeroes,
   ...lastThread,
   ...loomHeroes,
   ...newcomers,

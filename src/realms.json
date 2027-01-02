@@ -1,4 +1,156 @@
 {
+  "Duat": [
+    {
+      "id": "asclepius",
+      "film": "The Green Physician",
+      "line": "Even here the pulse beats under the reed.",
+      "image": "./skins/duat/asclepius.png"
+    },
+    {
+      "id": "cerberus",
+      "film": "Keeper of the Scales",
+      "line": "One nose for the heart, one for the feather, one for the lie.",
+      "image": "./skins/duat/cerberus.png"
+    },
+    {
+      "id": "nyx",
+      "film": "Night Ferry",
+      "line": "I row the sun home before my children wake.",
+      "image": "./skins/duat/nyx.png"
+    },
+    {
+      "id": "hyacinthus",
+      "film": "The Violet Hour",
+      "line": "Here the dead open with the lotus. Tell Apollo I rise early.",
+      "image": "./skins/duat/hyacinthus.png"
+    },
+    {
+      "id": "alecto",
+      "film": "The Red Gate",
+      "line": "No gate has ever asked the axe what brought it here.",
+      "image": "./skins/duat/alecto.png"
+    },
+    {
+      "id": "memnon",
+      "film": "Dawn in Exile",
+      "line": "My mother crosses every border at first light.",
+      "image": "./skins/duat/memnon.png"
+    }
+  ],
+  "Yggdrasil": [
+    {
+      "id": "rhea",
+      "film": "Mother of the Boughs",
+      "line": "The oldest root remembers the weight of a cradle.",
+      "image": "./skins/yggdrasil/rhea.png"
+    },
+    {
+      "id": "hephaestus",
+      "film": "Forge of Nine Worlds",
+      "line": "Every spark is a world I could not hold.",
+      "image": "./skins/yggdrasil/hephaestus.png"
+    },
+    {
+      "id": "thetis",
+      "film": "The Ice Net",
+      "line": "I have caught the sea. My son slipped through.",
+      "image": "./skins/yggdrasil/thetis.png"
+    },
+    {
+      "id": "penthesilea",
+      "film": "The Unchosen",
+      "line": "I rode past the feast to fetch the women left on the field.",
+      "image": "./skins/yggdrasil/penthesilea.png"
+    },
+    {
+      "id": "daphne",
+      "film": "Evergreen",
+      "line": "My feet have gone deep enough to hold the sky.",
+      "image": "./skins/yggdrasil/daphne.png"
+    },
+    {
+      "id": "arachne",
+      "film": "Winter Loom",
+      "line": "A loose stitch lets the northern lights through.",
+      "image": "./skins/yggdrasil/arachne.png"
+    }
+  ],
+  "Babylon": [
+    {
+      "id": "agamemnon",
+      "film": "The Lion Gate",
+      "line": "A city of blue brick. Still I dream of a wooden door.",
+      "image": "./skins/babylon/agamemnon.png"
+    },
+    {
+      "id": "penelope",
+      "film": "The Hanging Garden",
+      "line": "Each day I unpick one stair and the garden climbs higher.",
+      "image": "./skins/babylon/penelope.png"
+    },
+    {
+      "id": "talos",
+      "film": "Colossus of the River",
+      "line": "A thousand years of silt have softened my tread.",
+      "image": "./skins/babylon/talos.png"
+    },
+    {
+      "id": "enyo",
+      "film": "Lady of the Breach",
+      "line": "I entered in bronze. The echo left in ashes.",
+      "image": "./skins/babylon/enyo.png"
+    },
+    {
+      "id": "tyche",
+      "film": "A Coin for the Canal",
+      "line": "Call it in the air. The river has already chosen.",
+      "image": "./skins/babylon/tyche.png"
+    },
+    {
+      "id": "midas",
+      "film": "The Last Vintage",
+      "line": "A perfect harvest. Not a single drop to drink.",
+      "image": "./skins/babylon/midas.png"
+    }
+  ],
+  "Avalon": [
+    {
+      "id": "calypso",
+      "film": "Lantern of the Mere",
+      "line": "I have learned to light the way out.",
+      "image": "./skins/avalon/calypso.png"
+    },
+    {
+      "id": "hypnos",
+      "film": "Apple Sleep",
+      "line": "One bite and the orchard dreams of you.",
+      "image": "./skins/avalon/hypnos.png"
+    },
+    {
+      "id": "chiron",
+      "film": "The Silver Spring",
+      "line": "Bring me the wound that outlived the war.",
+      "image": "./skins/avalon/chiron.png"
+    },
+    {
+      "id": "diomedes",
+      "film": "The Stolen Saint",
+      "line": "I carried a god across the ford. Halfway through he began to pray.",
+      "image": "./skins/avalon/diomedes.png"
+    },
+    {
+      "id": "nike",
+      "film": "The Quiet Torc",
+      "line": "For the one who laid down the sword while she could still win.",
+      "image": "./skins/avalon/nike.png"
+    },
+    {
+      "id": "hylas",
+      "film": "Where Reeds Answer",
+      "line": "I went to fetch water. I brought the lake my name.",
+      "image": "./skins/avalon/hylas.png"
+    }
+  ],
   "Camelot": [
     {
       "id": "apollo",

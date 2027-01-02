@@ -338,7 +338,7 @@ export function playSelectedCard(state: GameState): GameState {
       + (state.gifts.includes('thorn') && card.effect === 'bind' && (foe.exposed || foe.stunned) ? 2 : 0)
       + (state.gifts.includes('blood') && card.effect === 'rewrite' && state.thread > 0 ? 3 : 0)
       + (state.gifts.includes('ember') && state.will <= state.maxWill / 2 ? 2 : 0);
-    const absorbed = Math.min(foe.ward ?? 0, rawDamage);
+    const absorbed = card.id === 'diomedes' ? 0 : Math.min(foe.ward ?? 0, rawDamage);
     foe.ward = Math.max(0, (foe.ward ?? 0) - absorbed);
     foe.hp = Math.max(0, foe.hp - rawDamage + absorbed);
     if (absorbed > 0) message += ` ${foe.name}'s Oracle Ward absorbs ${absorbed}.`;
@@ -358,12 +358,18 @@ export function playSelectedCard(state: GameState): GameState {
         const foe = enemies.find(e => e.id === target.id)!;
         foe.ward = Math.max(0, (foe.ward ?? 0) - 4);
       }
-      deal(card.power
+      const breach = card.id === 'enyo' ? Math.min(ward, 3) : 0;
+      ward -= breach;
+      deal(card.power + breach * 2
+        + (card.id === 'alecto' ? Math.min(3, burden) : 0)
+        + (card.id === 'penthesilea' ? Math.min(4, Math.floor((state.maxWill - will) / 4)) : 0)
+        + (card.id === 'nike' && state.actions === 1 && favor > 0 ? 3 : 0)
         + (card.id === 'pylades' && favor >= 2 ? 3 : 0)
         + (card.id === 'agamemnon' && ward > 0 ? 3 : 0)
         + (card.id === 'paris' && target?.stunned ? 3 : 0)
         + (card.id === 'jason' && state.allies.length >= 4 ? 2 : 0)
         + (card.id === 'clytemnestra' && state.will * 2 < state.maxWill ? 3 : 0));
+      if (card.id === 'alecto') burden = Math.max(0, burden - 1);
       if (card.id === 'andromeda' && target?.hp === 0) burden = Math.max(0, burden - 1);
       if (card.id === 'electra' && !wasExposed && target && target.hp > 0) enemies.find((enemy) => enemy.id === target.id)!.exposed = true;
       }
@@ -372,6 +378,8 @@ export function playSelectedCard(state: GameState): GameState {
       if (state.gifts.includes('seal')) thread += 1;
       if (supportAttack) deal(2);
       ward += card.id === 'talos' && ward === 0 ? card.power * 2 : card.power;
+      if (card.id === 'memnon' && state.turn === 1) will = Math.min(state.maxWill, will + 3);
+      if (card.id === 'daphne' && state.ward > 0) ward += 2;
       if (card.id === 'thetis' && will * 2 <= state.maxWill) ward += 2;
       if (card.id === 'oceanus') ward += Math.min(3, burden);
       if (card.id === 'aeneas' && state.allies.length >= 5) ward += 2;
@@ -383,6 +391,8 @@ export function playSelectedCard(state: GameState): GameState {
       if (state.gifts.includes('flame')) ward += 2;
       if (supportAttack) deal(2);
       will = Math.min(state.maxWill, will + card.power * (card.id === 'adonis' && will * 2 <= state.maxWill ? 2 : 1));
+      if (card.id === 'hyacinthus' && state.will * 4 <= state.maxWill) ward += 5;
+      if (card.id === 'hylas' && will === state.maxWill) thread += 2;
       if (card.id === 'chiron') thread++;
       if (card.id === 'priam') burden = Math.max(0, burden - 2);
       if (card.id === 'hecuba') will = Math.min(state.maxWill, will + Math.min(3, burden));
@@ -402,6 +412,7 @@ export function playSelectedCard(state: GameState): GameState {
     case 'rewrite':
       if (thread > 0) {
         thread -= 1;
+        if (card.id === 'midas') { ward += 3; burden++; }
         if (card.id === 'moirai') burden = 0;
         if (card.id === 'deianira') favor++;
         if (card.id === 'pasiphae') ward += 2;
@@ -431,8 +442,8 @@ export function playSelectedCard(state: GameState): GameState {
         const recoverIndex = discard.findIndex((id) => id !== card.id);
         if (recoverIndex >= 0) hand.push(discard.splice(recoverIndex, 1)[0]);
       }
-      if (card.id === 'tiresias' || card.id === 'hermes' || card.id === 'apollo' || card.id === 'dionysus' || card.id === 'orpheus' || card.id === 'hecate' || card.id === 'ariadne') {
-        const drawCount = card.id === 'hermes' ? 2 : 1;
+      if (card.id === 'tiresias' || card.id === 'hermes' || card.id === 'apollo' || card.id === 'dionysus' || card.id === 'orpheus' || card.id === 'hecate' || card.id === 'ariadne' || card.id === 'tyche') {
+        const drawCount = card.id === 'hermes' || (card.id === 'tyche' && !state.favor) ? 2 : 1;
         for (let i = 0; i < drawCount; i += 1) {
           if (drawPile.length === 0 && discard.length > 0) {
             drawPile = shuffled(discard);
@@ -445,6 +456,7 @@ export function playSelectedCard(state: GameState): GameState {
       break;
     case 'bind':
       if (target) {
+        if (card.id === 'arachne' && target.exposed) ward += 3;
         deal(card.power);
         const foe = enemies.find((enemy) => enemy.id === target.id)!;
         foe.stunned = true;

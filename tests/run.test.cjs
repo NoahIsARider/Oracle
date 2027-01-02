@@ -164,7 +164,7 @@ test('Delphi chorus shields only when alive and free to act',()=>{
 });
 
 test('Loom heroes have unique identities and resolve their printed bonuses',()=>{
-  assert.equal(new Set(cards.map(c=>c.id)).size,97);
+  assert.equal(new Set(cards.map(c=>c.id)).size,109);
   assert.equal(new Set(cards.map(c=>c.name)).size,cards.length);
   const base=start('Oracle');
   function play(id,extra={},stunned=false){
@@ -250,6 +250,48 @@ test('Last Thread art covers all eighteen new heroes once at deck size',()=>{
    for(const file of [skin.image,g.cardImage(skin.id)]){
      const png=require('node:fs').readFileSync('public/'+file)
      assert.deepEqual([png.readUInt32BE(16),png.readUInt32BE(20)],[512,1152],file)
+   }
+ }
+})
+
+test('Four realms: all twelve recruits resolve their conditional skills',()=>{
+ const base=start('Oracle')
+ function play(id,changes={},foe={}){
+   const enemy={...base.enemies[0],cell:5,hp:20,maxHp:20,ward:0,exposed:false,...foe}
+   return g.playSelectedCard({...base,allies:[{id,cell:10}],actions:1,
+     selectedCard:id,selectedTarget:enemy.id,enemies:[enemy],
+     hand:[id,'echo','ajax','apollo'],drawPile:['zeus','hades'],will:5,maxWill:20,burden:2,thread:1,ward:0,favor:2,...changes})
+ }
+ assert.equal(play('hyacinthus').ward,5)
+ assert.equal(play('alecto').enemies[0].hp,14)
+ assert.equal(play('memnon',{turn:1}).will,8)
+ assert.equal(play('penthesilea').enemies[0].hp,13)
+ assert.equal(play('daphne',{ward:1}).ward,7)
+ assert.equal(play('arachne',{},{exposed:true}).ward,3)
+ assert.equal(play('enyo',{ward:4}).enemies[0].hp,10)
+ assert.equal(play('tyche',{favor:0}).hand.length,5)
+ assert.equal(play('midas').ward,3)
+ const pierced=play('diomedes',{},{ward:6}).enemies[0]
+ assert.deepEqual([pierced.hp,pierced.ward],[16,6])
+ assert.equal(play('nike').enemies[0].hp,13)
+ assert.equal(play('nike',{actions:2}).enemies[0].hp,16)
+ assert.equal(play('hylas',{will:16}).thread,3)
+})
+
+test('Four realms: six portraits each and exactly one companion per new hero',()=>{
+ const {quartetHeroes}=require('../release/test-game/data.js')
+ const realms=require('../src/realms.json')
+ const sets=['Duat','Yggdrasil','Babylon','Avalon'].map(k=>realms[k])
+ assert.ok(sets.every(set=>set.length===6))
+ const skins=sets.flat()
+ assert.equal(new Set(skins.map(p=>p.id)).size,24)
+ assert.equal(quartetHeroes.length,12)
+ for(const c of quartetHeroes)assert.equal(skins.filter(p=>p.id===c.id).length,1)
+ for(const p of skins){
+   assert.ok(cards.some(c=>c.id===p.id)&&p.film&&p.line)
+   for(const path of [p.image,g.cardImage(p.id)]){
+     const png=require('node:fs').readFileSync('public/'+path)
+     assert.deepEqual([png.readUInt32BE(16),png.readUInt32BE(20)],[512,1152],path)
    }
  }
 })

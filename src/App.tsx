@@ -84,7 +84,9 @@ const loadSaved = (below=false): GameState | null => {
 
 import { Dream, loadDream } from './Dream';
 
+import {Agon} from './Agon'
 function App() {
+ const [dueling,setDueling]=useState(false)
   const [book,setBook]=useState(readBook);
   const [loom,openLoom]=useState(false);
   const [panel,show]=useState("")
@@ -128,7 +130,7 @@ function App() {
   const chapter = (game.descent ? depths : chapters)[Math.min(game.chapter, chapters.length - 1)];
   const archiveCardCount = cards.length + minorArcana.length + classicArcana.length + ancientEchoes.length;
   const standardBackdrop = `backgrounds/${['thebes-gate-board.png', 'corinth-board.png', 'knossos-labyrinth.png', 'olympus.png', 'troy.png', 'delphi-inner-board.png'][game.chapter]}`;
-  const backdropPath = game.screen === 'title' ? choosing && down ? 'backgrounds/abyss.png' : 'loom/title.png'
+  const backdropPath = game.screen === 'title' ? choosing && down ? 'backgrounds/abyss.png' : 'loom/agon-title.png'
     : game.descent && !['fortune','archive'].includes(game.screen) ? `backgrounds/depth-${game.chapter}.jpg`
     : game.screen === 'fortune'
     ? 'backgrounds/oracle-title-poster-mucha.png'
@@ -202,6 +204,7 @@ function App() {
   const storyChoices = chapter.choices;
   const chosenCardNames = useMemo(() => game.chosen.map((id) => cardById(id).name), [game.chosen]);
 
+  if(dueling)return <Agon exit={()=>setDueling(false)} worn={worn}/>
   return (
     <div className={`game-root ${game.descent?'below':''} screen-${game.screen} chapter-${game.chapter}`}>
       <div className="world-backdrop" style={{ backgroundImage: `url("${publicAsset(backdropPath)}")` }} />
@@ -252,11 +255,12 @@ function App() {
         <section className="title-screen">
           <div className="title-copy">
             <div className="purse"><Coin n={book.gold}/> <Pearl n={book.pearls}/></div>
-            <h1>ORACLE</h1><div className="title-mark">THE LOOM OF STARS</div>
+            <h1>ORACLE</h1><div className="title-mark">AGŌN · DUEL OF FATES</div>
             
             <div className="title-actions">
               <button className="primary-action loom-entry" onClick={()=>openLoom(true)}><span>The Loom</span><b>→</b></button>
               <button className="primary-action" onClick={()=>show('map')}><span>Story · Atlas</span><b>↗</b></button>
+<button className="primary-action" onClick={()=>setDueling(true)}><span>Agōn · Duel</span><b>1v1</b></button>
               <button className="primary-action deep" onClick={()=>show('shop')}><span>Merchant</span><b>↘</b></button>
               <button className="primary-action deep" onClick={openFortune}><span>Divination</span><b>→</b></button>
 

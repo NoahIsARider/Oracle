@@ -1,6 +1,34 @@
-# Oracle · The Loom of Stars
+# Oracle · Agōn
 
-97 heroes · 618 skins · [Windows release · 5.8.0](https://github.com/NoahIsARider/Oracle/releases/download/v5.8.0/Oracle.5.8.0.exe)
+109 heroes · 648 skins · [Windows release · 6.0.0](https://github.com/NoahIsARider/Oracle/releases/download/v6.0.0/Oracle.6.0.0.exe)
+
+![Oracle · Agōn](docs/screens/agon-title.jpg)
+
+## Agōn · Duel of Fates
+
+Pick **Agōn · Duel** below Story Atlas for a best-of-three match against the computer. Both sides draw four heroes from the full roster. Attack opposing portraits to drain their shared Will. Play a support card on its own tile or target an enemy in range. Move by selecting a friendly portrait and an adjacent gold tile.
+
+The opening turn has one action, then each side gets two. After twelve turns, escalating burn bypasses Ward. Between games each side drafts one of three heroes and the losing side opens. **Title · Save** preserves the duel separately from both story routes.
+
+![Agōn · Duel of Fates](docs/screens/agon.jpg)
+
+### Dead Air
+
+Six Chosen portraits on one red cable. Find them at the Merchant for 35 moon pearls each.
+
+![Eris, Orpheus, Echo, Hermes, Medusa and Icarus](docs/screens/dead-air.jpg)
+
+### Twelve arrivals
+
+Recruit each hero for 60 stardust at the Merchant. All twelve can also appear in Agōn from the first match. Try opening with Tyche to gain Favor, then spend your last action on Nike. When an opponent builds up Ward, Diomedes can strike straight through it.
+
+![Twelve new character cards](docs/screens/quartet-heroes.jpg)
+
+### Duat · Yggdrasil · Babylon · Avalon
+
+Four journeys beyond Greece. Each row pairs three familiar heroes with three new arrivals. All 24 Divine portraits are available in the Merchant’s exclusive draw.
+
+![Duat, Yggdrasil, Babylon and Avalon in reading order](docs/screens/quartet-realms.jpg)
 
 ![The Loom of Stars](docs/screens/loom5.jpg)
 
@@ -445,7 +473,7 @@ The epilogue keeps a ledger of what you rewrote, what you accepted, how much Fav
 
 A reading that never touches your run. Hold one question in mind, draw three cards from the whole deck, major and minor, and get the past, the present and the possible. A card can arrive reversed, and a reversed card answers with its other voice.
 
-The **Ancient Echoes** switch sits under the question. On, the echo deck joins the draw; off, the reading draws from the 148 cards of the main deck alone (97 characters, twenty two classic arcana and twenty nine minor arcana). The switch is a preference, so it never touches a run or its save.
+The **Ancient Echoes** switch sits under the question. On, the echo deck joins the draw; off, the reading draws from the 160 cards of the main deck alone (109 characters, twenty two classic arcana and twenty nine minor arcana). The switch is a preference, so it never touches a run or its save.
 
 <img src="docs/screens/fortune-reading.png" alt="A three card reading with an Ancient Echo answering" width="100%">
 
@@ -453,7 +481,7 @@ A reading with one echo in it: two character cards and Cancer, an echo of the si
 
 ## The deck
 
-The archive contains 172 cards, including 97 character cards drawn from epic and tragedy rather than from a generic fantasy cast, twenty two classic arcana from the old tarot deck, twenty nine minor arcana signs, and the twenty four Ancient Echoes of the DLC. Gods who govern things, mortals who were governed by them, the old deck that outlived them, the small cards that speak for the everyday, and the echoes that answer from before Olympus.
+The archive contains 184 cards, including 109 character cards drawn from epic and tragedy rather than from a generic fantasy cast, twenty two classic arcana from the old tarot deck, twenty nine minor arcana signs, and the twenty four Ancient Echoes of the DLC. Gods who govern things, mortals who were governed by them, the old deck that outlived them, the small cards that speak for the everyday, and the echoes that answer from before Olympus.
 
 <img src="docs/screens/deck.png" alt="The archive above the DLC: both casts and the minor arcana" width="100%">
 
@@ -492,7 +520,7 @@ The game keeps its own save in `localStorage`, so a run survives a reload and th
 
 ```
 src/
-  data.ts       97 character cards, 29 minor arcana, 22 classic arcana, 24 Ancient Echoes, six Ascent acts
+  data.ts       109 character cards, 29 minor arcana, 22 classic arcana, 24 Ancient Echoes, six Ascent acts
   game.ts       the whole rules engine as pure state transitions
   App.tsx       every screen: title, oracle reading, draft, board, archive, epilogue
   styles.css    the manuscript look, all of it

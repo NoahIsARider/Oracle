@@ -10,7 +10,7 @@ function createWindow() {
     backgroundColor: '#111714',
     icon: path.join(__dirname, '..', 'assets', 'oracle-icon.png'),
     autoHideMenuBar: true,
-    title: 'Oracle · The Loom of Stars',
+    title: 'Oracle · Agōn',
     webPreferences: {
       preload: path.join(__dirname, 'preload.cjs'),
       contextIsolation: true,

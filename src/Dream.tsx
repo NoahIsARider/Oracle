@@ -31,6 +31,7 @@ import deus from './deus.json';
 
 import pentimento from './pentimento.json';
 import primordial from './primordial.json';
+import deadAir from './deadAir.json';
 import highScore from './highScore.json';
 import holidays from './holidays.json';
 import realms from './realms.json';
@@ -42,12 +43,17 @@ const relics = ['apollo','athena','hades','medea','hermes','cassandra'].map(id=>
  return {id,film:future?'Neon Oracle':'Ash Sanctuary',line:cardById(id).fate,image:'./skins/'+id+'-'+(future?'cyberpunk':'wasteland')+'.png'}
 })
 const themes: Record<string, string> = {
+  'Dead Air': 'One red cable runs through six lives on the night shift.',
   Noël: 'Snow outside, firelight within. There is room for one more at the hearth.',
   Masquerade: 'At midnight the gates of Hades open for trick-or-treaters.',
   'High Score': 'One coin buys three lives. The gods have been queuing since dawn.',
   'Fool’s Parade': 'On the first of April, even the king of the dead must wear the ears.',
   'Dolce Estate': 'Six postcards from the long, bright afternoon before the gods went home.',
   Bonbon: 'The gods have taken over a little pastry shop in Paris.',
+  Duat: 'The sun crosses the kingdom of the dead in twelve hours. Six voices meet it there.',
+  Yggdrasil: 'Between the roots and the crown, six lives hold a world together.',
+  Babylon: 'Six strangers enter the blue gates beside the Euphrates.',
+  Avalon: 'Six travelers find the island where old wounds come to rest.',
   Camelot: 'Six vows sworn by the lake. One thread leads out of the court.',
   Pandemonium: 'Beneath the burning vault, even the judges must confess.',
   Arcanum: 'The salon opens at midnight. Leave your shadow at the door.',
@@ -77,6 +83,7 @@ const themes: Record<string, string> = {
 };
 
 const collections = {
+  'Dead Air': deadAir,
   'High Score': highScore,
   ...holidays,
   ...realms,
@@ -133,7 +140,7 @@ function issueName(skin: Skin, phase: number) {
 const collectionNames = Object.keys(collections) as (keyof typeof collections)[];
 const grades:Record<string,string[]>={
  Divine:[...Object.keys(realms),'MUSE','Blue Blood','Metamorphosis','Anima Mundi','Wunderkammer'],
- Chosen:['High Score',...Object.keys(holidays),'Lacrimosa','Bestiarium','Grand Tour','Eden','Apocrypha','Vanguard','Mourning Star','Deus Ex Machina','Vesper','Palimpsest','Kallisti'],
+ Chosen:['Dead Air','High Score',...Object.keys(holidays),'Lacrimosa','Bestiarium','Grand Tour','Eden','Apocrypha','Vanguard','Mourning Star','Deus Ex Machina','Vesper','Palimpsest','Kallisti'],
  Favored:['Opus','Rhapsody','Primordial','Pentimento','Afterimage','Phosphor','Theophany','Eclipse'],
  Mortal:['Evergreen','Dreamcatcher','Relics']
 }
