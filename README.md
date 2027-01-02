@@ -1,6 +1,6 @@
 # Oracle · Agōn
 
-109 heroes · 684 skins · [Windows release · 6.2.0](https://github.com/NoahIsARider/Oracle/releases/download/v6.2.0/Oracle.6.2.0.exe)
+109 heroes · 690 skins · [Windows release · 6.2.1](https://github.com/NoahIsARider/Oracle/releases/download/v6.2.1/Oracle.6.2.1.exe)
 
 ![Oracle · Agōn](docs/screens/agon-title.jpg)
 
@@ -32,9 +32,9 @@ Twelve studies of light and shadow. Find these Divine portraits in the Merchant'
 
 ### Dead Air
 
-Twelve Chosen portraits on one red cable. Find them at the Merchant for 35 moon pearls each.
+Eighteen Chosen portraits on one red cable. Find them at the Merchant for 35 moon pearls each.
 
-![Dead Air · all twelve portraits](docs/screens/dead-air.jpg)
+![Dead Air · all eighteen portraits](docs/screens/dead-air.jpg)
 
 ### Twelve arrivals
 

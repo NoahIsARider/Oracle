@@ -70,5 +70,41 @@
     "film": "Personal Best",
     "line": "I crossed the line. The leaves kept running.",
     "image": "./skins/dead-air/daphne.png"
+  },
+  {
+    "id": "asterius",
+    "film": "Locked Groove",
+    "line": "Every turn brings you back to the beat.",
+    "image": "./skins/dead-air/asterius.png"
+  },
+  {
+    "id": "cerberus",
+    "film": "Triple Bill",
+    "line": "Three voices. One ticket.",
+    "image": "./skins/dead-air/cerberus.png"
+  },
+  {
+    "id": "eros",
+    "film": "Bullseye",
+    "line": "I missed you on purpose.",
+    "image": "./skins/dead-air/eros.png"
+  },
+  {
+    "id": "chaos",
+    "film": "First Mark",
+    "line": "Before the world there was a blank wall.",
+    "image": "./skins/dead-air/chaos.png"
+  },
+  {
+    "id": "cronus",
+    "film": "Borrowed Time",
+    "line": "I can fix the watch. The hour is gone.",
+    "image": "./skins/dead-air/cronus.png"
+  },
+  {
+    "id": "rhea",
+    "film": "Soundcheck",
+    "line": "I played loud enough to hide a newborn cry.",
+    "image": "./skins/dead-air/rhea.png"
   }
 ]

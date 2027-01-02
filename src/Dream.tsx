@@ -49,7 +49,7 @@ const themes: Record<string, string> = {
   Gossip: 'Six names in the spotlight. Listen closely to the shadows.',
   Latent: 'Twelve peel-apart prints from a forgotten casting call.',
   Penumbra: 'Twelve faces caught between light and shadow.',
-  'Dead Air': 'One red cable runs through twelve lives on the night shift.',
+  'Dead Air': 'One red cable runs through eighteen lives on the night shift.',
   Noël: 'Snow outside, firelight within. There is room for one more at the hearth.',
   Masquerade: 'At midnight the gates of Hades open for trick-or-treaters.',
   'High Score': 'One coin buys three lives. The gods have been queuing since dawn.',
