@@ -84,7 +84,6 @@ dialog.loom{background:linear-gradient(#050a170d,#050a1738),url('/loom/terrace.p
 
 
 .screen-title .loom-entry b{color:#efce8c}
-.screen-title:has(.loom-entry:hover) .world-backdrop{transform:scale(1.045);transform-origin:65% 35%}
 @media(min-width:601px){.hand-loom[data-count="5"]{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media(max-height:720px){.screen-title .title-copy h1{font-size:clamp(63px,7vw,96px)}.screen-title .title-actions{gap:4px}.screen-title .primary-action{min-height:46px}}
 

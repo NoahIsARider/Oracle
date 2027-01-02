@@ -34,5 +34,41 @@
     "film": "Below the Surface",
     "line": "I can still hear him calling through the water.",
     "image": "./skins/penumbra/hylas.png"
+  },
+  {
+    "id": "adonis",
+    "film": "Brief Bloom",
+    "line": "The flowers remember the weight of my head.",
+    "image": "./skins/penumbra/adonis.png"
+  },
+  {
+    "id": "zeus",
+    "film": "Fault Line",
+    "line": "I hear the thunder before I know I am afraid.",
+    "image": "./skins/penumbra/zeus.png"
+  },
+  {
+    "id": "charon",
+    "film": "Last Crossing",
+    "line": "When the boat is empty I still ask where you are going.",
+    "image": "./skins/penumbra/charon.png"
+  },
+  {
+    "id": "pandora",
+    "film": "Ajar",
+    "line": "I left the lid open the width of a breath.",
+    "image": "./skins/penumbra/pandora.png"
+  },
+  {
+    "id": "poseidon",
+    "film": "Undertow",
+    "line": "On this side of the glass the sea is quiet.",
+    "image": "./skins/penumbra/poseidon.png"
+  },
+  {
+    "id": "sisyphus",
+    "film": "Intermission",
+    "line": "The stone and I have learned to rest against each other.",
+    "image": "./skins/penumbra/sisyphus.png"
   }
 ]

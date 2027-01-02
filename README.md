@@ -1,6 +1,6 @@
 # Oracle · Agōn
 
-109 heroes · 666 skins · [Windows release · 6.1.0](https://github.com/NoahIsARider/Oracle/releases/download/v6.1.0/Oracle.6.1.0.exe)
+109 heroes · 684 skins · [Windows release · 6.2.0](https://github.com/NoahIsARider/Oracle/releases/download/v6.2.0/Oracle.6.2.0.exe)
 
 ![Oracle · Agōn](docs/screens/agon-title.jpg)
 
@@ -12,17 +12,23 @@ The opening turn has one action, then each side gets two. After twelve turns, es
 
 ![Agōn · Duel of Fates](docs/screens/agon.jpg)
 
+### Gossip
+
+Six Divine portraits under the spotlight, available in the Merchant’s exclusive draw.
+
+![Gossip · six portraits](docs/screens/gossip.jpg)
+
 ### Latent
 
-Six peel-apart portraits, each signed in pencil. Available in the Merchant's exclusive draw.
+Twelve peel-apart portraits, each signed in pencil. Available in the Merchant's exclusive draw.
 
-![Latent · six casting photographs](docs/screens/latent.jpg)
+![Latent · twelve casting photographs](docs/screens/latent.jpg)
 
 ### Penumbra
 
-Six studies of light and shadow. Find these Divine portraits in the Merchant's exclusive draw.
+Twelve studies of light and shadow. Find these Divine portraits in the Merchant's exclusive draw.
 
-![Penumbra · six portraits](docs/screens/penumbra.jpg)
+![Penumbra · twelve portraits](docs/screens/penumbra.jpg)
 
 ### Dead Air
 

@@ -1,0 +1,38 @@
+[
+  {
+    "id": "helen",
+    "film": "On Record",
+    "line": "Turn up the microphone. I love this part.",
+    "image": "./skins/gossip/helen.png"
+  },
+  {
+    "id": "heracles",
+    "film": "No Comment",
+    "line": "They gave me twelve questions. I fixed my cuff.",
+    "image": "./skins/gossip/heracles.png"
+  },
+  {
+    "id": "medea",
+    "film": "Off the Record",
+    "line": "I told the truth once. Nobody printed it.",
+    "image": "./skins/gossip/medea.png"
+  },
+  {
+    "id": "alecto",
+    "film": "Sources",
+    "line": "I know which of you spoke first.",
+    "image": "./skins/gossip/alecto.png"
+  },
+  {
+    "id": "midas",
+    "film": "Hush Money",
+    "line": "I bought the whole garden. I miss the smell.",
+    "image": "./skins/gossip/midas.png"
+  },
+  {
+    "id": "nike",
+    "film": "Front Page",
+    "line": "You can keep the trophy. Give me the cover.",
+    "image": "./skins/gossip/nike.png"
+  }
+]

@@ -24,8 +24,8 @@ export function Music() {
       track.pause()
     }
   }, [enabled])
-  return <button type="button" aria-pressed={enabled} title="The First Laurel · Music"
-    style={{position:'fixed',bottom:6,right:8,zIndex:2000,background:'#121e21da',color:'#efce8b',border:'1px solid #967345',padding:'4px 9px',font:'bold 13px Alegreya',cursor:'pointer'}}
+  return <button className="music-toggle" type="button" aria-pressed={enabled} title="The First Laurel · Music"
+    style={{position:'fixed',zIndex:2000,background:'#121e21da',color:'#efce8b',border:'1px solid #967345',padding:'4px 9px',font:'bold 13px Alegreya',cursor:'pointer'}}
     onClick={() => {
       localStorage.setItem(preference,enabled ? 'off' : 'on')
       setEnabled(!enabled)

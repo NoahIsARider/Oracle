@@ -34,5 +34,41 @@
     "film": "Available Light",
     "line": "The scar only shows at five in the afternoon.",
     "image": "./skins/latent/diomedes.png"
+  },
+  {
+    "id": "enyo",
+    "film": "Quiet Lap",
+    "line": "The engines stopped. I could still hear the crowd.",
+    "image": "./skins/latent/enyo.png"
+  },
+  {
+    "id": "briareus",
+    "film": "Long Exposure",
+    "line": "A hundred hands and nowhere to put them.",
+    "image": "./skins/latent/briareus.png"
+  },
+  {
+    "id": "ajax",
+    "film": "After the Bell",
+    "line": "Just give me a minute before you call my name.",
+    "image": "./skins/latent/ajax.png"
+  },
+  {
+    "id": "thanatos",
+    "film": "Last Sitting",
+    "line": "Everyone smiles when I put the camera down.",
+    "image": "./skins/latent/thanatos.png"
+  },
+  {
+    "id": "ariadne",
+    "film": "Loose Ends",
+    "line": "I tied the last of the thread in my hair.",
+    "image": "./skins/latent/ariadne.png"
+  },
+  {
+    "id": "antigone",
+    "film": "Witness",
+    "line": "Write my name on it. I want them to know.",
+    "image": "./skins/latent/antigone.png"
   }
 ]
